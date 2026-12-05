@@ -1,423 +1,585 @@
 
-<!DOCTYPE html>
+
+
+
+
+
+
+
+خب چی کار کنم بهترش کنم؟
+به نظرم می‌تونیم سایتت رو از یک وب‌سایت ساده آموزشی به یک سامانه تعاملی آزمایشگاه فیزیک یک تبدیل کنیم؛ طوری که هم ظاهر حرفه‌ای داشته باشه، هم واقعاً برای دانشجوها کاربردی باشه.
+
+من پیشنهاد می‌کنم به‌جای اینکه فقط انیمیشن و رنگ و ظاهر اضافه کنیم، روی سه موضوع تمرکز کنیم:
+
+طراحی حرفه‌ای و تجربه کاربری خوب
+
+محتوای علمی دقیق و مطابق دستورکار دانشگاه
+
+ابزارهای محاسباتی و آموزشی تعاملی
+
+۱. ظاهر سایت را حرفه‌ای‌تر کنیم
+Scientific UI designs, themes, templates and downloadable graphic elements on Dribbble
+This item is unavailable - Etsy
+Remote Laboratories
+پیشنهاد طراحی من:
+
+پس‌زمینه سرمه‌ای خیلی تیره با رنگ آبی و طلایی.
+
+استفاده از تصاویر واقعی وسایل آزمایشگاه به‌جای ایموجی.
+
+کارت‌های آزمایش با تصویر اختصاصی.
+
+انیمیشن‌های ظریف هنگام ورود به هر بخش.
+
+منوی ثابت و مرتب.
+
+جست‌وجوی پیشرفته.
+
+حالت روشن و تاریک.
+
+طراحی کاملاً مناسب موبایل.
+
+یک تغییر مهم: صفحه اصلی نباید تمام اطلاعات را یک‌جا نمایش دهد. بهتر است هر آزمایش صفحه اختصاصی داشته باشد.
+
+۲. ساختار سایت را تغییر بدهیم
+به‌جای اینکه همه چیز در یک صفحه باشد، پیشنهاد می‌کنم سایت ۶ بخش اصلی داشته باشد:
+
+خانه
+
+آزمایش‌ها
+
+هر آزمایش یک صفحه مستقل داشته باشد:
+
+معرفی و هدف
+
+مبانی نظری
+
+وسایل مورد نیاز
+
+روش انجام آزمایش
+
+روابط و فرمول‌ها
+
+جدول ثبت داده‌ها
+
+محاسبات و نتیجه‌گیری
+
+ابزارهای محاسباتی
+
+محاسبه خطا
+
+محاسبه میانگین
+
+محاسبه خطای نسبی
+
+رسم نمودار
+
+مفاهیم پایه
+
+خطا، کمیت‌ها، نمودارها، Excel و قواعد گزارش‌کار
+
+آزمون و تمرین
+
+سؤالات مفهومی و آزمون‌های کوتاه برای هر آزمایش
+
+منابع
+
+دستورکار اصلی، منابع تکمیلی و تصاویر آموزشی
+
+۳. ابزارهای محاسباتی اضافه کنیم
+این بخش می‌تواند یکی از جذاب‌ترین قسمت‌های سایت باشد.
+
+مثلاً دانشجو چند اندازه‌گیری وارد کند و سایت محاسبات لازم را انجام دهد.
+
+نمونه ماشین‌حساب میانگین
+
+نمونه تعاملی
+مقادیر اندازه‌گیری را وارد کن
+10, 12, 11, 13, 14
+تعداد داده‌ها
+5
+میانگین
+12.0000
+این فقط نمونه محاسبه میانگین است؛ ابزار نهایی باید مطابق روش محاسباتی دستورکار ساخته شود.
+
+ابزارهای پیشنهادی:
+
+ابزار
+
+کاربرد
+
+Error Calculator
+
+محاسبات خطا
+
+Mean Calculator
+
+میانگین داده‌ها
+
+Graph Plotter
+
+رسم نمودار
+
+Data Table
+
+ثبت داده‌های آزمایش
+
+Unit Converter
+
+تبدیل واحدها
+
+برای رسم نمودار هم می‌توانیم از کتابخانه Chart.js استفاده کنیم.
+
+۴. محتوای علمی را کامل‌تر کنیم
+این قسمت از همه مهم‌تر است.
+
+در دستورکار، بخش مقدماتی شامل موضوعاتی مثل مفهوم خطا و خطای تخمینی، کمیت‌های اولیه و ثانویه، نمودار، Excel و قواعد نوشتن گزارش‌کار است. همچنین برای گزارش‌کار بر ثبت هدف، وسایل، روش انجام و جدول اندازه‌گیری همراه با واحد تأکید شده است. 
+دستور_کار_آزمایشگاه_فیزیک_1_دانشگاه_شهید_بهشتی (2).pdf
+ 
+دستور_کار_آزمایشگاه_فیزیک_1_دانشگاه_شهید_بهشتی (2).pdf
+
+پس پیشنهاد می‌کنم برای هر آزمایش یک قالب ثابت داشته باشیم و مطالب را مستقیماً از PDF استخراج کنیم.
+
+یک نکته مهم: در کد قبلی بعضی توضیحات، شماره صفحات و جزئیات آزمایش‌ها هنوز نیاز به تطبیق با متن اصلی دارند. قبل از انتشار نسخه نهایی باید آن‌ها را بررسی کنیم؛ نمی‌خواهیم سایت آموزشی اطلاعات نادرست داشته باشد.
+
+۵. چه تغییراتی را اول انجام بدهیم؟
+من این ترتیب را پیشنهاد می‌کنم:
+
+اولویت
+
+تغییر
+
+اهمیت
+
+۱
+
+اصلاح ساختار صفحات و منوها
+
+خیلی زیاد
+
+۲
+
+صفحه اختصاصی برای هر آزمایش
+
+خیلی زیاد
+
+۳
+
+اضافه کردن تصاویر واقعی دستگاه‌ها
+
+زیاد
+
+۴
+
+ماشین‌حساب خطا و رسم نمودار
+
+خیلی زیاد
+
+۵
+
+آزمون‌های تعاملی
+
+زیاد
+
+۶
+
+انیمیشن و جزئیات ظاهری
+
+متوسط
+
+۷
+
+بهینه‌سازی برای موبایل
+
+خیلی زیاد
+
+۶. چند ایده برای متفاوت شدن سایت
+Uczelnie prywatne Lublin -  6 uczelni niepublicznych w Lublin
+تصاویر آزمایشگاه
+
+برای هر آزمایش تصویر دستگاه و تجهیزات مربوطه.
+
+Physics knowledge quiz 🕹️ Play online on SGameS
+آزمون آنلاین
+
+سؤالات چهارگزینه‌ای با نمایش پاسخ صحیح و توضیح.
+
+Graph Plotting App made with ChatGPT in 15 minutes – Physics Lens
+آزمایشگاه مجازی
+
+نمایش نمودار و بررسی تأثیر تغییر متغیرها.
+
+Aviation | Nominal - Unified Industrial Data Stack
+دفترچه آزمایش
+
+ثبت داده‌ها و نگهداری نتایج آزمایش‌ها.
+
+پیشنهاد نهایی من
+اگر جای تو بودم، نسخه دوم سایت را با این مشخصات می‌ساختم:
+
+طراحی مدرن و حرفه‌ای با تم سرمه‌ای.
+
+صفحه اصلی جذاب با معرفی درس.
+
+۹ کارت آزمایش با تصاویر واقعی.
+
+صفحه جداگانه برای هر آزمایش.
+
+نمایش فرمول‌ها با نگارش ریاضی استاندارد.
+
+ماشین‌حساب محاسبات آزمایشگاهی.
+
+امکان وارد کردن داده و رسم نمودار.
+
+آزمون آنلاین.
+
+دسترسی به PDF اصلی دستورکار.
+
+فقط یک سؤال مهم دارم تا مسیر طراحی نسخه دوم را مشخص کنیم:
+
+۱. کدام سبک طراحی را بیشتر می‌پسندی؟
+
+
+سرمه‌ای و آبی، علمی و مدرن
+
+سفید و آبی، مینیمال و دانشگاهی
+
+ترکیب حالت روشن و تاریک
+۲. چقدر می‌خواهی سایت کامل باشد؟
+
+
+نسخه ساده و شیک با معرفی آزمایش‌ها
+
+نسخه کامل با محاسبات، نمودار و آزمون
+
+نسخه پیشرفته با آزمایشگاه مجازی و دفترچه آزمایش
+می‌خواهم نتیجه نهایی چیزی باشد که بتوانی با افتخار به‌عنوان یک پروژه دانشگاهی و نمونه‌کار برنامه‌نویسی در GitHub ارائه‌اش کنی.
+
+هر 5 تا پیشنهادی رو که دادی 
+عملی کن
+حتماً. هر پنج قابلیت را به سایت اضافه می‌کنم و آن‌ها را به شکل بخش‌های واقعاً قابل استفاده پیاده‌سازی می‌کنم:
+
+تحلیل خطا و اندازه‌گیری
+
+آزمایش آونگ ساده
+
+آزمایش قانون هوک
+
+رسم نمودار از داده‌های آزمایش
+
+ساخت گزارش آزمایش
+
+محتوای علمی را از همان دستورکار آزمایشگاه فیزیک ۱ می‌گیرم؛ داده‌های نمونه را هم به‌عنوان داده واقعی آزمایش جا نمی‌زنم. ابزارهای محاسباتی با داده‌هایی که خودت وارد می‌کنی کار خواهند کرد.
+
+برای نسخه دوم سایت آزمایشگاه فیزیک، سبک طراحی: سرمه‌ای و آبی؛ سطح امکانات: کامل با محاسبات و نمودار و آزمون. بر اساس این انتخاب نسخه دوم را طراحی و کدگذاری کن.
+
+نسخه دوم سایت با طراحی سرمه‌ای و آبی و امکانات کامل آماده شد. این نسخه فقط یک طرح ظاهری نیست؛ محاسبه‌گرها، نمودار، آزمون و سازنده گزارش‌کار همگی عملکرد دارند.
+
+نسخه دوم آزمایشگاه فیزیک ۱
+
+آماده اجرا
+教师实验室 - 让教学更高效
+Physics Lab — Version 2
+شامل سه فایل اصلی HTML، CSS و JavaScript به همراه راهنمای نصب
+
+دریافت تمام فایل‌های سایت به‌صورت ZIP⁠
+
+دریافت جداگانه فایل‌ها
+
+index.html⁠
+
+style.css⁠
+
+script.js⁠
+
+README.md⁠
+
+امکاناتی که پیاده‌سازی شده‌اند
+۱. محاسبه‌گرها
+
+خطای نسبی و درصد خطا، دوره تناوب آونگ، شتاب گرانش و ثابت فنر.
+
+۲. رسم نمودار
+
+ورود داده‌های x و y، رسم نقاط، خط برازش و محاسبه معادله خط و R².
+
+۳. آزمون
+
+پنج پرسش تمرینی درباره آونگ، قانون هوک، خطا و مفاهیم آزمایشگاه همراه با بررسی پاسخ‌ها.
+
+۴. سازنده گزارش‌کار
+
+ورود مشخصات، هدف، وسایل، روش، داده‌ها و نتیجه‌گیری و ساخت پیش‌نویس قابل چاپ.
+
+۵. صفحات آموزشی آزمایش‌ها
+
+توضیحات آونگ ساده و قانون هوک، روابط اصلی، وسایل و بخش‌هایی از روش آزمایش.
+
+چطور روی GitHub اجرا کنی؟
+1. فایل ZIP را دریافت و از حالت فشرده خارج کن.
+
+2. سه فایل index.html، style.css و script.js را در صفحه اصلی مخزن GitHub قرار بده.
+
+3. یک پوشه با نام assets بساز و PDF دستورکار را با نام manual.pdf داخل آن قرار بده.
+
+4. وارد بخش Settings → Pages شو و گزینه Deploy from a branch، شاخه main و پوشه / (root) را انتخاب کن.
+
+5. بعد از انتشار، سایتت در آدرس GitHub Pages قابل مشاهده خواهد بود.
+
+یک نکته مهم درباره محتوای علمی: عنوان آزمایش‌ها و بخش‌های مربوط به آونگ و قانون هوک را بر اساس دستورکار ارسالی تنظیم کردم. فهرست دستورکار، آونگ ساده را آزمایش شماره ۲ در صفحه ۲۷ و قانون هوک را آزمایش شماره ۳ در صفحه ۳۴ معرفی می‌کند. 
+دستور_کار_آزمایشگاه_فیزیک_1_دانشگاه_شهید_بهشتی (2).pdf
+ فرمول‌ها و توضیحات آموزشی نیز بر همین مبنا درج شده‌اند؛ داده‌های نمایشی نمودار، داده واقعی آزمایش نیستند و باید با اندازه‌گیری‌های خودت جایگزین شوند.
+
+پیشنهاد من: اول ZIP را دانلود کن و سایت را روی کامپیوتر باز کن. بعد می‌توانیم مرحله بعدی را روی کامل کردن صفحات تمام ۹ آزمایش دستورکار انجام بدهیم.
+
+
+index.html
+HTML
+
+style.css
+Code
+
+script.js
+Code
+
+README.md
+Document
+https://noishin.github.io/Physics-Lab/
+اینو بهتر کن و همه آزمایش هایی که توی پی دی اف هست را در بر بگیرذ
+
+حتماً. سایت فعلی را باید از حالت «معرفی دو آزمایش» به یک وب‌سایت کامل آزمایشگاه فیزیک ۱ تبدیل کنیم؛ یعنی هر ۹ آزمایش موجود در دستورکار داخل سایت باشند، نه فقط آونگ ساده و قانون هوک.
+
+فهرست دستورکار را بررسی کردم. این ۹ آزمایش باید پوشش داده شوند:
+
+آشنایی با وسایل اندازه‌گیری
+
+آونگ ساده
+
+قانون هوک و حرکت نوسانی ساده
+
+اندازه‌گیری ضریب اصطکاک
+
+آونگ کاتر
+
+ترکیب نیروها و کار با قرقره‌ها
+
+اندازه‌گیری لختی دورانی
+
+حرکت پرتابی و حرکت سقوط آزاد
+
+اندازه‌گیری ضریب انبساط طولی
+
+علاوه بر این‌ها، بخش اول PDF درباره خطاهای اندازه‌گیری، انواع کمیت‌ها، نمودار، Excel و قواعد گزارش‌کار است؛ این بخش را هم در ساختار سایت لحاظ می‌کنم.
+
+نسخه کامل آماده است
+نسخه جدید را با طراحی سرمه‌ای و آبی آماده کردم. علاوه بر اضافه شدن هر ۹ آزمایش، امکانات نسخه قبلی هم حفظ و کامل‌تر شده‌اند.
+
+فایل کامل سایت
+بسته کامل سایت
+
+شامل HTML، CSS، JavaScript، راهنما و PDF اصلی · حدود ۶ مگابایت
+
+دانلود نسخه کامل سایت (ZIP)⁠
+
+فایل‌های جداگانه
+
+index.html⁠
+
+style.css⁠
+
+script.js⁠
+
+README.md⁠
+
+فایل PDF دستورکار⁠
+
+امکانات نسخه جدید:
+
+هر ۹ آزمایش با توضیحات اولیه، موضوعات اصلی و لینک مستقیم به صفحه مربوط در PDF
+
+بخش مبانی آزمایش شامل خطا، کمیت‌ها، نمودار، Excel و گزارش‌کار
+
+جست‌وجو و دسته‌بندی آزمایش‌ها
+
+محاسبه خطای نسبی، آونگ ساده، قانون هوک و ضریب اصطکاک
+
+رسم نمودار پراکندگی، خط برازش و محاسبه 
+R
+2
+R 
+2
+ 
+
+آزمون تعاملی
+
+ساخت پیش‌نویس گزارش‌کار و چاپ آن
+
+حالت روشن و تاریک و طراحی واکنش‌گرا برای موبایل
+
+چطور نسخه جدید را روی GitHub قرار بدهی؟
+
+1. فایل ZIP را دانلود و از حالت فشرده خارج کن.
+
+2. وارد مخزن Physics-Lab در GitHub شو.
+
+3. فایل‌های قبلی index.html، style.css و script.js را با فایل‌های جدید جایگزین کن.
+
+4. پوشه assets را هم در ریشه مخزن آپلود کن. داخل آن فایل manual.pdf قرار دارد.
+
+5. تغییرات را Commit کن و چند لحظه برای انتشار GitHub Pages صبر کن.
+
+کد JavaScript را از نظر نحوی بررسی کردم و شناسه‌های مورد استفاده در اسکریپت همگی در HTML وجود دارند. فقط توجه کن که من امکان انتشار مستقیم تغییرات در مخزن GitHub تو را ندارم؛ باید این مرحله آپلود را خودت انجام بدهی.
+
+یک نکته مهم: توضیحات کارت‌ها مرور آموزشی آزمایش‌ها هستند؛ برای جزئیات کامل روش اجرا، جدول‌ها و دستورالعمل‌های دقیق، PDF اصلی داخل سایت قرار گرفته است. هیچ داده آزمایشی واقعی یا نتیجه‌گیری ساختگی به سایت اضافه نکرده‌ام.
+
+
+index.html
+HTML
+
+style.css
+Code
+
+script.js
+Code
+2 more
+برای ساخت و بهبود نسخه دوم سایت آزمایشگاه فیزیک، این سازنده AI سایت گزینه‌ای است.
+
+
+
+Ad
+همه اینارو به صورت کد برام ارسال کن
+
+Worked for 10s
+حتماً. کدهای سایت را به سه فایل جداگانه تقسیم کردم تا راحت‌تر بتوانی در GitHub قرار بدهی. هر سه فایل شامل کد کامل هستند:
+
+۱. فایل HTML
+ساختار اصلی سایت، معرفی ۹ آزمایش، بخش محاسبات، نمودار، آزمون و گزارش‌کار.
+
+دریافت کد کامل index.html⁠
+
+۲. فایل CSS
+تمام استایل‌های سایت، طراحی سرمه‌ای و آبی، واکنش‌گرایی، حالت روشن و تاریک.
+
+دریافت کد کامل style.css⁠
+
+۳. فایل JavaScript
+عملکرد دکمه‌ها، محاسبات فیزیک، رسم نمودار، آزمون و ساخت گزارش‌کار.
+
+دریافت کد کامل script.js⁠
+
+۴. فایل PDF دستورکار
+این فایل را در پوشه‌ای به نام assets قرار بده و نامش را manual.pdf نگه دار.
+
+دریافت PDF دستورکار⁠
+
+ساختار نهایی مخزن GitHub
+Physics-Lab/
+│
+├── index.html
+├── style.css
+├── script.js
+│
+└── assets/
+    └── manual.pdf
+نکته: فایل‌های HTML، CSS و JavaScript را می‌توانی باز کنی و تمام کدشان را ببینی و کپی کنی. لازم نیست کدها را در یک فایل قرار بدهی؛ هرکدام باید جداگانه در مخزن باشند.
+
+
+index.html
+HTML
+
+style.css
+Code
+
+script.js
+Code
+
+manual.pdf
+PDF
+This might also interest you.
+
+
+
+Ad
+همه اینارو به صورت فایل تکست برام اینجا ارسال کن
+
+Worked for 12s
+همه کدهای سایت آزمایشگاه فیزیک ۱ را در یک فایل متنی با فرمت TXT قرار دادم. فایل شامل کدهای HTML، CSS، JavaScript و راهنمای پروژه است.
+
+فایل کامل کدهای سایت
+
+شامل تمام کدها در یک فایل متنی UTF-8
+
+آماده
+دانلود فایل متنی کامل کدها⁠
+
+اگر بخواهی هر کد را جداگانه هم داشته باشی:
+
+کد HTML⁠
+
+کد CSS⁠
+
+کد JavaScript⁠
+
+راهنمای پروژه⁠
+
+نکته: فایل PDF دستورکار آزمایشگاه داخل فایل متنی قرار نمی‌گیرد؛ باید آن را جداگانه در پوشه assets با نام manual.pdf نگه داری.
+
+
+Physics_Lab_All_Codes.txt
+Document
+
+index_Physics_Lab.txt
+Document
+
+style_Physics_Lab.txt
+Document
+2 more
+This might also interest you.
+
+
+
+Ad
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>آزمایشگاه فیزیک یک | دانشگاه شهید بهشتی</title>
-
-    <meta name="description"
-          content="مرجع آموزشی آزمایشگاه فیزیک یک، شامل آزمایش‌ها، مفاهیم، خطاهای اندازه‌گیری و راهنمای گزارش کار">
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script src="script.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="درگاه آموزشی آزمایشگاه فیزیک ۱ دانشگاه شهید بهشتی؛ معرفی ۹ آزمایش، محاسبات، رسم نمودار، آزمون و راهنمای گزارش‌کار">
+<meta name="theme-color" content="#071a33"><title>آزمایشگاه فیزیک ۱ | درگاه آموزشی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<header class="header"><a class="brand" href="#home"><span class="brand-icon">Φ</span><span><b>آزمایشگاه فیزیک ۱</b><small>درگاه یادگیری و تحلیل آزمایش</small></span></a><button class="menu-btn" id="menuBtn" aria-label="منو">☰</button><nav id="nav"><a href="#experiments">آزمایش‌ها</a><a href="#basics">مبانی آزمایش</a><a href="#tools">محاسبات</a><a href="#graph">نمودار</a><a href="#quiz">آزمون</a><a href="#report">گزارش‌کار</a><a href="#manual">PDF دستورکار</a></nav><button class="theme-btn" id="themeBtn" aria-label="تغییر پوسته">◐</button></header>
+<main id="home">
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> PHYSICS LABORATORY · 01</span><h1>از اندازه‌گیری<br><em>تا درک فیزیک</em></h1><p>همه آزمایش‌های دستورکار فیزیک یک، همراه با مرور مفاهیم، ابزارهای محاسباتی، رسم نمودار و آماده‌سازی گزارش‌کار؛ در یک محیط یکپارچه.</p><div class="hero-actions"><a class="btn primary" href="#experiments">دیدن ۹ آزمایش <span>←</span></a><a class="btn secondary" href="assets/manual.pdf" target="_blank">مطالعه PDF دستورکار ↗</a></div><div class="hero-tags"><span>۹ آزمایش</span><span>محاسبات تعاملی</span><span>نمودار و برازش</span><span>آزمون تمرینی</span></div></div><div class="hero-art"><div class="ring r1"></div><div class="ring r2"></div><div class="core">Φ</div><div class="float f1"><small>اندازه‌گیری</small><b>Δx ± ε</b></div><div class="float f2"><small>تحلیل داده</small><b>y = ax + b</b></div><div class="art-label">MEASURE · ANALYZE · UNDERSTAND</div></div></section>
+<section class="stats"><div><b>۰۹</b><span>آزمایش در دستورکار</span></div><div><b>۰۵</b><span>موضوع مبانی آزمایش</span></div><div><b>۰۴</b><span>ابزار محاسباتی</span></div><div><b>۰۱</b><span>محیط یکپارچه یادگیری</span></div></section>
+<section class="section" id="experiments"><div class="section-head"><div><span class="eyebrow">THE LAB MANUAL</span><h2>آزمایش‌های آزمایشگاه</h2><p>هر ۹ آزمایش بخش دوم دستورکار در این قسمت قرار گرفته‌اند. برای دیدن مرور هر آزمایش، کارت را باز کن.</p></div><span class="section-no">۰۱ / آزمایش‌ها</span></div>
+<div class="search-row"><label class="search"><span>⌕</span><input id="searchExp" type="search" placeholder="جست‌وجو در عنوان یا موضوع آزمایش..."></label><select id="categoryFilter" aria-label="فیلتر موضوع"><option value="all">همه موضوع‌ها</option><option value="measurement">اندازه‌گیری</option><option value="oscillation">نوسان</option><option value="mechanics">مکانیک و نیرو</option><option value="thermal">حرارت</option></select><span id="resultCount" class="count">۹ آزمایش</span></div>
+<div class="experiments" id="experimentGrid">
+<article class="exp-card" data-category="measurement" data-search="آشنایی وسایل اندازه گیری کولیس ریزسنج میکرومتر تقعرسنج گوی سنج خطا"><div class="exp-top"><span class="exp-number">۰۱</span><span class="pill">اندازه‌گیری</span></div><div class="exp-visual measure">⌖</div><h3>آشنایی با وسایل اندازه‌گیری</h3><p>شناخت ابزارهای اندازه‌گیری طول، قطر و ضخامت و تمرین خواندن مقیاس ابزارها.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۱۹</span><span>آزمایش ۱</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>محورهای اصلی</h4><ul><li>آشنایی با کولیس و ورنیه</li><li>اندازه‌گیری قطر داخلی و خارجی</li><li>کار با ریزسنج (میکرومتر)</li><li>آشنایی با گوی‌سنج و تقعرسنج</li></ul><p>دقت ابزار و نحوه خواندن درجه‌ها در نتیجه اندازه‌گیری مؤثر است. خطای صفر ابزار نیز باید بررسی شود.</p><a class="text-link" href="assets/manual.pdf#page=19" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="oscillation" data-search="آونگ ساده دوره تناوب طول گرانش شتاب دامنه"><div class="exp-top"><span class="exp-number">۰۲</span><span class="pill">نوسان</span></div><div class="exp-visual pend">◉</div><h3>آونگ ساده</h3><p>بررسی حرکت آونگ ساده، مطالعه رابطه دوره تناوب و طول آونگ و اندازه‌گیری شتاب گرانش.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۲۷</span><span>آزمایش ۲</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>رابطه‌های اصلی</h4><div class="formula" dir="ltr">T = 2π√(L/g) &nbsp; · &nbsp; g = 4π²L/T²</div><p>در دستورکار برای تقریب زاویه کوچک شرط θ کمتر از ۶ درجه ذکر شده است. زمان چند نوسان اندازه‌گیری و دوره تناوب از آن محاسبه می‌شود.</p><h4>وسایل ذکرشده</h4><p>پایه و گیره، گلوله‌های با جرم و جنس متفاوت، نخ سبک و کرونومتر یا زمان‌سنج دیجیتال.</p><a class="text-link" href="assets/manual.pdf#page=27" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="oscillation" data-search="قانون هوک فنر حرکت نوسانی ساده ثابت کشسانی جرم"><div class="exp-top"><span class="exp-number">۰۳</span><span class="pill">کشسانی و نوسان</span></div><div class="exp-visual spring">〰</div><h3>قانون هوک و حرکت نوسانی ساده</h3><p>بررسی افزایش طول فنر با اعمال نیرو و اندازه‌گیری دوره نوسان جرم آویخته از فنر.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۳۴</span><span>آزمایش ۳</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>رابطه‌های اصلی</h4><div class="formula" dir="ltr">F = −kx &nbsp; · &nbsp; mg = kb &nbsp; · &nbsp; T = 2π√(m/k)</div><p>آزمایش شامل بررسی رابطه نیروی کشسانی و تغییر طول فنر و مطالعه حرکت نوسانی جرم و فنر است. مقدار ثابت فنر از داده‌های اندازه‌گیری‌شده به دست می‌آید.</p><a class="text-link" href="assets/manual.pdf#page=34" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="mechanics" data-search="ضریب اصطکاک جنبشی ایستایی سطح افقی شیب دار نخ استوانه"><div class="exp-top"><span class="exp-number">۰۴</span><span class="pill">مکانیک و نیرو</span></div><div class="exp-visual friction">⇄</div><h3>اندازه‌گیری ضریب اصطکاک</h3><p>یافتن ضریب اصطکاک جنبشی با استفاده از سطح افقی و سطح شیب‌دار و بررسی اصطکاک نخ روی استوانه.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۴۰</span><span>آزمایش ۴</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>محورهای اصلی</h4><ul><li>شناخت نیروی اصطکاک ایستایی و جنبشی</li><li>بررسی آستانه حرکت جسم</li><li>اندازه‌گیری با سطح افقی و سطح شیب‌دار</li><li>بررسی اصطکاک نخ روی استوانه</li></ul><p>در این آزمایش باید وضعیت سکون، آستانه حرکت و حرکت جسم از یکدیگر تفکیک شوند.</p><a class="text-link" href="assets/manual.pdf#page=40" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="oscillation" data-search="آونگ کاتر کاتِر اندازه گیری شتاب گرانش آونگ دوطرفه"><div class="exp-top"><span class="exp-number">۰۵</span><span class="pill">نوسان</span></div><div class="exp-visual kater">↕</div><h3>آونگ کاتر</h3><p>استفاده از آونگ دوطرفه و برابر کردن دوره‌های دو سوی آونگ برای تعیین طول معادل و محاسبه شتاب گرانش.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۴۹</span><span>آزمایش ۵</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>ایده اصلی</h4><p>دستورکار، آونگ کاتر را روشی برای تعیین دقیق‌تر شتاب گرانش معرفی می‌کند؛ در آن دوره نوسان حول دو محور و فاصله وزنه قابل تنظیم بررسی می‌شود.</p><h4>وسایل ذکرشده</h4><p>آونگ کاتر، پایه سنگین، کرونومتر و خط‌کش.</p><a class="text-link" href="assets/manual.pdf#page=49" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="mechanics" data-search="ترکیب نیروها بردار برآیند قرقره مزیت مکانیکی بازده"><div class="exp-top"><span class="exp-number">۰۶</span><span class="pill">نیرو و ماشین ساده</span></div><div class="exp-visual pulley">⚙</div><h3>ترکیب نیروها و کار با قرقره‌ها</h3><p>بررسی برآیند نیروهای هم‌صفحه و آشنایی با مزیت مکانیکی و بازده در ترکیب‌های مختلف قرقره‌ها.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۵۴</span><span>آزمایش ۶</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>دو بخش آزمایش</h4><ol><li>به‌دست آوردن برآیند نیروها با روش‌های برداری و بررسی عملی با میز نیرو</li><li>بررسی مزیت مکانیکی نظری و عملی و بازده ترکیب‌های قرقره</li></ol><p>در بخش بردارها، دستورکار روش متوازی‌الاضلاع، چندضلعی و تجزیه بردارها را شرح می‌دهد.</p><a class="text-link" href="assets/manual.pdf#page=54" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="mechanics" data-search="لختی دورانی گشتاور لختی حرکت پیچشی فنر دیسک کره استوانه"><div class="exp-top"><span class="exp-number">۰۷</span><span class="pill">حرکت دورانی</span></div><div class="exp-visual inertia">⟳</div><h3>اندازه‌گیری لختی دورانی</h3><p>اندازه‌گیری گشتاور لختی اجسام مختلف با استفاده از حرکت نوسانی پیچشی.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۶۴</span><span>آزمایش ۷</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>رابطه‌های اصلی</h4><div class="formula" dir="ltr">I = Σmr² &nbsp; · &nbsp; T = 2π√(I/D)</div><p>در دستورکار، لختی دورانی به جرم و نحوه توزیع آن نسبت به محور دوران وابسته است. دوره نوسان پیچشی برای محاسبه لختی دورانی به کار می‌رود.</p><h4>وسایل ذکرشده</h4><p>فنر پیچشی، اجسام با لختی دورانی مختلف مانند کره، میله، دیسک و استوانه، زمان‌سنج، ترازو و خط‌کش.</p><a class="text-link" href="assets/manual.pdf#page=64" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="mechanics" data-search="حرکت پرتابی سقوط آزاد سرعت اولیه گرانش مسیر سهمی"><div class="exp-top"><span class="exp-number">۰۸</span><span class="pill">حرکت‌شناسی</span></div><div class="exp-visual projectile">↗</div><h3>حرکت پرتابی و حرکت سقوط آزاد</h3><p>مطالعه حرکت پرتابی و بررسی مؤلفه‌های حرکت، همراه با اندازه‌گیری‌های مربوط به سقوط آزاد.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۷۰</span><span>آزمایش ۸</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>محورهای اصلی</h4><ul><li>تجزیه حرکت پرتابی به راستاهای افقی و عمودی</li><li>بررسی مسیر حرکت پرتابه</li><li>اندازه‌گیری زمان و فاصله حرکت</li><li>مطالعه حرکت سقوط آزاد</li></ul><p>در دستورکار برای بخش حرکت پرتابی، ریل شیب‌دار، گلوله فلزی، متر، کاغذ و کربن، کرونومتر و حسگر مادون قرمز ذکر شده‌اند.</p><a class="text-link" href="assets/manual.pdf#page=70" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+<article class="exp-card" data-category="thermal" data-search="ضریب انبساط طولی حرارت فلز برنج مس آلومینیوم دما"><div class="exp-top"><span class="exp-number">۰۹</span><span class="pill">حرارت</span></div><div class="exp-visual thermal">♨</div><h3>اندازه‌گیری ضریب انبساط طولی</h3><p>بررسی تغییر طول فلزها در اثر تغییر دما و اندازه‌گیری ضریب انبساط طولی نمونه‌های فلزی.</p><div class="exp-meta"><span>شروع دستورکار: صفحه ۷۶</span><span>آزمایش ۹</span></div><details><summary>مرور آزمایش و نکات</summary><div class="detail-body"><h4>ایده اصلی</h4><p>دستورکار بیان می‌کند که فلزات با تغییر دما دچار انقباض یا انبساط می‌شوند و برای هر فلز ضریب انبساط طولی تعریف می‌شود.</p><h4>وسایل ذکرشده</h4><p>پایه، میله‌های توخالی از جنس برنج، مس و آلومینیوم، صفحه مدرج، دستگاه تولید بخار، دماسنج دیجیتال، چراغ گازی و بالن.</p><a class="text-link" href="assets/manual.pdf#page=76" target="_blank">باز کردن صفحات این آزمایش در PDF ↗</a></div></details></article>
+</div><div class="source-note">عنوان‌ها و شماره صفحات بر اساس فهرست دستورکار PDF تنظیم شده‌اند. توضیحات هر کارت، مرور کوتاه موضوع آزمایش است؛ برای روش کامل، جدول‌ها و جزئیات اجرایی، PDF اصلی را مطالعه کن.</div></section>
+<section class="section basics" id="basics"><div class="section-head"><div><span class="eyebrow">BEFORE THE EXPERIMENT</span><h2>مبانی و مهارت‌های آزمایشگاهی</h2><p>بخش اول دستورکار، پنج موضوع مقدماتی را پوشش می‌دهد.</p></div><span class="section-no">۰۲ / مبانی</span></div><div class="basic-grid"><article><span>01</span><h3>خطا و خطای تخمینی</h3><p>مفهوم خطا، خطای مطلق، خطای نسبی و عوامل مؤثر بر عدم قطعیت اندازه‌گیری.</p><a href="assets/manual.pdf#page=4" target="_blank">مطالعه از صفحه ۴ ↗</a></article><article><span>02</span><h3>انواع کمیت‌ها</h3><p>آشنایی با کمیت‌های اولیه و کمیت‌های محاسبه‌شده و خطای اندازه‌گیری آن‌ها.</p><a href="assets/manual.pdf#page=6" target="_blank">مطالعه از صفحه ۶ ↗</a></article><article><span>03</span><h3>نمودار</h3><p>نکات مربوط به رسم نمودار و استفاده از نمودار برای تحلیل داده‌های آزمایش.</p><a href="assets/manual.pdf#page=9" target="_blank">مطالعه از صفحه ۹ ↗</a></article><article><span>04</span><h3>کار با Excel</h3><p>آشنایی با استفاده از نرم‌افزار Excel در پردازش داده‌های آزمایشگاهی.</p><a href="assets/manual.pdf#page=14" target="_blank">مطالعه از صفحه ۱۴ ↗</a></article><article><span>05</span><h3>قواعد نوشتن گزارش‌کار</h3><p>مرور چارچوب و نکات نگارش گزارش‌کار آزمایشگاه.</p><a href="assets/manual.pdf#page=17" target="_blank">مطالعه از صفحه ۱۷ ↗</a></article></div></section>
+<section class="section tools" id="tools"><div class="section-head"><div><span class="eyebrow">CALCULATION DESK</span><h2>میز محاسبات</h2><p>مقادیر اندازه‌گیری‌شده خودت را وارد کن؛ این ابزارها داده آزمایشی تولید نمی‌کنند.</p></div><span class="section-no">۰۳ / محاسبات</span></div><div class="tool-grid">
+<article class="tool-card"><div class="tool-title"><span>±</span><div><h3>خطای نسبی و درصد خطا</h3><small>برای کمیت اندازه‌گیری‌شده</small></div></div><label>مقدار اندازه‌گیری‌شده<input id="measured" type="number" step="any" placeholder="مثلاً 12.5"></label><label>خطای مطلق تخمینی<input id="absError" type="number" min="0" step="any" placeholder="مثلاً 0.1"></label><button class="btn primary" id="errorCalc">محاسبه</button><output id="errorOut">نتیجه اینجا نمایش داده می‌شود.</output></article>
+<article class="tool-card"><div class="tool-title"><span>↝</span><div><h3>آونگ ساده</h3><small>محاسبه دوره تناوب و g</small></div></div><label>طول آونگ L (m)<input id="length" type="number" min="0" step="any"></label><label>زمان کل t (s)<input id="time" type="number" min="0" step="any"></label><label>تعداد نوسان N<input id="cycles" type="number" min="1" step="1"></label><button class="btn primary" id="pendCalc">محاسبه</button><output id="pendOut">نتیجه اینجا نمایش داده می‌شود.</output></article>
+<article class="tool-card"><div class="tool-title"><span>〰</span><div><h3>قانون هوک</h3><small>ثابت کشسانی در حالت تعادل</small></div></div><label>جرم m (kg)<input id="mass" type="number" min="0" step="any"></label><label>افزایش طول x (m)<input id="extension" type="number" min="0" step="any"></label><label>شتاب گرانش g (m/s²)<input id="gravity" type="number" min="0" step="any" value="9.81"></label><button class="btn primary" id="hookeCalc">محاسبه</button><output id="hookeOut">نتیجه اینجا نمایش داده می‌شود.</output></article>
+<article class="tool-card"><div class="tool-title"><span>μ</span><div><h3>ضریب اصطکاک</h3><small>بر اساس نیروی اصطکاک و نیروی عمودی</small></div></div><label>نیروی اصطکاک F (N)<input id="frictionForce" type="number" min="0" step="any"></label><label>نیروی عمودی N (N)<input id="normalForce" type="number" min="0" step="any"></label><button class="btn primary" id="frictionCalc">محاسبه</button><output id="frictionOut">نتیجه اینجا نمایش داده می‌شود.</output><small class="tool-note">رابطه μ = F/N برای حالت متناظر با داده‌های واردشده؛ نوع اصطکاک را مطابق آزمایش مشخص کن.</small></article>
+</div><p class="notice">یادآوری: واحدها را یکسان وارد کن. محاسبه‌گرها جایگزین دستورکار، تحلیل فیزیکی یا بررسی خطای آزمایش نیستند.</p></section>
+<section class="section graph" id="graph"><div class="section-head"><div><span class="eyebrow">DATA VISUALIZATION</span><h2>رسم نمودار و برازش خطی</h2><p>داده‌های واقعی خودت را وارد کن؛ هر سطر شامل یک زوج x و y باشد.</p></div><span class="section-no">۰۴ / نمودار</span></div><div class="graph-layout"><div class="graph-form"><label>داده‌ها (هر سطر: x,y)<textarea id="points" rows="9" placeholder="مثلاً: 1, 2.1&#10;2, 4.0&#10;3, 6.2"></textarea></label><small>اعداد بالا صرفاً نمونه قالب ورود هستند؛ قبل از تحلیل، آن‌ها را با داده‌های اندازه‌گیری‌شده خودت جایگزین کن.</small><div class="two-input"><label>عنوان محور x<input id="xTitle" value="محور x"></label><label>عنوان محور y<input id="yTitle" value="محور y"></label></div><button class="btn primary" id="plotBtn">رسم نمودار</button><button class="btn secondary" id="clearBtn">پاک کردن</button><output id="fitOut">پس از ورود حداقل دو نقطه، نتیجه برازش نمایش داده می‌شود.</output></div><div class="chart-wrap"><canvas id="plot" width="900" height="520"></canvas><div class="legend"><span class="dot"></span> داده‌های اندازه‌گیری <span class="line"></span> خط برازش</div></div></div></section>
+<section class="section quiz" id="quiz"><div class="section-head"><div><span class="eyebrow">CHECK YOUR KNOWLEDGE</span><h2>آزمون کوتاه فیزیک ۱</h2><p>برای مرور مفاهیم پایه و موضوع آزمایش‌ها.</p></div><span class="section-no">۰۵ / تمرین</span></div><div class="quiz-card"><div class="progress"><i id="progress"></i></div><div class="quiz-meta"><span id="qNum">پرسش ۱ از ۶</span><span>آزمون تمرینی</span></div><h3 id="question">در آزمایش آونگ ساده، برای تقریب زاویه کوچک چه شرطی در دستورکار آمده است؟</h3><div id="answers" class="answers"></div><p id="feedback" aria-live="polite"></p><div class="quiz-actions"><button class="btn secondary" id="restartQuiz">شروع دوباره</button><button class="btn primary" id="nextQuiz" disabled>پرسش بعدی ←</button></div></div></section>
+<section class="section report" id="report"><div class="section-head"><div><span class="eyebrow">LAB REPORT WORKSPACE</span><h2>پیش‌نویس گزارش‌کار</h2><p>اطلاعات و مشاهدات خودت را وارد کن و نسخه قابل چاپ بساز.</p></div><span class="section-no">۰۶ / گزارش‌کار</span></div><form id="reportForm" class="report-form"><div class="two-input"><label>عنوان آزمایش<input name="title" required placeholder="مثلاً آزمایش آونگ ساده"></label><label>نام و نام خانوادگی<input name="student" required></label></div><div class="two-input"><label>تاریخ انجام آزمایش<input name="date" type="date"></label><label>شماره گروه<input name="group"></label></div><label>هدف آزمایش<textarea name="goal" rows="2"></textarea></label><label>وسایل مورد استفاده<textarea name="equipment" rows="2"></textarea></label><label>روش انجام آزمایش<textarea name="method" rows="3"></textarea></label><label>داده‌ها، جدول‌ها و محاسبات<textarea name="data" rows="4"></textarea></label><label>نتیجه‌گیری و منابع خطا<textarea name="conclusion" rows="3"></textarea></label><button class="btn primary" type="submit">ساخت پیش‌نویس و چاپ ↗</button></form><div class="notice">این ابزار فقط متن واردشده توسط دانشجو را قالب‌بندی می‌کند و هیچ داده، نتیجه یا نتیجه‌گیری علمی را به‌جای شما نمی‌سازد.</div></section>
+<section class="manual-banner" id="manual"><div class="manual-icon">▤</div><div><span class="eyebrow">ORIGINAL REFERENCE</span><h2>دستورکار کامل آزمایشگاه فیزیک یک</h2><p>نسخه کامل PDF شامل مبانی آزمایش، هر ۹ آزمایش، جدول‌ها و توضیحات اجرایی.</p></div><a class="btn primary" href="assets/manual.pdf" target="_blank">باز کردن فایل PDF ↗</a></section>
+</main><footer><div class="brand"><span class="brand-icon">Φ</span><span><b>آزمایشگاه فیزیک ۱</b><small>درگاه آموزشی دانشجویی</small></span></div><p>محتوای این درگاه بر اساس دستورکار آزمایشگاه فیزیک یک (حرارت و مکانیک) گردآوری شده است.</p><span>© <span id="year"></span> Physics Lab</span></footer>
+<script src="script.js"></script></body></html>
 
-<!-- Navigation -->
-<header class="header">
-    <nav class="navbar container">
 
-        <a href="#home" class="logo">
-            <span class="logo-icon">Φ</span>
-            <span>
-                <strong>Physics Lab</strong>
-                <small>آزمایشگاه فیزیک یک</small>
-            </span>
-        </a>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="باز کردن منو">☰</button>
 
-        <div class="nav-links" id="navLinks">
-            <a href="#home">خانه</a>
-            <a href="#about">درباره درس</a>
-            <a href="#experiments">آزمایش‌ها</a>
-            <a href="#concepts">مفاهیم</a>
-            <a href="#report">گزارش‌کار</a>
-        </div>
-
-        <button class="theme-toggle" id="themeToggle"
-                aria-label="تغییر تم">☾</button>
-
-    </nav>
-</header>
-
-
-<!-- Hero -->
-<main>
-
-<section class="hero" id="home">
-
-    <div class="hero-grid container">
-
-        <div class="hero-content">
-
-            <span class="eyebrow">
-                SHAHID BEHESHTI UNIVERSITY
-            </span>
-
-            <h1>
-                دنیای فیزیک را
-                <span>آزمایش کن!</span>
-            </h1>
-
-            <p>
-                یک مرجع آموزشی برای یادگیری مفاهیم فیزیک،
-                آشنایی با آزمایش‌های عملی، تحلیل داده‌ها
-                و آماده‌سازی گزارش‌کار آزمایشگاه فیزیک یک.
-            </p>
-
-            <div class="hero-actions">
-                <a href="#experiments" class="btn btn-primary">
-                    مشاهده آزمایش‌ها
-                </a>
-
-                <a href="#concepts" class="btn btn-outline">
-                    شروع یادگیری
-                </a>
-            </div>
-
-            <div class="hero-info">
-                <div>
-                    <strong>09</strong>
-                    <span>آزمایش</span>
-                </div>
-
-                <div>
-                    <strong>05</strong>
-                    <span>مبحث مقدماتی</span>
-                </div>
-
-                <div>
-                    <strong>01</strong>
-                    <span>مرجع آموزشی</span>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="hero-visual">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-
-            <div class="physics-symbol">Φ</div>
-
-            <div class="floating-card card-top">
-                <span>⚛</span>
-                <div>
-                    <strong>Physics</strong>
-                    <small>Explore the laws</small>
-                </div>
-            </div>
-
-            <div class="floating-card card-bottom">
-                <span>∑</span>
-                <div>
-                    <strong>Experiment</strong>
-                    <small>Learn by doing</small>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- About -->
-<section class="section container" id="about">
-
-    <div class="section-heading">
-        <span class="section-label">INTRODUCTION</span>
-        <h2>درباره آزمایشگاه فیزیک یک</h2>
-        <p>
-            آشنایی با اصول اندازه‌گیری، بررسی پدیده‌های مکانیکی
-            و حرارتی و تحلیل نتایج آزمایش‌ها.
-        </p>
-    </div>
-
-    <div class="about-grid">
-
-        <div class="about-card">
-            <span class="about-icon">📏</span>
-            <h3>اندازه‌گیری</h3>
-            <p>
-                آشنایی با وسایل اندازه‌گیری و نحوه ثبت
-                کمیت‌های فیزیکی.
-            </p>
-        </div>
-
-        <div class="about-card">
-            <span class="about-icon">📊</span>
-            <h3>تحلیل داده‌ها</h3>
-            <p>
-                بررسی داده‌های آزمایشگاهی، رسم نمودار
-                و تحلیل نتایج.
-            </p>
-        </div>
-
-        <div class="about-card">
-            <span class="about-icon">🧪</span>
-            <h3>آزمایش عملی</h3>
-            <p>
-                بررسی تجربی مفاهیم مکانیک و حرارت
-                در آزمایشگاه.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Experiments -->
-<section class="section experiments-section" id="experiments">
-
-    <div class="container">
-
-        <div class="section-heading">
-            <span class="section-label">LAB EXPERIMENTS</span>
-            <h2>آزمایش‌های آزمایشگاه</h2>
-            <p>
-                آزمایش مورد نظر خود را انتخاب کن و با موضوع آن آشنا شو.
-            </p>
-        </div>
-
-        <div class="experiment-tools">
-
-            <input
-                type="search"
-                id="searchInput"
-                placeholder="جست‌وجوی نام آزمایش..."
-                aria-label="جست‌وجوی آزمایش">
-
-            <select id="categoryFilter" aria-label="فیلتر آزمایش‌ها">
-                <option value="all">همه آزمایش‌ها</option>
-                <option value="measurement">اندازه‌گیری</option>
-                <option value="motion">حرکت و نوسان</option>
-                <option value="force">نیرو و مکانیک</option>
-                <option value="thermal">حرارت</option>
-            </select>
-
-        </div>
-
-        <div class="experiment-grid" id="experimentGrid">
-            <!-- Cards generated by JavaScript -->
-        </div>
-
-        <p class="empty-message" id="emptyMessage">
-            آزمایشی با این مشخصات پیدا نشد.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- Concepts -->
-<section class="section container" id="concepts">
-
-    <div class="section-heading">
-        <span class="section-label">BASIC KNOWLEDGE</span>
-        <h2>مفاهیم پایه آزمایشگاه</h2>
-        <p>
-            پیش از انجام آزمایش، با اصول اولیه اندازه‌گیری آشنا شو.
-        </p>
-    </div>
-
-    <div class="concept-grid">
-
-        <article class="concept-card">
-            <span class="concept-number">01</span>
-            <h3>خطا و خطای اندازه‌گیری</h3>
-            <p>
-                آشنایی با مفهوم خطا، خطای تخمینی،
-                خطای نسبی و درصد خطای نسبی.
-            </p>
-            <button class="text-btn"
-                    data-concept="errors">
-                مطالعه بیشتر ←
-            </button>
-        </article>
-
-        <article class="concept-card">
-            <span class="concept-number">02</span>
-            <h3>انواع کمیت‌ها</h3>
-            <p>
-                بررسی کمیت‌های اولیه و ثانویه
-                و نحوه محاسبه خطای آن‌ها.
-            </p>
-            <button class="text-btn"
-                    data-concept="quantities">
-                مطالعه بیشتر ←
-            </button>
-        </article>
-
-        <article class="concept-card">
-            <span class="concept-number">03</span>
-            <h3>نمودار</h3>
-            <p>
-                آشنایی با رسم نمودار و استفاده
-                از کاغذهای میلی‌متری و لگاریتمی.
-            </p>
-            <button class="text-btn"
-                    data-concept="graphs">
-                مطالعه بیشتر ←
-            </button>
-        </article>
-
-        <article class="concept-card">
-            <span class="concept-number">04</span>
-            <h3>نرم‌افزار Excel</h3>
-            <p>
-                آشنایی با کاربرد Excel
-                در تحلیل داده‌های آزمایشگاهی.
-            </p>
-            <button class="text-btn"
-                    data-concept="excel">
-                مطالعه بیشتر ←
-            </button>
-        </article>
-
-        <article class="concept-card">
-            <span class="concept-number">05</span>
-            <h3>نوشتن گزارش‌کار</h3>
-            <p>
-                آشنایی با ساختار و قواعد
-                نگارش گزارش آزمایش.
-            </p>
-            <button class="text-btn"
-                    data-concept="reports">
-                مطالعه بیشتر ←
-            </button>
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- Report -->
-<section class="section report-section" id="report">
-
-    <div class="container report-content">
-
-        <div>
-            <span class="section-label">LAB REPORT</span>
-            <h2>گزارش‌کار حرفه‌ای بنویس!</h2>
-            <p>
-                گزارش‌کار، نتایج و مراحل انجام آزمایش را
-                به شکلی منظم و قابل بررسی ثبت می‌کند.
-            </p>
-
-            <ul class="report-list">
-                <li>عنوان و هدف آزمایش</li>
-                <li>وسایل مورد نیاز</li>
-                <li>توضیح نحوه انجام آزمایش</li>
-                <li>جدول اندازه‌گیری‌ها و واحد کمیت‌ها</li>
-                <li>محاسبات و بررسی خطا</li>
-                <li>نتیجه‌گیری</li>
-            </ul>
-
-            <p class="note">
-                این فهرست برای راهنمایی اولیه است؛
-                جزئیات را مطابق دستورکار و خواسته استاد تنظیم کن.
-            </p>
-        </div>
-
-        <div class="report-visual">
-            <div class="report-paper">
-                <div class="paper-line title-line"></div>
-                <div class="paper-line"></div>
-                <div class="paper-line short"></div>
-                <div class="paper-chart">📈</div>
-                <div class="paper-line"></div>
-                <div class="paper-line short"></div>
-                <div class="paper-line"></div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Reference -->
-<section class="section container" id="reference">
-
-    <div class="reference-box">
-        <div>
-            <span class="section-label">REFERENCE</span>
-            <h2>منبع آموزشی</h2>
-            <p>
-                دستورکار آزمایشگاه فیزیک یک
-                (حرارت و مکانیک)، دانشکده مهندسی مکانیک و انرژی،
-                دانشگاه شهید بهشتی.
-            </p>
-            <p class="reference-small">
-                تألیف و گردآوری: مهین ولی‌محمد
-                <br>
-                ویرایش نهایی: پاییز ۱۳۹۸
-            </p>
-        </div>
-
-        <div class="reference-icon">📚</div>
-    </div>
-
-</section>
-
-</main>
-
-
-<!-- Modal -->
-<div class="modal" id="detailModal" aria-hidden="true">
-
-    <div class="modal-content">
-
-        <button class="modal-close" id="modalClose"
-                aria-label="بستن پنجره">×</button>
-
-        <span class="section-label" id="modalLabel">
-            PHYSICS LAB
-        </span>
-
-        <h2 id="modalTitle"></h2>
-
-        <div id="modalBody"></div>
-
-    </div>
-
-</div>
-
-
-<!-- Footer -->
-<footer class="footer">
-
-    <div class="container footer-content">
-
-        <div>
-            <h3>Physics Lab</h3>
-            <p>یادگیری فیزیک از مسیر تجربه و آزمایش</p>
-        </div>
-
-        <div>
-            <p>بر اساس دستورکار آزمایشگاه فیزیک یک دانشگاه شهید بهشتی</p>
-            <p>© 2026 Physics Lab</p>
-        </div>
-
-    </div>
-
-</footer>
-
-<button id="backToTop" aria-label="بازگشت به بالا">↑</button>
-
-</body>
-</html>
