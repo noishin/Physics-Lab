@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>آزمایشگاه فیزیک یک | دانشگاه شهید بهشتی</title>
+
+    <meta name="description"
+          content="مرجع آموزشی آزمایشگاه فیزیک یک، شامل آزمایش‌ها، مفاهیم، خطاهای اندازه‌گیری و راهنمای گزارش کار">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header class="header">
+    <nav class="navbar container">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">Φ</span>
+            <span>
+                <strong>Physics Lab</strong>
+                <small>آزمایشگاه فیزیک یک</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="باز کردن منو">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">خانه</a>
+            <a href="#about">درباره درس</a>
+            <a href="#experiments">آزمایش‌ها</a>
+            <a href="#concepts">مفاهیم</a>
+            <a href="#report">گزارش‌کار</a>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle"
+                aria-label="تغییر تم">☾</button>
+
+    </nav>
+</header>
+
+
+<!-- Hero -->
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-grid container">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                SHAHID BEHESHTI UNIVERSITY
+            </span>
+
+            <h1>
+                دنیای فیزیک را
+                <span>آزمایش کن!</span>
+            </h1>
+
+            <p>
+                یک مرجع آموزشی برای یادگیری مفاهیم فیزیک،
+                آشنایی با آزمایش‌های عملی، تحلیل داده‌ها
+                و آماده‌سازی گزارش‌کار آزمایشگاه فیزیک یک.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#experiments" class="btn btn-primary">
+                    مشاهده آزمایش‌ها
+                </a>
+
+                <a href="#concepts" class="btn btn-outline">
+                    شروع یادگیری
+                </a>
+            </div>
+
+            <div class="hero-info">
+                <div>
+                    <strong>09</strong>
+                    <span>آزمایش</span>
+                </div>
+
+                <div>
+                    <strong>05</strong>
+                    <span>مبحث مقدماتی</span>
+                </div>
+
+                <div>
+                    <strong>01</strong>
+                    <span>مرجع آموزشی</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="physics-symbol">Φ</div>
+
+            <div class="floating-card card-top">
+                <span>⚛</span>
+                <div>
+                    <strong>Physics</strong>
+                    <small>Explore the laws</small>
+                </div>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <span>∑</span>
+                <div>
+                    <strong>Experiment</strong>
+                    <small>Learn by doing</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About -->
+<section class="section container" id="about">
+
+    <div class="section-heading">
+        <span class="section-label">INTRODUCTION</span>
+        <h2>درباره آزمایشگاه فیزیک یک</h2>
+        <p>
+            آشنایی با اصول اندازه‌گیری، بررسی پدیده‌های مکانیکی
+            و حرارتی و تحلیل نتایج آزمایش‌ها.
+        </p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <span class="about-icon">📏</span>
+            <h3>اندازه‌گیری</h3>
+            <p>
+                آشنایی با وسایل اندازه‌گیری و نحوه ثبت
+                کمیت‌های فیزیکی.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <span class="about-icon">📊</span>
+            <h3>تحلیل داده‌ها</h3>
+            <p>
+                بررسی داده‌های آزمایشگاهی، رسم نمودار
+                و تحلیل نتایج.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <span class="about-icon">🧪</span>
+            <h3>آزمایش عملی</h3>
+            <p>
+                بررسی تجربی مفاهیم مکانیک و حرارت
+                در آزمایشگاه.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Experiments -->
+<section class="section experiments-section" id="experiments">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">LAB EXPERIMENTS</span>
+            <h2>آزمایش‌های آزمایشگاه</h2>
+            <p>
+                آزمایش مورد نظر خود را انتخاب کن و با موضوع آن آشنا شو.
+            </p>
+        </div>
+
+        <div class="experiment-tools">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="جست‌وجوی نام آزمایش..."
+                aria-label="جست‌وجوی آزمایش">
+
+            <select id="categoryFilter" aria-label="فیلتر آزمایش‌ها">
+                <option value="all">همه آزمایش‌ها</option>
+                <option value="measurement">اندازه‌گیری</option>
+                <option value="motion">حرکت و نوسان</option>
+                <option value="force">نیرو و مکانیک</option>
+                <option value="thermal">حرارت</option>
+            </select>
+
+        </div>
+
+        <div class="experiment-grid" id="experimentGrid">
+            <!-- Cards generated by JavaScript -->
+        </div>
+
+        <p class="empty-message" id="emptyMessage">
+            آزمایشی با این مشخصات پیدا نشد.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Concepts -->
+<section class="section container" id="concepts">
+
+    <div class="section-heading">
+        <span class="section-label">BASIC KNOWLEDGE</span>
+        <h2>مفاهیم پایه آزمایشگاه</h2>
+        <p>
+            پیش از انجام آزمایش، با اصول اولیه اندازه‌گیری آشنا شو.
+        </p>
+    </div>
+
+    <div class="concept-grid">
+
+        <article class="concept-card">
+            <span class="concept-number">01</span>
+            <h3>خطا و خطای اندازه‌گیری</h3>
+            <p>
+                آشنایی با مفهوم خطا، خطای تخمینی،
+                خطای نسبی و درصد خطای نسبی.
+            </p>
+            <button class="text-btn"
+                    data-concept="errors">
+                مطالعه بیشتر ←
+            </button>
+        </article>
+
+        <article class="concept-card">
+            <span class="concept-number">02</span>
+            <h3>انواع کمیت‌ها</h3>
+            <p>
+                بررسی کمیت‌های اولیه و ثانویه
+                و نحوه محاسبه خطای آن‌ها.
+            </p>
+            <button class="text-btn"
+                    data-concept="quantities">
+                مطالعه بیشتر ←
+            </button>
+        </article>
+
+        <article class="concept-card">
+            <span class="concept-number">03</span>
+            <h3>نمودار</h3>
+            <p>
+                آشنایی با رسم نمودار و استفاده
+                از کاغذهای میلی‌متری و لگاریتمی.
+            </p>
+            <button class="text-btn"
+                    data-concept="graphs">
+                مطالعه بیشتر ←
+            </button>
+        </article>
+
+        <article class="concept-card">
+            <span class="concept-number">04</span>
+            <h3>نرم‌افزار Excel</h3>
+            <p>
+                آشنایی با کاربرد Excel
+                در تحلیل داده‌های آزمایشگاهی.
+            </p>
+            <button class="text-btn"
+                    data-concept="excel">
+                مطالعه بیشتر ←
+            </button>
+        </article>
+
+        <article class="concept-card">
+            <span class="concept-number">05</span>
+            <h3>نوشتن گزارش‌کار</h3>
+            <p>
+                آشنایی با ساختار و قواعد
+                نگارش گزارش آزمایش.
+            </p>
+            <button class="text-btn"
+                    data-concept="reports">
+                مطالعه بیشتر ←
+            </button>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- Report -->
+<section class="section report-section" id="report">
+
+    <div class="container report-content">
+
+        <div>
+            <span class="section-label">LAB REPORT</span>
+            <h2>گزارش‌کار حرفه‌ای بنویس!</h2>
+            <p>
+                گزارش‌کار، نتایج و مراحل انجام آزمایش را
+                به شکلی منظم و قابل بررسی ثبت می‌کند.
+            </p>
+
+            <ul class="report-list">
+                <li>عنوان و هدف آزمایش</li>
+                <li>وسایل مورد نیاز</li>
+                <li>توضیح نحوه انجام آزمایش</li>
+                <li>جدول اندازه‌گیری‌ها و واحد کمیت‌ها</li>
+                <li>محاسبات و بررسی خطا</li>
+                <li>نتیجه‌گیری</li>
+            </ul>
+
+            <p class="note">
+                این فهرست برای راهنمایی اولیه است؛
+                جزئیات را مطابق دستورکار و خواسته استاد تنظیم کن.
+            </p>
+        </div>
+
+        <div class="report-visual">
+            <div class="report-paper">
+                <div class="paper-line title-line"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line short"></div>
+                <div class="paper-chart">📈</div>
+                <div class="paper-line"></div>
+                <div class="paper-line short"></div>
+                <div class="paper-line"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Reference -->
+<section class="section container" id="reference">
+
+    <div class="reference-box">
+        <div>
+            <span class="section-label">REFERENCE</span>
+            <h2>منبع آموزشی</h2>
+            <p>
+                دستورکار آزمایشگاه فیزیک یک
+                (حرارت و مکانیک)، دانشکده مهندسی مکانیک و انرژی،
+                دانشگاه شهید بهشتی.
+            </p>
+            <p class="reference-small">
+                تألیف و گردآوری: مهین ولی‌محمد
+                <br>
+                ویرایش نهایی: پاییز ۱۳۹۸
+            </p>
+        </div>
+
+        <div class="reference-icon">📚</div>
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- Modal -->
+<div class="modal" id="detailModal" aria-hidden="true">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="modalClose"
+                aria-label="بستن پنجره">×</button>
+
+        <span class="section-label" id="modalLabel">
+            PHYSICS LAB
+        </span>
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div>
+            <h3>Physics Lab</h3>
+            <p>یادگیری فیزیک از مسیر تجربه و آزمایش</p>
+        </div>
+
+        <div>
+            <p>بر اساس دستورکار آزمایشگاه فیزیک یک دانشگاه شهید بهشتی</p>
+            <p>© 2026 Physics Lab</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<button id="backToTop" aria-label="بازگشت به بالا">↑</button>
+
+</body>
+</html>
