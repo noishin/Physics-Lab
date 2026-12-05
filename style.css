@@ -1,0 +1,912 @@
+
+/* =========================
+   1. Variables
+========================= */
+
+:root {
+    --bg: #0b1220;
+    --surface: #121e31;
+    --surface-2: #18283e;
+    --text: #edf3fa;
+    --muted: #9aaabd;
+    --primary: #53a9e8;
+    --secondary: #e2b85c;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 15px 40px rgba(0,0,0,0.18);
+}
+
+body.light {
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --surface-2: #eaf0f7;
+    --text: #17283e;
+    --muted: #62738a;
+    --primary: #1879bb;
+    --secondary: #b98522;
+    --border: rgba(20,40,65,0.12);
+    --shadow: 0 15px 40px rgba(20,40,65,0.08);
+}
+
+
+/* =========================
+   2. General
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-label {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================
+   3. Header
+========================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    font-size: 27px;
+}
+
+.logo strong,
+.logo small {
+    display: block;
+}
+
+.logo strong {
+    font-size: 15px;
+}
+
+.logo small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.theme-toggle,
+.menu-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+
+/* =========================
+   4. Hero
+========================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, #173d61 0, transparent 38%),
+        var(--bg);
+    padding: 95px 0 85px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.eyebrow {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(37px, 5vw, 60px);
+    line-height: 1.5;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-content > p {
+    color: var(--muted);
+    max-width: 520px;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.hero-info {
+    display: flex;
+    gap: 45px;
+    margin-top: 55px;
+}
+
+.hero-info strong,
+.hero-info span {
+    display: block;
+}
+
+.hero-info strong {
+    color: var(--secondary);
+    font-size: 26px;
+}
+
+.hero-info span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero-visual {
+    height: 360px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(83,169,232,0.28);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 290px;
+    height: 290px;
+    transform: rotate(35deg) scaleX(0.55);
+}
+
+.orbit-two {
+    width: 360px;
+    height: 180px;
+    transform: rotate(-35deg);
+}
+
+.physics-symbol {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, #1d5e91, #10243b);
+    box-shadow: 0 0 80px rgba(83,169,232,0.25);
+    font-size: 100px;
+    color: #b9e2ff;
+}
+
+.floating-card {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 13px 18px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+}
+
+.floating-card span {
+    color: var(--secondary);
+    font-size: 28px;
+}
+
+.floating-card strong,
+.floating-card small {
+    display: block;
+}
+
+.floating-card strong {
+    font-size: 13px;
+}
+
+.floating-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.card-top {
+    top: 15px;
+    right: 0;
+}
+
+.card-bottom {
+    bottom: 20px;
+    left: 0;
+}
+
+
+/* =========================
+   5. About
+========================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+.about-icon {
+    font-size: 32px;
+}
+
+.about-card h3 {
+    margin: 15px 0 8px;
+    font-size: 17px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   6. Experiments
+========================= */
+
+.experiments-section {
+    background: var(--surface);
+}
+
+.experiment-tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.experiment-tools input,
+.experiment-tools select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 15px;
+    outline: none;
+}
+
+.experiment-tools input {
+    flex: 1;
+    min-width: 0;
+}
+
+.experiment-tools input:focus,
+.experiment-tools select:focus {
+    border-color: var(--primary);
+}
+
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.experiment-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.experiment-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.experiment-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.experiment-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    font-size: 25px;
+}
+
+.experiment-number {
+    font-size: 12px;
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+.experiment-card h3 {
+    font-size: 16px;
+    margin: 20px 0 10px;
+}
+
+.experiment-card p {
+    color: var(--muted);
+    font-size: 12px;
+    flex: 1;
+}
+
+.experiment-category {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--primary);
+    font-size: 11px;
+}
+
+.experiment-card button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.experiment-card button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   7. Concepts
+========================= */
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.concept-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.concept-number {
+    font-size: 34px;
+    color: var(--primary);
+    opacity: 0.6;
+    font-weight: 800;
+}
+
+.concept-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.concept-card p {
+    color: var(--muted);
+    font-size: 12px;
+    min-height: 55px;
+}
+
+.text-btn {
+    border: none;
+    background: none;
+    color: var(--secondary);
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+
+/* =========================
+   8. Report
+========================= */
+
+.report-section {
+    background: var(--surface);
+}
+
+.report-content {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.report-content h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.report-content p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.report-list {
+    list-style: none;
+    margin-top: 22px;
+}
+
+.report-list li {
+    padding: 7px 25px 7px 0;
+    position: relative;
+    font-size: 13px;
+}
+
+.report-list li::before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: var(--secondary);
+}
+
+.note {
+    margin-top: 18px;
+    font-size: 11px !important;
+}
+
+.report-visual {
+    display: grid;
+    place-items: center;
+}
+
+.report-paper {
+    width: 240px;
+    height: 300px;
+    background: #e8edf4;
+    border-radius: 8px;
+    padding: 30px 22px;
+    transform: rotate(-5deg);
+    box-shadow: 15px 20px 50px rgba(0,0,0,0.25);
+}
+
+.paper-line {
+    height: 5px;
+    width: 100%;
+    background: #9daec2;
+    border-radius: 5px;
+    margin: 14px 0;
+}
+
+.title-line {
+    width: 55%;
+    height: 9px;
+    background: #397aa9;
+    margin-bottom: 25px;
+}
+
+.paper-line.short {
+    width: 65%;
+}
+
+.paper-chart {
+    height: 80px;
+    margin: 18px 0;
+    background: #d3e4f2;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+}
+
+
+/* =========================
+   9. Reference
+========================= */
+
+.reference-box {
+    padding: 35px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #153a59, #10243b);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.reference-box h2 {
+    margin: 10px 0;
+    font-size: 26px;
+    color: white;
+}
+
+.reference-box p {
+    color: #d2e1ed;
+    font-size: 13px;
+}
+
+.reference-small {
+    margin-top: 15px;
+    font-size: 11px !important;
+}
+
+.reference-icon {
+    font-size: 85px;
+}
+
+
+/* =========================
+   10. Modal
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.75);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: min(650px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 23px;
+}
+
+.modal-content h2 {
+    margin: 15px 0;
+    font-size: 23px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.modal-content ul {
+    padding-right: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.modal-content .page-reference {
+    color: var(--secondary);
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+
+/* =========================
+   11. Footer
+========================= */
+
+.footer {
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer h3 {
+    font-size: 19px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================
+   12. Back to top
+========================= */
+
+#backToTop {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 22px;
+    display: none;
+    z-index: 90;
+}
+
+
+/* =========================
+   13. Responsive
+========================= */
+
+@media (max-width: 850px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        height: 300px;
+    }
+
+    .experiment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .concept-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-content {
+        grid-template-columns: 1fr;
+    }
+
+    .report-visual {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-right: auto;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 8px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-info {
+        gap: 23px;
+    }
+
+    .hero-visual {
+        height: 260px;
+    }
+
+    .physics-symbol {
+        width: 140px;
+        height: 140px;
+        font-size: 75px;
+    }
+
+    .about-grid,
+    .experiment-grid,
+    .concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiment-tools {
+        flex-direction: column;
+    }
+
+    .reference-box {
+        padding: 25px;
+    }
+
+    .reference-icon {
+        font-size: 50px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
