@@ -4,22 +4,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آزمایشگاه فیزیک ۱</title>
+<meta name="theme-color" content="#07172e">
+<title>آزمایشگاه فیزیک ۱ | محیط یادگیری تعاملی</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
 :root {
-    --navy: #071a35;
-    --navy2: #102b50;
-    --blue: #1976d2;
-    --light-blue: #eaf3ff;
-    --background: #f4f7fc;
-    --white: #ffffff;
-    --text: #172b45;
-    --muted: #718096;
-    --border: #e1e8f0;
-    --shadow: 0 8px 25px rgba(10, 35, 70, 0.08);
+    --bg: #f3f6fc;
+    --surface: #ffffff;
+    --surface-2: #edf3fb;
+    --text: #172943;
+    --muted: #718198;
+    --primary: #176fd1;
+    --primary-hover: #1056a8;
+    --navy: #081b36;
+    --border: #e0e8f2;
+    --shadow: 0 12px 35px rgba(10,35,70,.08);
+    --header-bg: rgba(8,27,54,.96);
+    --hero-glow: rgba(40,130,230,.18);
+}
+
+body.dark {
+    --bg: #081321;
+    --surface: #101f32;
+    --surface-2: #172940;
+    --text: #e7eef8;
+    --muted: #a1b1c7;
+    --primary: #54a5ff;
+    --primary-hover: #83bdff;
+    --navy: #07172e;
+    --border: #263a53;
+    --shadow: 0 12px 35px rgba(0,0,0,.2);
+    --header-bg: rgba(7,23,46,.97);
+    --hero-glow: rgba(35,120,220,.2);
 }
 
 * {
@@ -28,15 +48,25 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
     font-family: 'Vazirmatn', sans-serif;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     line-height: 1.9;
+    transition: background .3s, color .3s;
 }
 
 button, input, select {
     font-family: inherit;
+}
+
+button {
+    cursor: pointer;
 }
 
 a {
@@ -44,17 +74,21 @@ a {
     color: inherit;
 }
 
-/* Header */
+/* HEADER */
 
 header {
-    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: blur(15px);
     color: white;
-    padding: 18px 7%;
+    padding: 13px 6%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
 }
 
 .logo {
@@ -64,147 +98,202 @@ header {
 }
 
 .logo-icon {
-    width: 45px;
-    height: 45px;
+    width: 43px;
+    height: 43px;
     border-radius: 13px;
-    background: var(--blue);
     display: grid;
     place-items: center;
+    background: linear-gradient(135deg,#2788ec,#1456a4);
     font-size: 23px;
 }
 
 .logo h2 {
-    font-size: 19px;
+    font-size: 17px;
+    font-weight: 700;
 }
 
 .logo small {
+    display: block;
+    font-size: 10px;
     color: #b7c9df;
-    font-size: 11px;
 }
 
-nav {
+.nav-links {
     display: flex;
-    gap: 22px;
     align-items: center;
-    flex-wrap: wrap;
+    gap: 22px;
 }
 
-nav a {
-    color: #dce8f7;
-    font-size: 13px;
-    transition: 0.2s;
+.nav-links a {
+    color: #d7e5f6;
+    font-size: 12px;
+    transition: .2s;
 }
 
-nav a:hover {
-    color: #64b5f6;
+.nav-links a:hover {
+    color: #70b8ff;
 }
 
-/* Hero */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-btn, .menu-btn {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08);
+    color: white;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* HERO */
 
 .hero {
-    background: linear-gradient(120deg, #071a35, #123f70);
-    color: white;
-    padding: 75px 8%;
     position: relative;
     overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 30%, var(--hero-glow), transparent 35%),
+        linear-gradient(125deg,#07172e,#0c315b 65%,#12518b);
+    color: white;
+    padding: 90px 8%;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+}
+
+.hero::before {
+    content: "⚛";
+    position: absolute;
+    left: 8%;
+    top: 20px;
+    font-size: 280px;
+    color: rgba(255,255,255,.035);
+    transform: rotate(-15deg);
 }
 
 .hero-content {
-    max-width: 750px;
     position: relative;
     z-index: 1;
+    max-width: 720px;
 }
 
 .hero-label {
     display: inline-block;
-    background: rgba(255,255,255,0.12);
-    color: #b8d9ff;
     padding: 5px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08);
+    color: #b9dcff;
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 11px;
     margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(28px, 5vw, 45px);
-    line-height: 1.5;
+    font-size: clamp(30px,5vw,49px);
+    line-height: 1.55;
     margin-bottom: 15px;
 }
 
 .hero p {
-    color: #d0deef;
-    max-width: 650px;
-    font-size: 15px;
-    margin-bottom: 27px;
-}
-
-.primary-btn {
-    display: inline-block;
-    background: #2386e8;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 11px 25px;
-    cursor: pointer;
+    color: #d1dfef;
     font-size: 14px;
-    transition: 0.2s;
+    max-width: 600px;
+    margin-bottom: 28px;
 }
 
-.primary-btn:hover {
-    background: #0c65bd;
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    padding: 11px 23px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
     transform: translateY(-2px);
 }
 
-/* General sections */
+.hero .btn {
+    background: #2388ee;
+}
+
+/* GENERAL */
 
 .container {
-    width: 85%;
+    width: 88%;
     max-width: 1200px;
     margin: auto;
 }
 
 .section {
-    padding: 55px 0;
+    padding: 65px 0;
 }
 
-.section-heading {
+.section-title {
     margin-bottom: 28px;
 }
 
-.section-heading h2 {
+.section-title h2 {
     font-size: 25px;
-    color: var(--navy);
+    color: var(--text);
 }
 
-.section-heading p {
+.section-title p {
     color: var(--muted);
     font-size: 13px;
-    margin-top: 5px;
+    margin-top: 4px;
 }
 
-/* Statistics */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+/* STATS */
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: -28px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+    margin-top: -35px;
     position: relative;
     z-index: 2;
 }
 
 .stat-card {
-    background: white;
-    border-radius: 13px;
-    padding: 20px;
-    box-shadow: var(--shadow);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 19px;
     text-align: center;
+    box-shadow: var(--shadow);
 }
 
 .stat-card strong {
     display: block;
     font-size: 27px;
-    color: var(--blue);
+    color: var(--primary);
 }
 
 .stat-card span {
@@ -212,46 +301,46 @@ nav a:hover {
     color: var(--muted);
 }
 
-/* Experiments */
+/* EXPERIMENTS */
 
 .experiment-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 20px;
 }
 
 .experiment-card {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 15px;
     overflow: hidden;
-    transition: 0.25s;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.025);
+    transition: .25s;
 }
 
 .experiment-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     box-shadow: var(--shadow);
+    border-color: var(--primary);
 }
 
-.card-top {
-    background: linear-gradient(135deg, #102d52, #1766ae);
-    padding: 23px;
-    color: white;
-    min-height: 115px;
+.card-banner {
+    height: 120px;
+    background: linear-gradient(130deg,#0b2548,#1769b1);
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    color: white;
 }
 
 .card-number {
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 800;
-    opacity: 0.8;
+    opacity: .8;
 }
 
 .card-icon {
-    font-size: 34px;
+    font-size: 36px;
 }
 
 .card-content {
@@ -259,178 +348,174 @@ nav a:hover {
 }
 
 .card-content h3 {
-    font-size: 16px;
-    color: var(--navy);
+    font-size: 15px;
     min-height: 55px;
 }
 
 .card-content p {
-    font-size: 12px;
     color: var(--muted);
-    margin: 8px 0 18px;
-    min-height: 48px;
+    font-size: 12px;
+    min-height: 50px;
+    margin: 7px 0 16px;
 }
 
 .view-btn {
     width: 100%;
-    border: none;
-    background: var(--light-blue);
-    color: #1264b1;
-    border-radius: 8px;
     padding: 10px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.2s;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
 }
 
 .view-btn:hover {
-    background: var(--blue);
+    background: var(--primary);
     color: white;
 }
 
-/* Detail page */
+/* DETAIL */
 
 #experimentPage {
     display: none;
-    padding: 45px 0 70px;
+    padding: 40px 0 70px;
 }
 
 .back-btn {
-    background: #e5effb;
-    color: #145a9e;
     border: none;
-    padding: 9px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-bottom: 22px;
+    color: var(--primary);
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 18px;
+    margin-bottom: 20px;
 }
 
 .detail-header {
-    background: linear-gradient(120deg, #0b2444, #1768ad);
-    color: white;
-    border-radius: 15px;
     padding: 30px;
-    margin-bottom: 25px;
+    border-radius: 15px;
+    background: linear-gradient(120deg,#0a2343,#1768ae);
+    color: white;
+    margin-bottom: 22px;
 }
 
 .detail-header span {
-    color: #a9d4ff;
-    font-size: 13px;
+    font-size: 12px;
+    color: #b9dcff;
 }
 
 .detail-header h1 {
     font-size: 25px;
-    margin-top: 8px;
 }
 
 .detail-card {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.025);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
 }
 
 .detail-card h3 {
-    color: #145b9d;
-    font-size: 17px;
+    color: var(--primary);
+    font-size: 16px;
     margin-bottom: 12px;
 }
 
-.detail-card p,
-.detail-card li {
-    font-size: 14px;
-    color: #526276;
+.detail-card p, .detail-card li {
+    font-size: 13px;
+    color: var(--muted);
 }
 
-.detail-card ul {
+.detail-card ol {
     padding-right: 22px;
 }
 
 .notice {
-    background: #fff8e8;
-    border-right: 4px solid #e8aa32;
-    padding: 13px 17px;
-    border-radius: 8px;
-    color: #795b1e;
-    font-size: 13px;
-    margin-top: 12px;
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12px;
 }
 
-/* Table */
+/* TABLE */
 
 .data-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
-    font-size: 13px;
+    font-size: 12px;
 }
 
-.data-table th,
-.data-table td {
+.data-table th, .data-table td {
     border: 1px solid var(--border);
-    padding: 10px;
+    padding: 9px;
     text-align: center;
 }
 
 .data-table th {
-    background: #edf4fc;
-    color: #174e82;
+    background: var(--surface-2);
+    color: var(--primary);
 }
 
 .data-table input {
     width: 100%;
     min-width: 65px;
-    border: 1px solid #dce4ee;
-    border-radius: 5px;
     padding: 7px;
-    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
 }
 
 .table-actions {
     display: flex;
-    gap: 10px;
     flex-wrap: wrap;
-    margin-top: 15px;
+    gap: 10px;
+    margin-top: 14px;
 }
 
 .secondary-btn {
-    background: #eaf3ff;
-    color: #145b9d;
-    border: none;
-    border-radius: 7px;
-    padding: 9px 15px;
-    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12px;
 }
 
-.secondary-btn:hover {
-    background: #d5e8ff;
-}
-
-/* Concepts */
+/* CONCEPTS */
 
 .concept-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 18px;
 }
 
 .concept-card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
+    background: var(--surface);
     border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: .2s;
 }
 
-.concept-card .concept-icon {
+.concept-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.concept-icon {
     font-size: 27px;
 }
 
 .concept-card h3 {
     font-size: 15px;
-    margin: 10px 0 5px;
-    color: var(--navy);
+    margin: 9px 0 5px;
 }
 
 .concept-card p {
@@ -438,94 +523,86 @@ nav a:hover {
     color: var(--muted);
 }
 
-/* Calculator */
+/* CALCULATOR */
 
 .calculator {
-    background: white;
-    border-radius: 14px;
-    padding: 25px;
+    background: var(--surface);
     border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow);
 }
 
 .calculator label {
     display: block;
-    font-size: 13px;
-    margin: 13px 0 5px;
+    margin: 12px 0 5px;
+    font-size: 12px;
 }
 
-.calculator input,
-.calculator select {
+.calculator input, .calculator select {
     width: 100%;
-    padding: 10px;
+    padding: 11px;
     border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
     border-radius: 8px;
-    outline: none;
-}
-
-.calculator input:focus,
-.calculator select:focus {
-    border-color: var(--blue);
 }
 
 .result {
-    margin-top: 15px;
+    margin-top: 16px;
     padding: 13px;
-    background: var(--light-blue);
-    color: #145b9d;
-    border-radius: 8px;
-    font-weight: 600;
-    min-height: 48px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--primary);
+    font-size: 13px;
 }
 
-/* Quiz */
+/* QUIZ AND REPORT */
 
-.quiz-question {
-    background: white;
+.quiz-question, .report-list {
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 13px;
     padding: 20px;
     margin-bottom: 15px;
 }
 
 .quiz-question h3 {
     font-size: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .quiz-question label {
     display: block;
-    padding: 6px;
     font-size: 13px;
+    color: var(--muted);
+    padding: 5px;
     cursor: pointer;
 }
 
 .quiz-result {
+    color: var(--primary);
     margin-top: 15px;
     font-weight: 700;
-    color: #1264b1;
 }
 
-/* Report */
-
 .report-list {
-    background: white;
-    border-radius: 13px;
-    padding: 25px;
-    border: 1px solid var(--border);
+    padding-right: 45px;
 }
 
 .report-list li {
-    margin: 8px 0;
-    font-size: 14px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 4px;
 }
 
-/* Footer */
+/* FOOTER */
 
 footer {
-    background: var(--navy);
-    color: #d4e2f2;
+    background: #07172e;
+    color: #c4d4e8;
     text-align: center;
-    padding: 30px 15px;
+    padding: 30px;
     font-size: 12px;
 }
 
@@ -533,37 +610,52 @@ footer strong {
     color: white;
 }
 
-/* Responsive */
+/* MOBILE */
 
-@media(max-width: 900px) {
+@media(max-width:950px) {
     .experiment-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 
     .concept-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
     }
 }
 
-@media(max-width: 600px) {
+@media(max-width:700px) {
     header {
-        padding: 15px 5%;
+        flex-wrap: wrap;
     }
 
-    nav {
-        gap: 12px;
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0;
+    }
+
+    .nav-links.open {
+        display: flex;
     }
 
     .hero {
-        padding: 55px 6%;
+        padding: 65px 7%;
     }
 
     .container {
         width: 90%;
     }
 
-    .experiment-grid,
-    .concept-grid {
+    .experiment-grid, .concept-grid {
         grid-template-columns: 1fr;
     }
 
@@ -571,12 +663,7 @@ footer strong {
         grid-template-columns: 1fr;
     }
 
-    .detail-header h1 {
-        font-size: 20px;
-    }
-
     .detail-card {
-        padding: 17px;
         overflow-x: auto;
     }
 }
@@ -590,39 +677,37 @@ footer strong {
         <div class="logo-icon">⚛</div>
         <div>
             <h2>آزمایشگاه فیزیک ۱</h2>
-            <small>آموزش، آزمایش و تحلیل داده‌ها</small>
+            <small>محیط تعاملی یادگیری و آزمایش</small>
         </div>
     </div>
 
-    <nav>
+    <nav class="nav-links" id="navLinks">
         <a href="#home" onclick="showHome()">صفحه اصلی</a>
         <a href="#experiments" onclick="showHome()">آزمایش‌ها</a>
         <a href="#concepts" onclick="showHome()">مفاهیم پایه</a>
         <a href="#calculator" onclick="showHome()">محاسبات</a>
         <a href="#quiz" onclick="showHome()">آزمون</a>
-        <a href="#report" onclick="showHome()">گزارش‌کار</a>
+        <a href="#report" onclick="showHome()">گزارش کار</a>
     </nav>
-</header>
 
-<!-- صفحه اصلی -->
+    <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="تغییر حالت نمایش">🌙</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
 
 <main id="home">
 
     <section class="hero">
         <div class="hero-content">
             <span class="hero-label">PHYSICS LABORATORY</span>
-
-            <h1>فیزیک را فقط نخوانید؛ آن را تجربه کنید.</h1>
-
+            <h1>جهان فیزیک را تجربه کنید.</h1>
             <p>
-                به آزمایشگاه مجازی فیزیک ۱ خوش آمدید.
-                در این محیط می‌توانید با آزمایش‌های درس فیزیک،
-                مفاهیم پایه، محاسبات و تحلیل داده‌های آزمایشگاهی آشنا شوید.
+                محیطی برای آشنایی با آزمایش‌های فیزیک ۱،
+                انجام محاسبات، ثبت داده‌ها و تحلیل نتایج.
+                یادگیری مفاهیم فیزیک را با تجربه عملی همراه کنید.
             </p>
-
-            <a href="#experiments" class="primary-btn">
-                مشاهده آزمایش‌ها
-            </a>
+            <a href="#experiments" class="btn">شروع یادگیری ←</a>
         </div>
     </section>
 
@@ -630,169 +715,112 @@ footer strong {
         <div class="stats">
             <div class="stat-card">
                 <strong>۸</strong>
-                <span>آزمایش آموزشی</span>
+                <span>آزمایش فیزیک</span>
             </div>
-
             <div class="stat-card">
-                <strong>۵</strong>
-                <span>مفهوم پایه فیزیک</span>
+                <strong>۶</strong>
+                <span>مفهوم آموزشی</span>
             </div>
-
             <div class="stat-card">
-                <strong>۱</strong>
-                <span>محیط محاسبات و تحلیل داده</span>
+                <strong>∞</strong>
+                <span>امکان ثبت داده‌های شخصی</span>
             </div>
         </div>
     </div>
 
-    <!-- آزمایش‌ها -->
-
     <section class="section" id="experiments">
         <div class="container">
-
-            <div class="section-heading">
+            <div class="section-title">
                 <h2>آزمایش‌های فیزیک ۱</h2>
-                <p>برای مشاهده اطلاعات هر آزمایش روی دکمه آن کلیک کنید.</p>
+                <p>آزمایش موردنظر خود را انتخاب کنید.</p>
             </div>
-
             <div class="experiment-grid" id="experimentGrid"></div>
-
         </div>
     </section>
-
-    <!-- مفاهیم پایه -->
 
     <section class="section" id="concepts">
         <div class="container">
-
-            <div class="section-heading">
-                <h2>مفاهیم پایه فیزیک</h2>
-                <p>مروری بر مفاهیم موردنیاز برای انجام آزمایش‌ها</p>
+            <div class="section-title">
+                <h2>مفاهیم پایه</h2>
+                <p>مروری بر مفاهیم اصلی موردنیاز آزمایشگاه</p>
             </div>
 
             <div class="concept-grid">
-
                 <div class="concept-card">
                     <div class="concept-icon">📏</div>
                     <h3>اندازه‌گیری</h3>
-                    <p>
-                        اندازه‌گیری به معنای مقایسه یک کمیت فیزیکی
-                        با واحد استاندارد همان کمیت است.
-                    </p>
+                    <p>آشنایی با کمیت‌ها، واحدها و ابزارهای اندازه‌گیری.</p>
                 </div>
-
+                <div class="concept-card">
+                    <div class="concept-icon">🎯</div>
+                    <h3>خطا و عدم قطعیت</h3>
+                    <p>بررسی محدودیت دقت ابزار و اعتبار نتایج اندازه‌گیری.</p>
+                </div>
                 <div class="concept-card">
                     <div class="concept-icon">📊</div>
-                    <h3>خطا و عدم قطعیت</h3>
-                    <p>
-                        هر اندازه‌گیری دارای محدودیت دقت است.
-                        شناخت خطا به بررسی اعتبار نتایج کمک می‌کند.
-                    </p>
-                </div>
-
-                <div class="concept-card">
-                    <div class="concept-icon">📈</div>
                     <h3>نمودارها</h3>
-                    <p>
-                        نمودارها برای نمایش ارتباط میان متغیرها
-                        و بررسی روند تغییرات استفاده می‌شوند.
-                    </p>
+                    <p>نمایش داده‌ها و بررسی ارتباط میان متغیرهای فیزیکی.</p>
                 </div>
-
                 <div class="concept-card">
                     <div class="concept-icon">〰️</div>
                     <h3>حرکت نوسانی</h3>
-                    <p>
-                        حرکتی تکرارشونده حول یک نقطه تعادل
-                        که در برخی سیستم‌های فیزیکی مشاهده می‌شود.
-                    </p>
+                    <p>بررسی حرکت‌های تکرارشونده حول نقطه تعادل.</p>
                 </div>
-
                 <div class="concept-card">
                     <div class="concept-icon">⚙️</div>
                     <h3>نیرو و گشتاور</h3>
-                    <p>
-                        نیرو می‌تواند موجب تغییر حرکت شود
-                        و گشتاور اثر چرخانندگی نیرو را توصیف می‌کند.
-                    </p>
+                    <p>مطالعه اثر نیروها بر حرکت انتقالی و دورانی.</p>
                 </div>
-
                 <div class="concept-card">
                     <div class="concept-icon">🔋</div>
                     <h3>کار و انرژی</h3>
-                    <p>
-                        کار و انرژی از مفاهیم مهم در بررسی
-                        حرکت و تغییرات مکانیکی سیستم‌ها هستند.
-                    </p>
+                    <p>بررسی کار انجام‌شده و تغییرات انرژی مکانیکی.</p>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- محاسبات -->
-
     <section class="section" id="calculator">
         <div class="container">
-
-            <div class="section-heading">
+            <div class="section-title">
                 <h2>محاسبات آزمایشگاهی</h2>
                 <p>مقادیر اندازه‌گیری‌شده خود را وارد کنید.</p>
             </div>
 
             <div class="calculator">
-
-                <label for="calcType">نوع محاسبه</label>
-
+                <label>نوع محاسبه</label>
                 <select id="calcType" onchange="changeCalculator()">
                     <option value="mean">محاسبه میانگین</option>
-                    <option value="pendulum">محاسبه شتاب گرانش از آونگ ساده</option>
+                    <option value="pendulum">محاسبه شتاب گرانش آونگ ساده</option>
                     <option value="hooke">محاسبه ثابت فنر</option>
                 </select>
 
                 <div id="calculatorInputs"></div>
 
-                <button class="primary-btn" onclick="calculate()">
-                    محاسبه
-                </button>
-
-                <div class="result" id="calcResult">
-                    نتیجه محاسبه در این قسمت نمایش داده می‌شود.
-                </div>
-
+                <button class="btn" onclick="calculate()" style="margin-top:15px">محاسبه نتیجه</button>
+                <div class="result" id="calcResult">نتیجه محاسبه در این قسمت نمایش داده می‌شود.</div>
             </div>
         </div>
     </section>
 
-    <!-- آزمون -->
-
     <section class="section" id="quiz">
         <div class="container">
-
-            <div class="section-heading">
+            <div class="section-title">
                 <h2>آزمون کوتاه فیزیک</h2>
                 <p>دانسته‌های خود را بررسی کنید.</p>
             </div>
 
             <div id="quizContainer"></div>
-
-            <button class="primary-btn" onclick="checkQuiz()">
-                ثبت پاسخ‌ها
-            </button>
-
+            <button class="btn" onclick="checkQuiz()">ثبت پاسخ‌ها</button>
             <div class="quiz-result" id="quizResult"></div>
-
         </div>
     </section>
 
-    <!-- گزارش کار -->
-
     <section class="section" id="report">
         <div class="container">
-
-            <div class="section-heading">
-                <h2>راهنمای نگارش گزارش کار</h2>
-                <p>ساختار کلی یک گزارش کار آزمایشگاهی</p>
+            <div class="section-title">
+                <h2>راهنمای گزارش کار</h2>
+                <p>مراحل اصلی تهیه یک گزارش کار آزمایشگاهی</p>
             </div>
 
             <div class="report-list">
@@ -801,27 +829,21 @@ footer strong {
                     <li>هدف آزمایش</li>
                     <li>مبانی نظری و روابط مورد استفاده</li>
                     <li>وسایل و تجهیزات آزمایش</li>
-                    <li>روش انجام آزمایش</li>
+                    <li>شرح روش انجام آزمایش</li>
                     <li>جدول داده‌های اندازه‌گیری‌شده</li>
                     <li>محاسبات و رسم نمودارها</li>
                     <li>بررسی خطا و عدم قطعیت</li>
                     <li>نتیجه‌گیری و تحلیل نتایج</li>
                 </ol>
             </div>
-
         </div>
     </section>
 
 </main>
 
-<!-- صفحه جزئیات آزمایش -->
-
 <section id="experimentPage">
     <div class="container">
-
-        <button class="back-btn" onclick="showHome()">
-            ← بازگشت به صفحه اصلی
-        </button>
+        <button class="back-btn" onclick="showHome()">← بازگشت به آزمایش‌ها</button>
 
         <div class="detail-header">
             <span id="detailNumber"></span>
@@ -839,7 +861,7 @@ footer strong {
         </div>
 
         <div class="detail-card">
-            <h3>مبانی نظری و روابط</h3>
+            <h3>مبانی نظری</h3>
             <p id="detailTheory"></p>
         </div>
 
@@ -847,17 +869,14 @@ footer strong {
             <h3>مراحل انجام آزمایش</h3>
             <div id="detailProcedure"></div>
             <div class="notice">
-                برای انجام آزمایش، مراحل و جزئیات دستورکار رسمی
-                آزمایشگاه را ملاک قرار دهید.
+                مراحل این بخش خلاصه آموزشی هستند؛ برای اجرای آزمایش،
+                دستورکار رسمی آزمایشگاه را ملاک قرار دهید.
             </div>
         </div>
 
         <div class="detail-card">
             <h3>جدول ثبت داده‌ها</h3>
-
-            <p>
-                داده‌های واقعی اندازه‌گیری‌شده خود را در جدول زیر وارد کنید.
-            </p>
+            <p>مقادیر واقعی اندازه‌گیری‌شده را وارد کنید.</p>
 
             <table class="data-table">
                 <thead>
@@ -868,303 +887,232 @@ footer strong {
                         <th>توضیحات</th>
                     </tr>
                 </thead>
-
                 <tbody id="dataTableBody"></tbody>
             </table>
 
             <div class="table-actions">
-                <button class="secondary-btn" onclick="addDataRow()">
-                    افزودن ردیف
-                </button>
-
-                <button class="secondary-btn" onclick="downloadTable()">
-                    دریافت فایل CSV
-                </button>
+                <button class="secondary-btn" onclick="addDataRow()">افزودن ردیف</button>
+                <button class="secondary-btn" onclick="downloadTable()">دریافت CSV</button>
             </div>
         </div>
-
     </div>
 </section>
 
 <footer>
     <strong>آزمایشگاه فیزیک ۱</strong>
-    <p>محیط آموزشی برای یادگیری، اندازه‌گیری و تحلیل داده‌های فیزیکی</p>
+    <p>محیط آموزشی یادگیری و تحلیل داده‌های فیزیکی</p>
 </footer>
 
 <script>
+/* DARK MODE */
 
-/* اطلاعات هشت آزمایش */
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    document.getElementById("themeToggle").textContent =
+        theme === "dark" ? "☀️" : "🌙";
+
+    localStorage.setItem("physicsLabTheme", theme);
+}
+
+function toggleTheme() {
+    const isDark = document.body.classList.contains("dark");
+    applyTheme(isDark ? "light" : "dark");
+}
+
+const savedTheme = localStorage.getItem("physicsLabTheme") || "light";
+applyTheme(savedTheme);
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+
+/* EXPERIMENT DATA */
 
 const experiments = [
     {
         id: 1,
         title: "آشنایی با وسایل اندازه‌گیری",
         icon: "📏",
-        description: "آشنایی با اندازه‌گیری کمیت‌های فیزیکی و بررسی ابزارهای اندازه‌گیری.",
-        goal: "آشنایی با مفهوم اندازه‌گیری، واحدها، دقت ابزار و نحوه ثبت نتایج.",
-        theory: "در اندازه‌گیری هر کمیت، باید مقدار اندازه‌گیری‌شده همراه با واحد آن ثبت شود. دقت ابزار و محدودیت‌های اندازه‌گیری در گزارش نتیجه اهمیت دارند.",
-        procedure: [
-            "ابزارهای مورد استفاده در آزمایش را بررسی کنید.",
-            "واحد و دقت هر ابزار را مشخص کنید.",
-            "اندازه‌گیری‌های موردنیاز دستورکار را انجام دهید.",
-            "نتایج واقعی را همراه با واحد ثبت کنید."
-        ]
+        description: "آشنایی با کمیت‌ها، واحدها و ابزارهای اندازه‌گیری.",
+        goal: "آشنایی با روش اندازه‌گیری و دقت ابزارهای مختلف.",
+        theory: "در اندازه‌گیری هر کمیت فیزیکی، مقدار اندازه‌گیری‌شده باید همراه با واحد آن ثبت شود. دقت ابزار و محدودیت‌های اندازه‌گیری در گزارش نتیجه اهمیت دارند.",
+        procedure: ["ابزارهای آزمایش را بررسی کنید.","واحد و دقت ابزار را مشخص کنید.","اندازه‌گیری‌های موردنیاز دستورکار را انجام دهید.","نتایج واقعی را همراه با واحد ثبت کنید."]
     },
     {
         id: 2,
         title: "آونگ ساده",
         icon: "〰️",
-        description: "بررسی حرکت نوسانی آونگ ساده و ارتباط دوره تناوب با طول آونگ.",
-        goal: "بررسی ویژگی‌های حرکت آونگ ساده و کمیت‌های مؤثر بر دوره تناوب آن.",
-        theory: "برای آونگ ساده در تقریب زاویه‌های کوچک، رابطه دوره تناوب به صورت T = 2π√(L/g) بیان می‌شود. در این رابطه L طول آونگ و g شتاب گرانش است.",
-        procedure: [
-            "طول آونگ را مطابق دستورکار تعیین کنید.",
-            "اندازه‌گیری‌های زمانی را طبق دستورکار انجام دهید.",
-            "تعداد نوسان‌ها و زمان اندازه‌گیری‌شده را ثبت کنید.",
-            "دوره تناوب را از داده‌های واقعی محاسبه کنید."
-        ]
+        description: "بررسی حرکت نوسانی آونگ ساده.",
+        goal: "بررسی ویژگی‌های حرکت آونگ ساده و دوره تناوب آن.",
+        theory: "برای آونگ ساده در تقریب زاویه‌های کوچک، رابطه T = 2π√(L/g) برقرار است.",
+        procedure: ["طول آونگ را مطابق دستورکار تعیین کنید.","اندازه‌گیری زمانی را انجام دهید.","تعداد نوسان‌ها و زمان را ثبت کنید.","دوره تناوب را از داده‌های واقعی محاسبه کنید."]
     },
     {
         id: 3,
         title: "قانون هوک و حرکت نوسانی",
         icon: "🌀",
-        description: "بررسی رفتار فنر و ارتباط نیروی واردشده با تغییر طول آن.",
-        goal: "بررسی رابطه میان نیروی واردشده و تغییر طول فنر و مطالعه حرکت نوسانی آن.",
-        theory: "در محدوده کشسانی فنر، قانون هوک به صورت F = kx نوشته می‌شود. در این رابطه F نیرو، k ثابت فنر و x تغییر طول فنر است.",
-        procedure: [
-            "فنر و تجهیزات آزمایش را آماده کنید.",
-            "اندازه‌گیری‌های موردنیاز را مطابق دستورکار انجام دهید.",
-            "مقادیر نیرو و تغییر طول را ثبت کنید.",
-            "رابطه میان نیرو و تغییر طول را بررسی کنید."
-        ]
+        description: "بررسی رفتار فنر و حرکت نوسانی.",
+        goal: "بررسی رابطه نیرو و تغییر طول فنر.",
+        theory: "در محدوده کشسانی، قانون هوک به صورت F = kx نوشته می‌شود.",
+        procedure: ["فنر و تجهیزات را آماده کنید.","اندازه‌گیری‌های لازم را انجام دهید.","مقادیر نیرو و تغییر طول را ثبت کنید.","رابطه میان نیرو و تغییر طول را بررسی کنید."]
     },
     {
         id: 4,
         title: "اندازه‌گیری ضریب اصطکاک",
         icon: "🧱",
-        description: "مطالعه نیروی اصطکاک و بررسی شرایط مؤثر بر آن.",
-        goal: "اندازه‌گیری ضریب اصطکاک مطابق روش ارائه‌شده در دستورکار آزمایش.",
-        theory: "در مدل اصطکاک خشک، اندازه نیروی اصطکاک با نیروی عمودی سطح و ضریب اصطکاک مرتبط است. رابطه و نوع ضریب مورد بررسی باید مطابق شرایط آزمایش تعیین شود.",
-        procedure: [
-            "وسایل آزمایش را مطابق دستورکار آماده کنید.",
-            "شرایط اولیه آزمایش را ثبت کنید.",
-            "اندازه‌گیری‌ها را طبق روش تعیین‌شده انجام دهید.",
-            "داده‌ها را در جدول ثبت و تحلیل کنید."
-        ]
+        description: "مطالعه نیروی اصطکاک و شرایط مؤثر بر آن.",
+        goal: "اندازه‌گیری ضریب اصطکاک مطابق روش دستورکار.",
+        theory: "در مدل اصطکاک خشک، نیروی اصطکاک با نیروی عمودی سطح و ضریب اصطکاک مرتبط است.",
+        procedure: ["وسایل آزمایش را آماده کنید.","شرایط اولیه را ثبت کنید.","اندازه‌گیری‌ها را طبق روش دستورکار انجام دهید.","داده‌ها را ثبت و تحلیل کنید."]
     },
     {
         id: 5,
         title: "آونگ کاتر",
         icon: "⏱️",
-        description: "مطالعه آونگ کاتر و بررسی ویژگی‌های نوسانی آن.",
-        goal: "بررسی رفتار آونگ کاتر و کمیت‌های مورد بررسی در دستورکار آزمایش.",
-        theory: "آونگ کاتر نوعی آونگ مرکب است. تحلیل حرکت آن به مشخصات هندسی و توزیع جرم جسم وابسته است.",
-        procedure: [
-            "دستگاه آونگ کاتر را مطابق دستورکار آماده کنید.",
-            "تنظیمات و اندازه‌گیری‌های لازم را انجام دهید.",
-            "زمان نوسان‌ها را طبق دستورکار ثبت کنید.",
-            "نتایج را با روابط ارائه‌شده در دستورکار تحلیل کنید."
-        ]
+        description: "مطالعه ویژگی‌های نوسانی آونگ کاتر.",
+        goal: "بررسی رفتار آونگ کاتر و کمیت‌های مورد بررسی.",
+        theory: "آونگ کاتر نوعی آونگ مرکب است و تحلیل حرکت آن به مشخصات هندسی و توزیع جرم وابسته است.",
+        procedure: ["دستگاه را مطابق دستورکار آماده کنید.","تنظیمات و اندازه‌گیری‌های لازم را انجام دهید.","زمان نوسان‌ها را ثبت کنید.","نتایج را با روابط دستورکار تحلیل کنید."]
     },
     {
         id: 6,
         title: "ترکیب نیروها، کار با قرقره‌ها",
         icon: "⚙️",
-        description: "بررسی ترکیب نیروها و عملکرد قرقره‌ها در سیستم‌های مکانیکی.",
-        goal: "مطالعه ترکیب نیروها و بررسی عملکرد قرقره‌ها بر اساس دستورکار آزمایش.",
+        description: "بررسی ترکیب نیروها و عملکرد قرقره‌ها.",
+        goal: "مطالعه ترکیب نیروها و عملکرد قرقره‌ها.",
         theory: "نیروها کمیت‌های برداری هستند و برای بررسی اثر هم‌زمان چند نیرو باید اندازه و جهت آن‌ها در نظر گرفته شود.",
-        procedure: [
-            "تجهیزات آزمایش را مطابق دستورکار آماده کنید.",
-            "آرایش موردنیاز نیروها و قرقره‌ها را تنظیم کنید.",
-            "مقادیر موردنیاز را اندازه‌گیری و ثبت کنید.",
-            "نتایج را با روابط مربوط به ترکیب نیروها بررسی کنید."
-        ]
+        procedure: ["تجهیزات را آماده کنید.","آرایش نیروها و قرقره‌ها را تنظیم کنید.","مقادیر موردنیاز را اندازه‌گیری کنید.","نتایج را با روابط مربوط بررسی کنید."]
     },
     {
         id: 7,
         title: "اندازه‌گیری لختی دورانی (گشتاور لختی)",
         icon: "🔄",
-        description: "مطالعه گشتاور لختی و عوامل مؤثر بر حرکت دورانی.",
-        goal: "اندازه‌گیری گشتاور لختی طبق روش و تجهیزات معرفی‌شده در دستورکار.",
-        theory: "گشتاور لختی به توزیع جرم نسبت به محور دوران وابسته است و در برابر تغییر وضعیت حرکت دورانی مقاومت ایجاد می‌کند.",
-        procedure: [
-            "دستگاه و اجزای آزمایش را آماده کنید.",
-            "اندازه‌گیری‌های موردنیاز را انجام دهید.",
-            "مقادیر به‌دست‌آمده را ثبت کنید.",
-            "گشتاور لختی را با روش تعیین‌شده در دستورکار بررسی کنید."
-        ]
+        description: "مطالعه گشتاور لختی و حرکت دورانی.",
+        goal: "اندازه‌گیری گشتاور لختی طبق روش دستورکار.",
+        theory: "گشتاور لختی به توزیع جرم نسبت به محور دوران وابسته است.",
+        procedure: ["دستگاه را آماده کنید.","اندازه‌گیری‌های موردنیاز را انجام دهید.","مقادیر را ثبت کنید.","گشتاور لختی را با روش دستورکار بررسی کنید."]
     },
     {
         id: 8,
         title: "حرکت پرتابی و سقوط آزاد",
         icon: "🚀",
-        description: "بررسی حرکت اجسام تحت تأثیر گرانش و مطالعه حرکت پرتابی.",
-        goal: "مطالعه حرکت پرتابی و سقوط آزاد و بررسی کمیت‌های مؤثر بر حرکت.",
-        theory: "در مدل ساده حرکت پرتابی، حرکت افقی و عمودی به صورت مستقل بررسی می‌شوند. در سقوط آزاد ایده‌آل، شتاب جسم برابر شتاب گرانش در نظر گرفته می‌شود.",
-        procedure: [
-            "تجهیزات آزمایش را مطابق دستورکار آماده کنید.",
-            "شرایط اولیه حرکت را تعیین کنید.",
-            "اندازه‌گیری‌های لازم را انجام دهید.",
-            "داده‌های واقعی را ثبت و تحلیل کنید."
-        ]
+        description: "بررسی حرکت اجسام تحت تأثیر گرانش.",
+        goal: "مطالعه حرکت پرتابی و سقوط آزاد.",
+        theory: "در مدل ساده حرکت پرتابی، حرکت افقی و عمودی به‌صورت مستقل بررسی می‌شوند.",
+        procedure: ["تجهیزات را آماده کنید.","شرایط اولیه حرکت را تعیین کنید.","اندازه‌گیری‌های لازم را انجام دهید.","داده‌ها را ثبت و تحلیل کنید."]
     }
 ];
 
 
-/* نمایش کارت‌های آزمایش */
+/* RENDER EXPERIMENTS */
 
 function renderExperiments() {
-
     const grid = document.getElementById("experimentGrid");
-
     grid.innerHTML = "";
 
     experiments.forEach(experiment => {
-
-        const card = document.createElement("div");
-
+        const card = document.createElement("article");
         card.className = "experiment-card";
 
         card.innerHTML = `
-            <div class="card-top">
-                <div class="card-number">${experiment.id}</div>
-                <div class="card-icon">${experiment.icon}</div>
+            <div class="card-banner">
+                <span class="card-number">${experiment.id}</span>
+                <span class="card-icon">${experiment.icon}</span>
             </div>
-
             <div class="card-content">
                 <h3>${experiment.title}</h3>
                 <p>${experiment.description}</p>
-
-                <button
-                    class="view-btn"
-                    onclick="showExperiment(${experiment.id})">
+                <button class="view-btn" onclick="showExperiment(${experiment.id})">
                     مشاهده آزمایش ←
                 </button>
             </div>
         `;
 
         grid.appendChild(card);
-
     });
-
 }
 
 
-/* نمایش صفحه جزئیات آزمایش */
+/* SHOW EXPERIMENT DETAIL */
 
 function showExperiment(id) {
-
     const experiment = experiments.find(item => item.id === id);
-
-    if (!experiment) {
-        alert("اطلاعات آزمایش پیدا نشد.");
-        return;
-    }
+    if (!experiment) return;
 
     document.getElementById("home").style.display = "none";
-
     document.getElementById("experimentPage").style.display = "block";
 
-    document.getElementById("detailNumber").textContent =
-        "آزمایش شماره " + experiment.id;
-
-    document.getElementById("detailTitle").textContent =
-        experiment.title;
-
-    document.getElementById("detailDescription").textContent =
-        experiment.description;
-
-    document.getElementById("detailGoal").textContent =
-        experiment.goal;
-
-    document.getElementById("detailTheory").textContent =
-        experiment.theory;
-
-    const procedure = document.getElementById("detailProcedure");
-
-    procedure.innerHTML = "";
+    document.getElementById("detailNumber").textContent = "آزمایش شماره " + id;
+    document.getElementById("detailTitle").textContent = experiment.title;
+    document.getElementById("detailDescription").textContent = experiment.description;
+    document.getElementById("detailGoal").textContent = experiment.goal;
+    document.getElementById("detailTheory").textContent = experiment.theory;
 
     const list = document.createElement("ol");
 
     experiment.procedure.forEach(step => {
-
         const li = document.createElement("li");
-
         li.textContent = step;
-
         list.appendChild(li);
-
     });
 
+    const procedure = document.getElementById("detailProcedure");
+    procedure.innerHTML = "";
     procedure.appendChild(list);
 
     document.getElementById("dataTableBody").innerHTML = "";
-
     addDataRow();
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
+    history.replaceState(null, "", "#experiment-" + id);
+    window.scrollTo({top: 0, behavior: "smooth"});
 }
 
 
-/* بازگشت به صفحه اصلی */
+/* BACK HOME */
 
 function showHome() {
-
     document.getElementById("experimentPage").style.display = "none";
-
     document.getElementById("home").style.display = "block";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    if (location.hash.startsWith("#experiment-")) {
+        history.replaceState(null, "", location.pathname);
+    }
 
+    window.scrollTo({top: 0, behavior: "smooth"});
 }
 
 
-/* جدول داده‌ها */
+/* DATA TABLE */
 
 function addDataRow() {
-
     const body = document.getElementById("dataTableBody");
-
     const row = document.createElement("tr");
 
-    const number = body.children.length + 1;
-
     row.innerHTML = `
-        <td>${number}</td>
+        <td>${body.children.length + 1}</td>
         <td><input type="text" placeholder="مقدار"></td>
         <td><input type="text" placeholder="مقدار"></td>
         <td><input type="text" placeholder="توضیحات"></td>
     `;
 
     body.appendChild(row);
-
 }
 
 
-/* خروجی CSV */
+/* CSV EXPORT */
 
 function downloadTable() {
-
     const rows = document.querySelectorAll("#dataTableBody tr");
-
-    if (rows.length === 0) {
-        alert("جدولی برای دریافت وجود ندارد.");
-        return;
-    }
+    if (!rows.length) return;
 
     let csv = "\uFEFFردیف,مقدار اول,مقدار دوم,توضیحات\n";
 
     rows.forEach(row => {
-
         const inputs = row.querySelectorAll("input");
-
         const values = [
             row.children[0].textContent,
             inputs[0].value,
@@ -1172,253 +1120,168 @@ function downloadTable() {
             inputs[2].value
         ];
 
-        csv += values.map(value =>
-            '"' + value.replace(/"/g, '""') + '"'
-        ).join(",") + "\n";
-
+        csv += values.map(v => `"${v.replace(/"/g, '""')}"`).join(",") + "\n";
     });
 
-    const blob = new Blob([csv], {
-        type: "text/csv;charset=utf-8;"
-    });
-
+    const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
 
-    link.href = URL.createObjectURL(blob);
-
+    link.href = url;
     link.download = "physics-lab-data.csv";
-
     link.click();
 
-    URL.revokeObjectURL(link.href);
-
+    URL.revokeObjectURL(url);
 }
 
 
-/* محاسبات */
+/* CALCULATOR */
 
 function changeCalculator() {
-
     const type = document.getElementById("calcType").value;
-
     const area = document.getElementById("calculatorInputs");
 
-    document.getElementById("calcResult").textContent =
-        "مقادیر را وارد کنید و روی محاسبه بزنید.";
+    document.getElementById("calcResult").textContent = "مقادیر را وارد کنید.";
 
     if (type === "mean") {
-
         area.innerHTML = `
-            <label>اعداد را با ویرگول انگلیسی جدا کنید.</label>
-            <input id="meanValues" type="text" placeholder="مثلاً 12, 14, 16">
+            <label>اعداد را با کامای انگلیسی جدا کنید.</label>
+            <input id="meanValues" type="text" placeholder="12, 14, 16">
         `;
-
-    }
-
-    else if (type === "pendulum") {
-
+    } else if (type === "pendulum") {
         area.innerHTML = `
-            <label>طول آونگ بر حسب متر</label>
+            <label>طول آونگ (متر)</label>
             <input id="pendulumLength" type="number" step="any">
-
-            <label>دوره تناوب بر حسب ثانیه</label>
+            <label>دوره تناوب (ثانیه)</label>
             <input id="pendulumPeriod" type="number" step="any">
         `;
-
-    }
-
-    else if (type === "hooke") {
-
+    } else {
         area.innerHTML = `
-            <label>نیرو بر حسب نیوتن</label>
+            <label>نیرو (نیوتن)</label>
             <input id="forceValue" type="number" step="any">
-
-            <label>تغییر طول بر حسب متر</label>
+            <label>تغییر طول (متر)</label>
             <input id="extensionValue" type="number" step="any">
         `;
-
     }
-
 }
 
-
 function calculate() {
-
     const type = document.getElementById("calcType").value;
-
     const result = document.getElementById("calcResult");
 
     if (type === "mean") {
+        const raw = document.getElementById("meanValues").value.trim();
+        const values = raw.split(",").map(x => Number(x.trim()));
 
-        const values = document.getElementById("meanValues")
-            .value
-            .split(",")
-            .map(x => Number(x.trim()));
-
-        if (
-            values.length === 0 ||
-            values.some(x => !Number.isFinite(x)) ||
-            document.getElementById("meanValues").value.trim() === ""
-        ) {
-            result.textContent = "لطفاً اعداد معتبر وارد کنید.";
+        if (!raw || values.some(x => !Number.isFinite(x))) {
+            result.textContent = "اعداد معتبر وارد کنید.";
             return;
         }
 
-        const mean = values.reduce((a, b) => a + b, 0) / values.length;
-
+        const mean = values.reduce((a,b) => a+b, 0) / values.length;
         result.textContent = "میانگین = " + mean.toFixed(5);
 
-    }
-
-    else if (type === "pendulum") {
-
+    } else if (type === "pendulum") {
         const L = Number(document.getElementById("pendulumLength").value);
-
         const T = Number(document.getElementById("pendulumPeriod").value);
 
-        if (L <= 0 || T <= 0 || !Number.isFinite(L) || !Number.isFinite(T)) {
-            result.textContent = "لطفاً مقادیر مثبت و معتبر وارد کنید.";
+        if (!(L > 0) || !(T > 0)) {
+            result.textContent = "مقادیر مثبت و معتبر وارد کنید.";
             return;
         }
 
-        const g = (4 * Math.PI ** 2 * L) / (T ** 2);
+        const g = 4 * Math.PI ** 2 * L / T ** 2;
+        result.textContent = "شتاب گرانش = " + g.toFixed(5) + " m/s²";
 
-        result.textContent =
-            "شتاب گرانش g = " + g.toFixed(5) + " m/s²";
-
-    }
-
-    else if (type === "hooke") {
-
+    } else {
         const F = Number(document.getElementById("forceValue").value);
-
         const x = Number(document.getElementById("extensionValue").value);
 
-        if (F < 0 || x <= 0 || !Number.isFinite(F) || !Number.isFinite(x)) {
-            result.textContent = "لطفاً مقادیر معتبر وارد کنید.";
+        if (F < 0 || !(x > 0) || !Number.isFinite(F)) {
+            result.textContent = "مقادیر معتبر وارد کنید.";
             return;
         }
 
-        const k = F / x;
-
-        result.textContent =
-            "ثابت فنر k = " + k.toFixed(5) + " N/m";
-
+        result.textContent = "ثابت فنر = " + (F/x).toFixed(5) + " N/m";
     }
-
 }
 
 
-/* سوالات آزمون */
+/* QUIZ */
 
 const questions = [
     {
-        question: "واحد استاندارد طول در دستگاه SI چیست؟",
-        options: ["متر", "ثانیه", "کیلوگرم", "نیوتن"],
+        question: "واحد استاندارد طول در SI چیست؟",
+        options: ["متر","ثانیه","کیلوگرم","نیوتن"],
         answer: 0
     },
     {
         question: "دوره تناوب به چه معناست؟",
-        options: [
-            "تعداد نوسان‌ها",
-            "زمان یک نوسان کامل",
-            "سرعت جسم",
-            "دامنه حرکت"
-        ],
+        options: ["تعداد نوسان‌ها","زمان یک نوسان کامل","سرعت جسم","دامنه حرکت"],
         answer: 1
     },
     {
-        question: "رابطه قانون هوک در محدوده کشسانی کدام است؟",
-        options: ["F = ma", "F = kx", "P = mv", "W = mg"],
+        question: "رابطه قانون هوک کدام است؟",
+        options: ["F = ma","F = kx","P = mv","W = mg"],
         answer: 1
     },
     {
         question: "گشتاور لختی به چه چیزی وابسته است؟",
-        options: [
-            "فقط سرعت جسم",
-            "توزیع جرم نسبت به محور دوران",
-            "فقط دمای جسم",
-            "فقط زمان حرکت"
-        ],
+        options: ["فقط سرعت","توزیع جرم نسبت به محور دوران","دما","زمان"],
         answer: 1
     },
     {
         question: "در مدل ساده سقوط آزاد، شتاب جسم چگونه است؟",
-        options: [
-            "صفر است",
-            "ثابت و برابر شتاب گرانش است",
-            "همیشه افزایش می‌یابد",
-            "به جرم جسم وابسته است"
-        ],
+        options: ["صفر","ثابت و برابر شتاب گرانش","افزایشی","وابسته به جرم"],
         answer: 1
     }
 ];
 
-
 function renderQuiz() {
-
     const container = document.getElementById("quizContainer");
-
     container.innerHTML = "";
 
-    questions.forEach((q, index) => {
-
+    questions.forEach((q,index) => {
         const div = document.createElement("div");
-
         div.className = "quiz-question";
 
-        let html = `<h3>${index + 1}. ${q.question}</h3>`;
+        let html = `<h3>${index+1}. ${q.question}</h3>`;
 
-        q.options.forEach((option, i) => {
-
+        q.options.forEach((option,i) => {
             html += `
                 <label>
                     <input type="radio" name="question${index}" value="${i}">
                     ${option}
                 </label>
             `;
-
         });
 
         div.innerHTML = html;
-
         container.appendChild(div);
-
     });
-
 }
 
-
 function checkQuiz() {
-
     let score = 0;
 
-    questions.forEach((q, index) => {
-
+    questions.forEach((q,index) => {
         const selected = document.querySelector(
             `input[name="question${index}"]:checked`
         );
 
-        if (selected && Number(selected.value) === q.answer) {
-            score++;
-        }
-
+        if (selected && Number(selected.value) === q.answer) score++;
     });
 
     document.getElementById("quizResult").textContent =
-        "نتیجه شما: " + score + " از " + questions.length;
-
+        `امتیاز شما: ${score} از ${questions.length}`;
 }
 
 
-/* اجرای اولیه */
+/* INITIALIZE */
 
 renderExperiments();
-
 renderQuiz();
-
 changeCalculator();
-
 </script>
 
 </body>
