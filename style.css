@@ -1676,3 +1676,365 @@ body.light-mode .footer {
   }
 
 }
+
+/* =====================================
+   PHYSICS LAB - VISUAL UPGRADE
+===================================== */
+
+:root {
+    --accent-glow: rgba(72, 169, 239, .25);
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* نوار پیشرفت اسکرول */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, #59d1e6, #48a9ef);
+    z-index: 9999;
+    box-shadow: 0 0 12px #48a9ef;
+}
+
+/* ورود تدریجی بخش‌ها */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* هدر */
+
+.header {
+    transition: background .3s ease, box-shadow .3s ease;
+}
+
+.header.scrolled {
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+
+/* هیرو */
+
+.hero {
+    isolation: isolate;
+    position: relative;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero::before {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(47,145,230,.2), transparent 70%);
+    top: -100px;
+    left: -100px;
+    animation: glowMove 9s ease-in-out infinite alternate;
+}
+
+.hero::after {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(89,209,230,.12), transparent 70%);
+    bottom: -100px;
+    right: 15%;
+    animation: glowMove 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glowMove {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(35px,25px) scale(1.2); }
+}
+
+/* حلقه‌های علمی */
+
+.ring {
+    animation: rotateRing 22s linear infinite;
+}
+
+.r2 {
+    animation-direction: reverse;
+    animation-duration: 30s;
+}
+
+.core {
+    animation: corePulse 4s ease-in-out infinite;
+    box-shadow: 0 0 35px var(--accent-glow);
+}
+
+@keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* کارت‌های دسترسی و آزمایش */
+
+.exp-card,
+.basic-grid article,
+.tool-card,
+.quiz-card,
+.report-form,
+.manual-banner {
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.exp-card:hover,
+.basic-grid article:hover,
+.tool-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(72,169,239,.6);
+    box-shadow: 0 18px 45px rgba(0,0,0,.22);
+}
+
+.exp-visual {
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease;
+}
+
+.exp-visual::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    top: -55px;
+    left: -45px;
+    transition: transform .6s ease;
+}
+
+.exp-card:hover .exp-visual::after {
+    transform: scale(1.8);
+}
+
+.exp-visual {
+    animation: visualFloat 5s ease-in-out infinite;
+}
+
+@keyframes visualFloat {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* شماره آزمایش */
+
+.exp-number {
+    transition: transform .3s ease, color .3s ease;
+}
+
+.exp-card:hover .exp-number {
+    transform: scale(1.12);
+    color: #59d1e6;
+}
+
+/* دکمه‌ها */
+
+.btn,
+.card-link,
+.text-link,
+button {
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(72,169,239,.22);
+}
+
+.btn:active,
+button:active {
+    transform: scale(.97);
+}
+
+/* جست‌وجو */
+
+.search input:focus,
+.search-row select:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #48a9ef !important;
+    box-shadow: 0 0 0 3px rgba(72,169,239,.13);
+}
+
+/* جزئیات آزمایش */
+
+.exp-card details {
+    border-top: 1px solid var(--line);
+    margin-top: 15px;
+    padding-top: 12px;
+}
+
+.exp-card summary {
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exp-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.exp-card summary::after {
+    content: "+";
+    font-size: 20px;
+    transition: transform .25s ease;
+}
+
+.exp-card details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.detail-body {
+    animation: detailOpen .35s ease;
+    padding-top: 15px;
+}
+
+@keyframes detailOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* نمودار */
+
+.chart-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.chart-wrap canvas {
+    max-width: 100%;
+    transition: opacity .3s ease;
+}
+
+/* مبانی و کارت‌ها */
+
+.basic-grid article {
+    position: relative;
+    overflow: hidden;
+}
+
+.basic-grid article > span {
+    display: inline-grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: rgba(72,169,239,.12);
+    color: var(--cyan);
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+/* فرم گزارش */
+
+.report-form label {
+    display: block;
+    margin-bottom: 16px;
+}
+
+.report-form input,
+.report-form textarea {
+    width: 100%;
+    display: block;
+    margin-top: 7px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--panel2);
+    color: var(--text);
+}
+
+/* بنر PDF */
+
+.manual-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.manual-banner::before {
+    content: "Φ";
+    position: absolute;
+    left: 5%;
+    top: -70px;
+    font-size: 200px;
+    opacity: .045;
+    pointer-events: none;
+}
+
+/* فوتر */
+
+footer {
+    border-top: 1px solid var(--line);
+}
+
+/* انتخاب متن */
+
+::selection {
+    background: rgba(72,169,239,.35);
+    color: white;
+}
+
+/* حرکت کمتر برای افراد حساس به انیمیشن */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
