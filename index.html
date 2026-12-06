@@ -1,313 +1,27 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-
-  <title>آزمایشگاه فیزیک ۱ | دانشگاه شهید بهشتی</title>
-  <meta name="description" content="سامانه آموزشی آزمایشگاه فیزیک ۱؛ معرفی آزمایش‌ها، مبانی نظری، محاسبات و تحلیل داده‌های علمی.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<!-- نوار پیشرفت صفحه -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<!-- ================= HEADER ================= -->
-
-<header class="header" id="header">
-  <div class="container nav-container">
-
-    <a href="#home" class="logo">
-      <div class="logo-symbol">Φ</div>
-      <div class="logo-text">
-        <strong>PHYSICS LAB</strong>
-        <span>UNIVERSITY LABORATORY</span>
-      </div>
-    </a>
-
-    <nav class="navigation" id="navigation">
-      <a href="#home" class="nav-link active">صفحه اصلی</a>
-      <a href="#about" class="nav-link">درباره سامانه</a>
-      <a href="#experiments" class="nav-link">آزمایش‌ها</a>
-      <a href="#tools" class="nav-link">ابزارهای علمی</a>
-      <a href="#concepts" class="nav-link">مفاهیم پایه</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
-        <span id="themeIcon">☾</span>
-      </button>
-
-      <button class="menu-button" id="menuToggle" aria-label="باز کردن منو">
-        ☰
-      </button>
-    </div>
-
-  </div>
-</header>
-
-
-<main>
-
-<!-- ================= HERO ================= -->
-
-<section class="hero" id="home">
-
-  <div class="hero-background"></div>
-  <div class="hero-grid"></div>
-
-  <div class="container hero-container">
-
-    <div class="hero-content">
-
-      <div class="hero-tag">
-        <span class="pulse-dot"></span>
-        سامانه آموزشی آزمایشگاه فیزیک ۱
-      </div>
-
-      <h1>
-        فیزیک را
-        <span>کشف کن،</span>
-        <br>
-        نه فقط مطالعه!
-      </h1>
-
-      <p class="hero-description">
-        به دنیای تجربه و کشف قوانین طبیعت خوش آمدید.
-        در این سامانه با آزمایش‌های فیزیک، مبانی نظری،
-        روابط علمی و روش تحلیل داده‌ها آشنا شوید.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#experiments" class="btn btn-primary">
-          مشاهده آزمایش‌ها
-          <span>←</span>
-        </a>
-
-        <a href="#about" class="btn btn-outline">
-          آشنایی با سامانه
-        </a>
-      </div>
-
-      <div class="hero-statistics">
-
-        <div class="stat">
-          <strong>08</strong>
-          <span>آزمایش آموزشی</span>
-        </div>
-
-        <div class="stat-line"></div>
-
-        <div class="stat">
-          <strong>24/7</strong>
-          <span>دسترسی آنلاین</span>
-        </div>
-
-        <div class="stat-line"></div>
-
-        <div class="stat">
-          <strong>01</strong>
-          <span>محیط یادگیری</span>
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="hero-visual">
-
-      <div class="visual-glow"></div>
-
-      <div class="atom">
-        <div class="atom-ring ring-one"></div>
-        <div class="atom-ring ring-two"></div>
-        <div class="atom-ring ring-three"></div>
-        <div class="atom-center">Φ</div>
-      </div>
-
-      <div class="floating-box floating-top">
-        <span class="floating-icon">∑</span>
-        <div>
-          <strong>Scientific Analysis</strong>
-          <small>تحلیل داده‌های علمی</small>
-        </div>
-      </div>
-
-      <div class="floating-box floating-bottom">
-        <span class="floating-icon">⚛</span>
-        <div>
-          <strong>Physics Experiments</strong>
-          <small>تجربه و مشاهده</small>
-        </div>
-      </div>
-
-      <div class="visual-caption">
-        DISCOVER · EXPERIMENT · ANALYZE
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="hero-bottom">
-    <span>PHYSICS LABORATORY</span>
-    <span>01 — INTRODUCTION</span>
-  </div>
-
-</section>
-
-
-<!-- ================= QUICK ACCESS ================= -->
-
-<section class="quick-section">
-  <div class="container quick-grid">
-
-    <a href="#experiments" class="quick-card">
-      <div class="quick-icon">⚛</div>
-      <div>
-        <strong>آزمایش‌های فیزیک</strong>
-        <span>مشاهده و بررسی آزمایش‌ها</span>
-      </div>
-      <b>←</b>
-    </a>
-
-    <a href="#tools" class="quick-card">
-      <div class="quick-icon">∑</div>
-      <div>
-        <strong>ابزارهای محاسباتی</strong>
-        <span>محاسبات و تحلیل داده‌ها</span>
-      </div>
-      <b>←</b>
-    </a>
-
-    <a href="#concepts" class="quick-card">
-      <div class="quick-icon">⌬</div>
-      <div>
-        <strong>مفاهیم پایه</strong>
-        <span>یادگیری مبانی فیزیک</span>
-      </div>
-      <b>←</b>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- ================= ABOUT ================= -->
-
-<section class="section about-section" id="about">
-
-  <div class="container about-grid">
-
-    <div class="about-content">
-
-      <div class="section-label">ABOUT PHYSICS LAB</div>
-
-      <h2 class="section-title">
-        آزمایشگاه؛
-        <span>جایی برای تبدیل نظریه به تجربه</span>
-      </h2>
-
-      <p class="section-description">
-        فیزیک تنها مجموعه‌ای از فرمول‌ها و روابط ریاضی نیست.
-        مشاهده، اندازه‌گیری، آزمایش و تحلیل نتایج، بخش مهمی
-        از فرایند شناخت پدیده‌های طبیعی هستند.
-      </p>
-
-      <p class="section-description">
-        این سامانه با هدف دسترسی ساده‌تر به محتوای آموزشی
-        آزمایشگاه فیزیک طراحی شده است تا دانشجویان بتوانند
-        آزمایش‌های مختلف، مبانی نظری و محاسبات موردنیاز را
-        در یک محیط منظم دنبال کنند.
-      </p>
-
-      <a href="#experiments" class="text-link">
-        شروع مشاهده آزمایش‌ها
-        <span>←</span>
-      </a>
-
-    </div>
-
-    <div class="about-visual">
-
-      <div class="about-card">
-        <div class="about-card-top">
-          <span>PHYSICS</span>
-          <span>01 / 08</span>
-        </div>
-
-        <div class="physics-symbol">λ</div>
-
-        <div class="about-card-bottom">
-          <strong>THE LANGUAGE OF NATURE</strong>
-          <small>Observation • Measurement • Analysis</small>
-        </div>
-      </div>
-
-      <div class="about-decoration decoration-one"></div>
-      <div class="about-decoration decoration-two"></div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ================= EXPERIMENTS ================= -->
-
 <section class="section experiments-section" id="experiments">
-
   <div class="container">
 
     <div class="section-heading">
-
       <div>
         <div class="section-label">LABORATORY EXPERIMENTS</div>
-
-        <h2 class="section-title">
-          آزمایش‌های <span>آزمایشگاه فیزیک</span>
-        </h2>
-
+        <h2 class="section-title">آزمایش‌های <span>آزمایشگاه فیزیک</span></h2>
         <p class="section-description">
-          آزمایش موردنظر خود را انتخاب کنید و با مبانی نظری،
-          تجهیزات و مراحل انجام آن آشنا شوید.
+          در این بخش با هدف، مفاهیم فیزیکی و کمیت‌های مورد بررسی
+          در هر یک از آزمایش‌های آزمایشگاه فیزیک آشنا می‌شوید.
         </p>
       </div>
-
       <div class="experiment-count">
         <strong>08</strong>
         <span>آزمایش</span>
       </div>
-
     </div>
-
-    <!-- جست‌وجوی آزمایش‌ها -->
 
     <div class="experiment-search">
-
       <span class="search-icon">⌕</span>
-
-      <input
-        type="search"
-        id="experimentSearch"
-        placeholder="نام یا موضوع آزمایش را جست‌وجو کنید..."
-        aria-label="جست‌وجوی آزمایش">
-
-      <span class="search-shortcut">SEARCH</span>
-
+      <input type="search" id="experimentSearch"
+        placeholder="نام یا موضوع آزمایش را جست‌وجو کنید...">
     </div>
-
-    <!-- فیلتر دسته‌بندی -->
 
     <div class="experiment-filters">
       <button class="filter-btn active" data-filter="all">همه آزمایش‌ها</button>
@@ -318,10 +32,8 @@
 
     <div class="experiments-grid" id="experimentsGrid">
 
-      <!-- آزمایش اول -->
-
-      <article class="experiment-card"
-        data-category="measurement"
+      <!-- 01 -->
+      <article class="experiment-card" data-category="measurement"
         data-search="وسایل اندازه گیری دقت خطا اندازه گیری">
 
         <div class="experiment-image image-1">
@@ -335,22 +47,51 @@
           <h3>آشنایی با وسایل اندازه‌گیری</h3>
 
           <p>
-            آشنایی با ابزارهای اندازه‌گیری و بررسی مفاهیم
-            دقت، خطا و نحوه ثبت اندازه‌ها.
+            آشنایی با ابزارهای اندازه‌گیری و بررسی اهمیت دقت،
+            صحت و خطا در اندازه‌گیری کمیت‌های فیزیکی.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                اندازه‌گیری یکی از اساسی‌ترین فعالیت‌ها در علوم تجربی است.
+                در آزمایشگاه فیزیک، برای بررسی پدیده‌ها باید کمیت‌های
+                مختلف را با ابزار مناسب اندازه‌گیری کرد. انتخاب ابزار
+                و شیوه صحیح خواندن آن، بر کیفیت نتایج تأثیر مستقیم دارد.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با ابزارهای اندازه‌گیری مورد استفاده در آزمایشگاه</li>
+                <li>شناخت دقت و کوچک‌ترین تقسیم ابزار</li>
+                <li>آشنایی با خطا و عدم قطعیت اندازه‌گیری</li>
+                <li>تمرین ثبت و گزارش صحیح داده‌های آزمایشگاهی</li>
+              </ul>
+
+              <h4>مفاهیم مورد بررسی</h4>
+              <p>
+                کمیت فیزیکی، یکا، دقت ابزار، خطای اندازه‌گیری،
+                میانگین اندازه‌گیری‌ها و عدم قطعیت.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                هنگام خواندن مقدار اندازه‌گیری‌شده باید به واحد،
+                دقت ابزار و نحوه قرارگیری آن توجه کرد.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-01.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش دوم -->
-
-      <article class="experiment-card"
-        data-category="oscillation"
+      <!-- 02 -->
+      <article class="experiment-card" data-category="oscillation"
         data-search="آونگ ساده دوره تناوب گرانش طول">
 
         <div class="experiment-image image-2">
@@ -364,22 +105,67 @@
           <h3>آونگ ساده</h3>
 
           <p>
-            بررسی حرکت نوسانی آونگ ساده و ارتباط دوره تناوب
-            با طول آونگ.
+            بررسی حرکت نوسانی آونگ ساده و مطالعه ارتباط
+            دوره تناوب با طول آونگ و شتاب گرانش.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                آونگ ساده یکی از سیستم‌های پایه برای مطالعه حرکت نوسانی است.
+                این سیستم از جسمی تشکیل می‌شود که به وسیله نخ یا رشته‌ای
+                به نقطه‌ای ثابت متصل شده و می‌تواند حول نقطه تعادل خود
+                نوسان کند.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با حرکت نوسانی و ویژگی‌های آن</li>
+                <li>بررسی مفهوم دوره تناوب</li>
+                <li>مطالعه تأثیر طول آونگ بر دوره تناوب</li>
+                <li>آشنایی با کاربرد آونگ در اندازه‌گیری شتاب گرانش</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                در نوسان‌های کوچک، حرکت آونگ ساده را می‌توان تقریباً
+                حرکت هماهنگ ساده در نظر گرفت. دوره تناوب، زمان لازم
+                برای انجام یک نوسان کامل است.
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                T = 2π √(L / g)
+              </div>
+
+              <p>
+                در این رابطه، T دوره تناوب، L طول آونگ و g شتاب
+                گرانش زمین است. این رابطه برای تقریب زاویه‌های کوچک
+                معتبر است.
+              </p>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                طول آونگ، زمان نوسان، تعداد نوسان‌ها و دوره تناوب.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                برای کاهش اثر خطای زمان‌سنجی، بهتر است زمان چند نوسان
+                اندازه‌گیری و سپس دوره تناوب محاسبه شود.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-02.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش سوم -->
-
-      <article class="experiment-card"
-        data-category="oscillation"
+      <!-- 03 -->
+      <article class="experiment-card" data-category="oscillation"
         data-search="قانون هوک فنر حرکت نوسانی جرم">
 
         <div class="experiment-image image-3">
@@ -393,22 +179,66 @@
           <h3>قانون هوک و حرکت نوسانی</h3>
 
           <p>
-            بررسی رابطه نیرو و تغییر طول فنر و حرکت نوسانی
-            سیستم فنر و جرم.
+            بررسی رفتار فنر در برابر نیروی واردشده و مطالعه
+            حرکت نوسانی سیستم فنر و جرم.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                فنرها از اجزای مهم در مطالعه خواص کشسانی مواد و حرکت
+                نوسانی هستند. با وارد کردن نیرو به فنر، طول آن تغییر
+                می‌کند و پس از حذف نیرو، فنر تمایل دارد به وضعیت اولیه
+                خود بازگردد.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با مفهوم نیروی کشسانی</li>
+                <li>بررسی رابطه نیرو و تغییر طول فنر</li>
+                <li>آشنایی با ثابت فنر</li>
+                <li>مطالعه حرکت نوسانی سیستم جرم و فنر</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                طبق قانون هوک، در محدوده کشسانی فنر، نیروی بازگرداننده
+                با تغییر طول آن متناسب است.
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                F = -kx
+              </div>
+
+              <p>
+                در این رابطه، F نیروی بازگرداننده، k ثابت فنر و x
+                تغییر طول نسبت به وضعیت تعادل است. علامت منفی نشان
+                می‌دهد که جهت نیرو مخالف جهت تغییر مکان است.
+              </p>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                نیرو، تغییر طول فنر، جرم، زمان نوسان و ثابت فنر.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                قانون هوک در محدوده کشسانی معتبر است؛ بنابراین نباید
+                فنر را بیش از محدوده مجاز آن کشید.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-03.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش چهارم -->
-
-      <article class="experiment-card"
-        data-category="mechanics"
+      <!-- 04 -->
+      <article class="experiment-card" data-category="mechanics"
         data-search="ضریب اصطکاک نیروی اصطکاک مکانیک">
 
         <div class="experiment-image image-4">
@@ -422,22 +252,65 @@
           <h3>اندازه‌گیری ضریب اصطکاک</h3>
 
           <p>
-            بررسی نیروی اصطکاک و اندازه‌گیری ضریب اصطکاک
-            در شرایط آزمایش.
+            مطالعه نیروی اصطکاک بین سطوح و بررسی عوامل
+            مؤثر بر مقدار آن.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                اصطکاک نیرویی است که در برابر حرکت نسبی یا تمایل به
+                حرکت دو سطح در تماس با یکدیگر مقاومت می‌کند. این نیرو
+                در بسیاری از پدیده‌های روزمره و مسائل مهندسی اهمیت دارد.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با مفهوم نیروی اصطکاک</li>
+                <li>شناخت تفاوت اصطکاک ایستایی و جنبشی</li>
+                <li>بررسی ارتباط نیروی عمودی سطح و اصطکاک</li>
+                <li>آشنایی با مفهوم ضریب اصطکاک</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                در مدل ساده اصطکاک خشک، نیروی اصطکاک به نیروی عمودی
+                سطح و ضریب اصطکاک وابسته است. برای اصطکاک جنبشی
+                رابطه زیر به کار می‌رود:
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                fₖ = μₖ N
+              </div>
+
+              <p>
+                در این رابطه، fₖ نیروی اصطکاک جنبشی، μₖ ضریب اصطکاک
+                جنبشی و N نیروی عمودی سطح است.
+              </p>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                نیروی اصطکاک، نیروی عمودی سطح و ضریب اصطکاک.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                ضریب اصطکاک به جنس و وضعیت سطوح تماس وابسته است.
+                شرایط سطح باید هنگام مقایسه نتایج مورد توجه قرار گیرد.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-04.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش پنجم -->
-
-      <article class="experiment-card"
-        data-category="oscillation"
+      <!-- 05 -->
+      <article class="experiment-card" data-category="oscillation"
         data-search="آونگ کاتر شتاب گرانش دوره تناوب">
 
         <div class="experiment-image image-5">
@@ -451,22 +324,57 @@
           <h3>آونگ کاتر</h3>
 
           <p>
-            آشنایی با آونگ کاتر و بررسی روش اندازه‌گیری
-            شتاب گرانش.
+            آشنایی با آونگ مرکب کاتر و کاربرد آن در اندازه‌گیری
+            شتاب گرانش زمین.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                آونگ کاتر نوعی آونگ مرکب است که برای اندازه‌گیری
+                شتاب گرانش به کار می‌رود. این آونگ دارای دو محور
+                تعلیق است و با مقایسه دوره تناوب حول دو محور،
+                می‌توان از ویژگی‌های آن برای محاسبه شتاب گرانش استفاده کرد.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با ساختار آونگ کاتر</li>
+                <li>درک مفهوم آونگ مرکب</li>
+                <li>بررسی دوره تناوب حول محورهای مختلف</li>
+                <li>آشنایی با روش تعیین شتاب گرانش</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                آونگ کاتر بر پایه ویژگی‌های آونگ مرکب عمل می‌کند.
+                در حالت تنظیم مناسب، دوره تناوب حول دو محور تعلیق
+                برابر می‌شود و می‌توان طول معادل آونگ را تعیین کرد.
+              </p>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                دوره تناوب، فاصله محورهای تعلیق و شتاب گرانش.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                تنظیم دقیق آونگ و اندازه‌گیری زمان نوسان از عوامل
+                مهم در کاهش خطای آزمایش هستند.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-05.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش ششم -->
-
-      <article class="experiment-card"
-        data-category="mechanics"
+      <!-- 06 -->
+      <article class="experiment-card" data-category="mechanics"
         data-search="ترکیب نیروها قرقره کار نیرو">
 
         <div class="experiment-image image-6">
@@ -477,31 +385,80 @@
 
         <div class="experiment-content">
           <span class="card-subtitle">FORCES & PULLEYS</span>
-          <h3>ترکیب نیروها و قرقره‌ها</h3>
+          <h3>ترکیب نیروها و کار با قرقره‌ها</h3>
 
           <p>
-            بررسی ترکیب نیروها و آشنایی با سیستم قرقره‌ها
-            و مفهوم کار.
+            بررسی برآیند نیروها و آشنایی با نقش قرقره‌ها
+            در انتقال نیرو و انجام کار.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                نیرو یک کمیت برداری است؛ بنابراین برای بررسی اثر
+                هم‌زمان چند نیرو باید اندازه و جهت آن‌ها را در نظر گرفت.
+                قرقره‌ها نیز از ابزارهای ساده مکانیکی هستند که برای
+                تغییر جهت نیرو یا ایجاد مزیت مکانیکی استفاده می‌شوند.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با مفهوم برآیند نیروها</li>
+                <li>درک جمع برداری نیروها</li>
+                <li>بررسی تعادل نیروها</li>
+                <li>آشنایی با عملکرد قرقره‌های ثابت و متحرک</li>
+                <li>بررسی ارتباط نیرو و جابه‌جایی در انجام کار</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                برآیند چند نیرو از جمع برداری آن‌ها به دست می‌آید.
+                در حالت تعادل، مجموع برداری نیروهای وارد بر جسم
+                برابر صفر است.
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                ΣF = 0
+              </div>
+
+              <p>
+                کار مکانیکی در حالت نیروی ثابت از حاصل‌ضرب مؤلفه
+                نیرو در راستای جابه‌جایی در مقدار جابه‌جایی به دست می‌آید.
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                W = F d cos(θ)
+              </div>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                نیرو، زاویه، برآیند نیروها، جابه‌جایی و کار مکانیکی.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                در تحلیل نیروها باید جهت هر نیرو و زاویه آن نسبت
+                به محورهای انتخاب‌شده مشخص باشد.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-06.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش هفتم -->
-
-      <article class="experiment-card"
-        data-category="mechanics"
+      <!-- 07 -->
+      <article class="experiment-card" data-category="mechanics"
         data-search="لختی دورانی ممان اینرسی دوران">
 
         <div class="experiment-image image-7">
           <span class="experiment-number">07</span>
           <span class="experiment-symbol">◎</span>
-          <span class="experiment-category">مکانیک</span>
+          <span class="experiment-category">مکانیک دورانی</span>
         </div>
 
         <div class="experiment-content">
@@ -509,22 +466,66 @@
           <h3>اندازه‌گیری لختی دورانی</h3>
 
           <p>
-            بررسی مفهوم لختی دورانی و آشنایی با عوامل
-            مؤثر بر آن.
+            مطالعه مقاومت اجسام در برابر تغییر حرکت دورانی
+            و بررسی مفهوم گشتاور لختی.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                لختی دورانی یا گشتاور لختی، معیاری از مقاومت جسم
+                در برابر تغییر وضعیت حرکت دورانی آن است. این کمیت
+                به جرم جسم و نحوه توزیع جرم نسبت به محور دوران بستگی دارد.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با مفهوم لختی دورانی</li>
+                <li>شناخت نقش توزیع جرم در حرکت دورانی</li>
+                <li>آشنایی با ارتباط گشتاور و شتاب زاویه‌ای</li>
+                <li>بررسی عوامل مؤثر بر گشتاور لختی</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                در حرکت دورانی، گشتاور نیرو نقشی مشابه نیرو در حرکت
+                انتقالی دارد. رابطه بنیادی حرکت دورانی برای جسم
+                حول محور ثابت به صورت زیر نوشته می‌شود:
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                τ = I α
+              </div>
+
+              <p>
+                در این رابطه، τ گشتاور نیرو، I گشتاور لختی و α
+                شتاب زاویه‌ای است.
+              </p>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                جرم، محور دوران، گشتاور نیرو، شتاب زاویه‌ای
+                و گشتاور لختی.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                گشتاور لختی تنها به مقدار جرم وابسته نیست؛
+                فاصله اجزای جرم از محور دوران نیز اهمیت دارد.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-07.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
-
-      <!-- آزمایش هشتم -->
-
-      <article class="experiment-card"
-        data-category="mechanics"
+      <!-- 08 -->
+      <article class="experiment-card" data-category="mechanics"
         data-search="حرکت پرتابی سقوط آزاد پرتاب">
 
         <div class="experiment-image image-8">
@@ -538,15 +539,67 @@
           <h3>حرکت پرتابی و سقوط آزاد</h3>
 
           <p>
-            بررسی حرکت پرتابی و سقوط آزاد اجسام
-            تحت تأثیر شتاب گرانش.
+            بررسی حرکت اجسام تحت تأثیر گرانش و مطالعه
+            مؤلفه‌های افقی و عمودی حرکت پرتابی.
           </p>
 
+          <details class="experiment-details">
+            <summary>مطالعه توضیحات آزمایش</summary>
+            <div class="details-content">
+              <h4>معرفی آزمایش</h4>
+              <p>
+                حرکت پرتابی نمونه‌ای از حرکت دوبعدی است که در آن
+                جسم پس از پرتاب، تحت تأثیر شتاب گرانش حرکت می‌کند.
+                در مدل ایده‌آل، مقاومت هوا نادیده گرفته می‌شود.
+              </p>
+
+              <h4>اهداف آزمایش</h4>
+              <ul>
+                <li>آشنایی با حرکت دوبعدی</li>
+                <li>بررسی مستقل حرکت افقی و عمودی</li>
+                <li>مطالعه سقوط آزاد اجسام</li>
+                <li>آشنایی با نقش شتاب گرانش در حرکت</li>
+                <li>بررسی مسیر حرکت پرتابه</li>
+              </ul>
+
+              <h4>مبانی نظری</h4>
+              <p>
+                در مدل ایده‌آل حرکت پرتابی، شتاب افقی صفر و شتاب
+                عمودی برابر شتاب گرانش است. به همین دلیل حرکت
+                افقی یکنواخت و حرکت عمودی شتاب‌دار خواهد بود.
+              </p>
+
+              <div class="formula-box" dir="ltr">
+                x = v₀ cos(θ) t
+              </div>
+
+              <div class="formula-box" dir="ltr">
+                y = v₀ sin(θ) t - ½gt²
+              </div>
+
+              <p>
+                در این روابط، v₀ سرعت اولیه، θ زاویه پرتاب،
+                t زمان و g شتاب گرانش است.
+              </p>
+
+              <h4>کمیت‌های مورد بررسی</h4>
+              <p>
+                سرعت اولیه، زاویه پرتاب، زمان حرکت، ارتفاع،
+                برد افقی و شتاب گرانش.
+              </p>
+
+              <h4>نکته مهم</h4>
+              <p>
+                در تحلیل حرکت پرتابی باید شرایط اولیه و جهت
+                محورهای مختصات به‌درستی مشخص شوند.
+              </p>
+            </div>
+          </details>
+
           <a href="experiments/experiment-08.html" class="card-link">
-            مشاهده آزمایش <span>←</span>
+            صفحه کامل آزمایش <span>←</span>
           </a>
         </div>
-
       </article>
 
     </div>
@@ -556,368 +609,4 @@
     </div>
 
   </div>
-
 </section>
-
-
-<!-- ================= TOOLS ================= -->
-
-<section class="section tools-section" id="tools">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <div>
-        <div class="section-label">SCIENTIFIC TOOLS</div>
-
-        <h2 class="section-title">
-          ابزارهای <span>محاسبات علمی</span>
-        </h2>
-
-        <p class="section-description">
-          ابزارهای کاربردی برای پردازش داده‌ها و محاسبات آزمایشگاهی.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="tools-grid">
-
-      <div class="tool-card">
-        <div class="tool-icon">∑</div>
-        <h3>محاسبه میانگین</h3>
-        <p>
-          محاسبه میانگین حسابی مجموعه‌ای از داده‌های اندازه‌گیری‌شده.
-        </p>
-        <a href="#calculator" class="tool-link">
-          استفاده از ابزار ←
-        </a>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">%</div>
-        <h3>محاسبه درصد خطا</h3>
-        <p>
-          محاسبه درصد اختلاف مقدار تجربی و مقدار مرجع.
-        </p>
-        <a href="#calculator" class="tool-link">
-          استفاده از ابزار ←
-        </a>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-icon">ƒ(x)</div>
-        <h3>تحلیل داده‌ها</h3>
-        <p>
-          آماده‌سازی داده‌های آزمایش برای محاسبات و بررسی نتایج.
-        </p>
-        <a href="#calculator" class="tool-link">
-          استفاده از ابزار ←
-        </a>
-      </div>
-
-    </div>
-
-
-    <!-- ماشین حساب -->
-
-    <div class="calculator-box" id="calculator">
-
-      <div class="calculator-heading">
-        <div>
-          <span class="section-label">QUICK CALCULATOR</span>
-          <h3>ماشین‌حساب آزمایشگاهی</h3>
-        </div>
-
-        <span class="calculator-symbol">∑</span>
-      </div>
-
-      <div class="calculator-grid">
-
-        <div class="calculator-field">
-          <label for="dataValues">مقادیر اندازه‌گیری‌شده</label>
-
-          <input
-            id="dataValues"
-            type="text"
-            placeholder="مثلاً: 12, 14, 13, 15">
-
-          <small>
-            اعداد را با کاما از هم جدا کنید.
-          </small>
-        </div>
-
-        <div class="calculator-field">
-          <label for="referenceValue">
-            مقدار مرجع (برای درصد خطا)
-          </label>
-
-          <input
-            id="referenceValue"
-            type="number"
-            step="any"
-            placeholder="مقدار مرجع">
-
-          <small>
-            برای محاسبه درصد خطا اختیاری است.
-          </small>
-        </div>
-
-      </div>
-
-      <div class="calculator-actions">
-
-        <button class="btn btn-primary" id="calculateBtn">
-          محاسبه
-        </button>
-
-        <button class="btn btn-outline" id="clearCalculator">
-          پاک کردن
-        </button>
-
-      </div>
-
-      <div class="calculator-result" id="calculatorResult" aria-live="polite">
-        نتایج محاسبات در این قسمت نمایش داده می‌شوند.
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ================= CONCEPTS ================= -->
-
-<section class="section concepts-section" id="concepts">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <div>
-        <div class="section-label">BASIC PHYSICS</div>
-
-        <h2 class="section-title">
-          مفاهیم <span>پایه فیزیک</span>
-        </h2>
-
-        <p class="section-description">
-          برای درک بهتر آزمایش‌ها، ابتدا با مفاهیم و اصول پایه آشنا شوید.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="concepts-grid">
-
-      <a href="concepts/measurement.html" class="concept-card">
-        <span class="concept-number">01</span>
-        <div class="concept-icon">📐</div>
-        <h3>اندازه‌گیری و خطا</h3>
-        <p>
-          آشنایی با کمیت‌ها، دقت ابزار و عدم قطعیت اندازه‌گیری.
-        </p>
-        <span class="concept-arrow">←</span>
-      </a>
-
-      <a href="concepts/mechanics.html" class="concept-card">
-        <span class="concept-number">02</span>
-        <div class="concept-icon">⚙</div>
-        <h3>مکانیک</h3>
-        <p>
-          آشنایی با نیرو، حرکت، کار و مفاهیم مکانیک.
-        </p>
-        <span class="concept-arrow">←</span>
-      </a>
-
-      <a href="concepts/oscillation.html" class="concept-card">
-        <span class="concept-number">03</span>
-        <div class="concept-icon">〰</div>
-        <h3>حرکت نوسانی</h3>
-        <p>
-          آشنایی با دوره تناوب، بسامد و دامنه نوسان.
-        </p>
-        <span class="concept-arrow">←</span>
-      </a>
-
-      <a href="concepts/measurement.html" class="concept-card">
-        <span class="concept-number">04</span>
-        <div class="concept-icon">📊</div>
-        <h3>تحلیل داده‌ها</h3>
-        <p>
-          آشنایی با ثبت داده‌ها، محاسبات و بررسی نتایج آزمایش.
-        </p>
-        <span class="concept-arrow">←</span>
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ================= LEARNING PROCESS ================= -->
-
-<section class="section process-section">
-
-  <div class="container">
-
-    <div class="process-intro">
-
-      <div class="section-label">LEARNING PROCESS</div>
-
-      <h2 class="section-title">
-        مسیر انجام یک <span>آزمایش علمی</span>
-      </h2>
-
-      <p class="section-description">
-        یک آزمایش علمی تنها به اندازه‌گیری محدود نمی‌شود؛
-        هر مرحله در رسیدن به یک نتیجه معتبر نقش دارد.
-      </p>
-
-    </div>
-
-    <div class="process-grid">
-
-      <div class="process-item">
-        <span class="process-index">01</span>
-        <div class="process-icon">📚</div>
-        <h3>مطالعه مبانی نظری</h3>
-        <p>
-          شناخت اصول و روابط فیزیکی مرتبط با آزمایش.
-        </p>
-      </div>
-
-      <div class="process-item">
-        <span class="process-index">02</span>
-        <div class="process-icon">🔬</div>
-        <h3>انجام آزمایش</h3>
-        <p>
-          آشنایی با تجهیزات و اجرای مراحل آزمایش.
-        </p>
-      </div>
-
-      <div class="process-item">
-        <span class="process-index">03</span>
-        <div class="process-icon">📊</div>
-        <h3>تحلیل داده‌ها</h3>
-        <p>
-          انجام محاسبات، رسم نمودار و بررسی خطاها.
-        </p>
-      </div>
-
-      <div class="process-item">
-        <span class="process-index">04</span>
-        <div class="process-icon">📝</div>
-        <h3>تهیه گزارش‌کار</h3>
-        <p>
-          ثبت روش اجرا، داده‌ها و نتیجه‌گیری علمی.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ================= CTA ================= -->
-
-<section class="cta-section">
-
-  <div class="container cta-content">
-
-    <div class="cta-decoration">Φ</div>
-
-    <div>
-      <span class="section-label">START YOUR JOURNEY</span>
-      <h2>آماده کشف دنیای فیزیک هستید؟</h2>
-      <p>
-        یادگیری را با مشاهده و تجربه آغاز کنید.
-      </p>
-    </div>
-
-    <a href="#experiments" class="btn btn-primary">
-      شروع یادگیری
-      <span>←</span>
-    </a>
-
-  </div>
-
-</section>
-
-</main>
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer class="footer">
-
-  <div class="container footer-grid">
-
-    <div class="footer-brand">
-
-      <a href="#home" class="logo">
-        <div class="logo-symbol">Φ</div>
-
-        <div class="logo-text">
-          <strong>PHYSICS LAB</strong>
-          <span>UNIVERSITY LABORATORY</span>
-        </div>
-      </a>
-
-      <p>
-        سامانه آموزشی آزمایشگاه فیزیک؛
-        بستری برای یادگیری، تجربه و تحلیل علمی.
-      </p>
-
-    </div>
-
-    <div class="footer-column">
-      <h4>دسترسی سریع</h4>
-      <a href="#home">صفحه اصلی</a>
-      <a href="#about">درباره سامانه</a>
-      <a href="#experiments">آزمایش‌ها</a>
-      <a href="#tools">ابزارهای علمی</a>
-    </div>
-
-    <div class="footer-column">
-      <h4>بخش‌های آموزشی</h4>
-      <a href="#concepts">مفاهیم پایه</a>
-      <a href="#experiments">آزمایش‌ها</a>
-      <a href="#calculator">ماشین‌حساب</a>
-    </div>
-
-    <div class="footer-column">
-      <h4>اطلاعات</h4>
-      <span>آزمایشگاه فیزیک ۱</span>
-      <span>دانشگاه شهید بهشتی</span>
-      <span>دانشکدگان فنی و مهندسی شهید عباسپور</span>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <span>© <span id="currentYear"></span> PHYSICS LAB</span>
-    <span>DESIGNED FOR SCIENTIFIC LEARNING</span>
-  </div>
-
-</footer>
-
-
-<!-- دکمه بازگشت به بالا -->
-
-<button id="backToTop" class="back-to-top" aria-label="بازگشت به بالا">
-  ↑
-</button>
-
-
-<script src="script.js"></script>
-
-</body>
-</html>
