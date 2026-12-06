@@ -1,612 +1,1780 @@
 
-<section class="section experiments-section" id="experiments">
-  <div class="container">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+    <title>آزمایشگاه فیزیک | دانشکدگان فنی و مهندسی</title>
 
-    <div class="section-heading">
-      <div>
-        <div class="section-label">LABORATORY EXPERIMENTS</div>
-        <h2 class="section-title">آزمایش‌های <span>آزمایشگاه فیزیک</span></h2>
-        <p class="section-description">
-          در این بخش با هدف، مفاهیم فیزیکی و کمیت‌های مورد بررسی
-          در هر یک از آزمایش‌های آزمایشگاه فیزیک آشنا می‌شوید.
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #07152e;
+            --bg2: #0b1d3b;
+            --card: #102747;
+            --card2: #132e50;
+            --text: #edf5ff;
+            --muted: #a9bad0;
+            --blue: #39a9ff;
+            --blue2: #176fd1;
+            --cyan: #45d6e8;
+            --border: rgba(255,255,255,.09);
+            --shadow: 0 15px 40px rgba(0,0,0,.2);
+        }
+
+        body.light {
+            --bg: #f2f6fc;
+            --bg2: #e7eef8;
+            --card: #ffffff;
+            --card2: #f5f8fd;
+            --text: #14243c;
+            --muted: #63748b;
+            --blue: #087bd4;
+            --blue2: #176fd1;
+            --cyan: #079eae;
+            --border: rgba(20,40,70,.12);
+            --shadow: 0 15px 40px rgba(30,60,100,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+            transition: background .3s, color .3s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1150px, 91%);
+            margin: auto;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            z-index: 2000;
+        }
+
+        /* Header */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7,21,46,.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.light header {
+            background: rgba(255,255,255,.92);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--blue2), var(--cyan));
+            font-size: 23px;
+            box-shadow: 0 5px 20px rgba(57,169,255,.25);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn, .menu-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            border-radius: 12px;
+            font-size: 19px;
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 23px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(120deg, var(--blue2), var(--blue));
+            box-shadow: 0 8px 25px rgba(30,130,220,.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(30,130,220,.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: var(--card);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--cyan);
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 105px 0 95px;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(35,145,230,.18), transparent 30%),
+                radial-gradient(circle at 85% 70%, rgba(36,210,220,.12), transparent 28%),
+                linear-gradient(145deg, var(--bg), var(--bg2));
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(57,169,255,.3);
+            color: var(--cyan);
+            background: rgba(57,169,255,.08);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            line-height: 1.5;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .science-visual {
+            min-height: 320px;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .orbit {
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(69,214,232,.4);
+            border-radius: 50%;
+            position: absolute;
+            animation: rotate 18s linear infinite;
+        }
+
+        .orbit::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--cyan);
+            top: 35px;
+            right: 20px;
+            box-shadow: 0 0 25px var(--cyan);
+        }
+
+        .orbit-two {
+            width: 190px;
+            height: 190px;
+            border-color: rgba(57,169,255,.6);
+            animation-direction: reverse;
+            animation-duration: 13s;
+        }
+
+        .science-core {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 48px;
+            background: linear-gradient(135deg, var(--blue2), var(--cyan));
+            box-shadow: 0 0 60px rgba(57,169,255,.4);
+            z-index: 2;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: -35px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card strong {
+            display: block;
+            color: var(--cyan);
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .stat-card span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* General Sections */
+
+        section {
+            scroll-margin-top: 95px;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-head small {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .section-head h2 {
+            font-size: 30px;
+            margin: 8px 0;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* About */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .about-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .about-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        /* Search and filters */
+
+        .filter-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 17px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--blue);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 9px 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--blue2);
+            color: white;
+            border-color: var(--blue2);
+        }
+
+        /* Experiment Cards */
+
+        .experiments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .exp-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(57,169,255,.5);
+            box-shadow: var(--shadow);
+        }
+
+        .exp-top {
+            padding: 23px 24px 18px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .exp-number {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: rgba(57,169,255,.12);
+            color: var(--cyan);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .exp-top h3 {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .exp-top span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .exp-content {
+            padding: 20px 24px 24px;
+        }
+
+        .exp-content > p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        details {
+            border-top: 1px solid var(--border);
+            padding-top: 13px;
+        }
+
+        details summary {
+            cursor: pointer;
+            list-style: none;
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details summary::after {
+            content: '+';
+            float: left;
+            font-size: 19px;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        .details-content {
+            padding-top: 16px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .details-content h4 {
+            color: var(--text);
+            font-size: 14px;
+            margin: 15px 0 5px;
+        }
+
+        .details-content ul {
+            padding-right: 20px;
+        }
+
+        .details-content li {
+            margin-bottom: 5px;
+        }
+
+        .formula {
+            direction: ltr;
+            text-align: center;
+            padding: 13px;
+            margin: 12px 0;
+            background: rgba(57,169,255,.09);
+            border: 1px solid rgba(57,169,255,.2);
+            border-radius: 10px;
+            color: var(--cyan);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .note {
+            background: rgba(255,190,70,.08);
+            border-right: 3px solid #e8ad42;
+            padding: 10px 13px;
+            border-radius: 7px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+        }
+
+        /* Concepts */
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .concept-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 23px;
+            transition: .3s;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+        }
+
+        .concept-card .icon {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .concept-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .concept-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .concept-card .formula {
+            font-size: 15px;
+        }
+
+        /* Measurement */
+
+        .measurement-box {
+            background: linear-gradient(130deg, #102d52, #0b4162);
+            border-radius: 22px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: center;
+            color: white;
+        }
+
+        .measurement-box p {
+            color: #c5d9ec;
+            font-size: 14px;
+        }
+
+        .measurement-box h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .measurement-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .measurement-item {
+            padding: 15px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #050e20;
+            padding: 35px 0;
+            text-align: center;
+            color: #9eafc5;
+            font-size: 13px;
+        }
+
+        body.light footer {
+            background: #dce7f4;
+            color: #53647b;
+        }
+
+        footer strong {
+            color: var(--cyan);
+        }
+
+        /* Back to top */
+
+        .back-top {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 13px;
+            background: var(--blue2);
+            color: white;
+            font-size: 20px;
+            display: none;
+            z-index: 500;
+            box-shadow: var(--shadow);
+        }
+
+        .back-top.show {
+            display: block;
+        }
+
+        /* Animations */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .7s, transform .7s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+
+        @media(max-width: 850px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .science-visual {
+                min-height: 260px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 76px;
+                right: 0;
+                width: 100%;
+                padding: 20px 5%;
+                background: var(--card);
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .concepts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experiments-grid,
+            .about-grid,
+            .measurement-box {
+                grid-template-columns: 1fr;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 70px 0 75px;
+            }
+
+            .section-head h2 {
+                font-size: 24px;
+            }
+
+            .exp-top, .exp-content {
+                padding-right: 17px;
+                padding-left: 17px;
+            }
+
+            .measurement-box {
+                padding: 25px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">⚛</span>
+            <span>آزمایشگاه فیزیک</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">صفحه اصلی</a></li>
+            <li><a href="#about">درباره آزمایشگاه</a></li>
+            <li><a href="#experiments">آزمایش‌ها</a></li>
+            <li><a href="#concepts">مفاهیم پایه</a></li>
+            <li><a href="#measurement">اندازه‌گیری</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت نمایش">☀</button>
+            <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+
+            <div class="hero-text">
+                <span class="eyebrow">آموزش، تجربه و کشف قوانین طبیعت</span>
+
+                <h1>
+                    به دنیای جذاب
+                    <span>فیزیک</span>
+                    خوش آمدید
+                </h1>
+
+                <p>
+                    در این آزمایشگاه، مفاهیم نظری فیزیک را از طریق آزمایش،
+                    مشاهده و اندازه‌گیری بررسی می‌کنیم. هدف ما ایجاد ارتباط
+                    میان دانش نظری و تجربه عملی است.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#experiments" class="btn btn-primary">
+                        مشاهده آزمایش‌ها ←
+                    </a>
+
+                    <a href="#concepts" class="btn btn-outline">
+                        مفاهیم پایه فیزیک
+                    </a>
+                </div>
+            </div>
+
+            <div class="science-visual">
+                <div class="orbit"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="science-core">⚛</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Statistics -->
+
+    <div class="container stats">
+
+        <div class="stat-card">
+            <strong>۸</strong>
+            <span>آزمایش آموزشی</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>۶+</strong>
+            <span>مفهوم پایه</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>۱</strong>
+            <span>محیط یادگیری</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>∞</strong>
+            <span>فرصت کشف و یادگیری</span>
+        </div>
+
+    </div>
+
+    <!-- About -->
+
+    <section class="section" id="about">
+        <div class="container">
+
+            <div class="section-head reveal">
+                <small>ABOUT THE LAB</small>
+                <h2>درباره آزمایشگاه فیزیک</h2>
+                <p>فیزیک را فقط نخوانید؛ آن را مشاهده و تجربه کنید.</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-card reveal">
+                    <div class="about-icon">🔬</div>
+                    <h3>یادگیری از طریق آزمایش</h3>
+                    <p>
+                        آزمایش‌های فیزیک فرصتی فراهم می‌کنند تا قوانین و
+                        پدیده‌های طبیعی را به صورت عملی بررسی کنیم.
+                        مشاهده مستقیم رفتار اجسام و اندازه‌گیری کمیت‌ها
+                        به درک بهتر مفاهیم فیزیکی کمک می‌کند.
+                    </p>
+                </div>
+
+                <div class="about-card reveal">
+                    <div class="about-icon">📐</div>
+                    <h3>اندازه‌گیری و تحلیل</h3>
+                    <p>
+                        در آزمایشگاه، اندازه‌گیری دقیق، ثبت داده‌ها،
+                        بررسی خطا و تحلیل نتایج از مراحل مهم کار هستند.
+                        نتیجه آزمایش زمانی ارزشمند است که بتوانیم
+                        مشاهدات خود را با روابط نظری مقایسه کنیم.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiments -->
+
+    <section class="section" id="experiments">
+        <div class="container">
+
+            <div class="section-head reveal">
+                <small>PHYSICS EXPERIMENTS</small>
+                <h2>آزمایش‌های فیزیک</h2>
+                <p>
+                    برای مشاهده توضیحات هر آزمایش، روی عنوان آن کلیک کنید.
+                </p>
+            </div>
+
+            <div class="filter-area">
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="نام آزمایش یا موضوع موردنظر را جست‌وجو کنید..."
+                    >
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">همه</button>
+                    <button class="filter-btn" data-filter="measurement">اندازه‌گیری</button>
+                    <button class="filter-btn" data-filter="motion">حرکت و نوسان</button>
+                    <button class="filter-btn" data-filter="mechanics">مکانیک</button>
+                </div>
+
+            </div>
+
+            <div class="experiments-grid" id="experimentsGrid">
+
+                <!-- Experiment 1 -->
+
+                <article class="exp-card reveal" data-category="measurement">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۱</div>
+                        <div>
+                            <h3>آشنایی با وسایل اندازه‌گیری</h3>
+                            <span>Measurement Instruments</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            آشنایی با ابزارهای اندازه‌گیری و بررسی دقت،
+                            حساسیت و نحوه خواندن مقادیر اندازه‌گیری‌شده.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    آشنایی با وسایل اندازه‌گیری مورد استفاده
+                                    در آزمایشگاه فیزیک و یادگیری روش صحیح
+                                    خواندن و ثبت اندازه‌ها.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>کمیت فیزیکی و یکای اندازه‌گیری</li>
+                                    <li>دقت و حساسیت ابزار</li>
+                                    <li>خطای اندازه‌گیری</li>
+                                    <li>اندازه‌گیری مستقیم و غیرمستقیم</li>
+                                </ul>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>پیش از اندازه‌گیری، وضعیت ابزار را بررسی کنید.</li>
+                                    <li>واحد اندازه‌گیری را همراه عدد ثبت کنید.</li>
+                                    <li>در خواندن مقیاس‌ها به زاویه دید توجه کنید.</li>
+                                    <li>نتایج را با تعداد رقم معنادار مناسب بنویسید.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 2 -->
+
+                <article class="exp-card reveal" data-category="motion">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۲</div>
+                        <div>
+                            <h3>آونگ ساده</h3>
+                            <span>Simple Pendulum</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            بررسی حرکت نوسانی آونگ و ارتباط دوره تناوب
+                            با طول نخ و شتاب گرانش.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    بررسی حرکت تناوبی آونگ ساده و شناخت
+                                    عوامل مؤثر بر دوره تناوب آن.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>حرکت نوسانی</li>
+                                    <li>دوره تناوب و بسامد</li>
+                                    <li>طول آونگ</li>
+                                    <li>شتاب گرانش زمین</li>
+                                </ul>
+
+                                <h4>رابطه نظری آونگ ساده</h4>
+                                <div class="formula">T = 2π √(L / g)</div>
+
+                                <p>
+                                    در این رابطه، T دوره تناوب، L طول آونگ
+                                    و g شتاب گرانش است. این رابطه برای
+                                    نوسان‌های کوچک آونگ به کار می‌رود.
+                                </p>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>طول آونگ از نقطه آویز تا مرکز جرم وزنه در نظر گرفته می‌شود.</li>
+                                    <li>برای کاهش خطای زمان‌سنجی، زمان چند نوسان اندازه‌گیری می‌شود.</li>
+                                    <li>دامنه اولیه نوسان باید کوچک باشد.</li>
+                                    <li>نتایج اندازه‌گیری باید با دقت ثبت شوند.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 3 -->
+
+                <article class="exp-card reveal" data-category="motion">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۳</div>
+                        <div>
+                            <h3>قانون هوک و حرکت نوسانی</h3>
+                            <span>Hooke's Law & Oscillation</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            بررسی رفتار فنر در برابر نیروی واردشده
+                            و آشنایی با حرکت نوسانی جرم متصل به فنر.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    بررسی رابطه بین نیروی واردشده به فنر
+                                    و تغییر طول آن و مطالعه رفتار نوسانی
+                                    سامانه جرم و فنر.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>نیروی کشسانی</li>
+                                    <li>ثابت فنر</li>
+                                    <li>تغییر طول</li>
+                                    <li>تعادل و حرکت نوسانی</li>
+                                </ul>
+
+                                <h4>قانون هوک</h4>
+                                <div class="formula">F = -kx</div>
+
+                                <p>
+                                    در این رابطه، k ثابت فنر و x تغییر مکان
+                                    از وضعیت تعادل است. علامت منفی نشان
+                                    می‌دهد نیروی فنر در خلاف جهت تغییر مکان
+                                    عمل می‌کند.
+                                </p>
+
+                                <h4>حرکت جرم و فنر</h4>
+                                <div class="formula">T = 2π √(m / k)</div>
+
+                                <p>
+                                    برای یک سامانه جرم و فنر ایده‌آل،
+                                    دوره تناوب به جرم متصل به فنر و
+                                    ثابت فنر وابسته است.
+                                </p>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>از وارد کردن بار بیش از محدوده کشسانی فنر خودداری کنید.</li>
+                                    <li>تغییر طول را نسبت به طول اولیه بسنجید.</li>
+                                    <li>هنگام بررسی نوسان، شرایط اولیه را تا حد امکان یکسان نگه دارید.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 4 -->
+
+                <article class="exp-card reveal" data-category="mechanics">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۴</div>
+                        <div>
+                            <h3>اندازه‌گیری ضریب اصطکاک</h3>
+                            <span>Coefficient of Friction</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            مطالعه نیروی اصطکاک و بررسی ارتباط آن
+                            با نیروی عمودی سطح و شرایط تماس دو سطح.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    آشنایی با نیروی اصطکاک و بررسی ضریب
+                                    اصطکاک بین سطوح در تماس.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>اصطکاک ایستایی</li>
+                                    <li>اصطکاک جنبشی</li>
+                                    <li>نیروی عمودی سطح</li>
+                                    <li>ضریب اصطکاک</li>
+                                </ul>
+
+                                <h4>رابطه اصطکاک جنبشی</h4>
+                                <div class="formula">fₖ = μₖ N</div>
+
+                                <p>
+                                    در این رابطه، fₖ نیروی اصطکاک جنبشی،
+                                    μₖ ضریب اصطکاک جنبشی و N نیروی عمودی
+                                    سطح است.
+                                </p>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>جنس و وضعیت سطوح بر اصطکاک اثر می‌گذارند.</li>
+                                    <li>سطوح باید در شرایط مشخص و قابل مقایسه بررسی شوند.</li>
+                                    <li>جهت نیروی اصطکاک مخالف حرکت نسبی یا تمایل به حرکت است.</li>
+                                    <li>اصطکاک ایستایی و جنبشی را با یکدیگر اشتباه نگیرید.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 5 -->
+
+                <article class="exp-card reveal" data-category="motion">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۵</div>
+                        <div>
+                            <h3>آونگ کاتر</h3>
+                            <span>Kater's Pendulum</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            آشنایی با آونگ کاتر و کاربرد آن در مطالعه
+                            حرکت نوسانی و تعیین شتاب گرانش.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    بررسی ویژگی‌های آونگ کاتر و آشنایی
+                                    با روش استفاده از آن برای مطالعه
+                                    شتاب گرانش.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>آونگ مرکب</li>
+                                    <li>مرکز جرم</li>
+                                    <li>محور نوسان</li>
+                                    <li>دوره تناوب</li>
+                                    <li>شتاب گرانش</li>
+                                </ul>
+
+                                <h4>مبانی نظری</h4>
+                                <p>
+                                    آونگ کاتر نوعی آونگ مرکب است که
+                                    با استفاده از دو محور آویز و
+                                    وزنه‌های قابل تنظیم، امکان بررسی
+                                    دوره تناوب نوسان را فراهم می‌کند.
+                                </p>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>محورهای آویز باید به درستی انتخاب شوند.</li>
+                                    <li>اندازه‌گیری زمان تناوب باید با دقت انجام شود.</li>
+                                    <li>شرایط نوسان در اندازه‌گیری‌های مقایسه‌ای یکسان باشد.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 6 -->
+
+                <article class="exp-card reveal" data-category="mechanics">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۶</div>
+                        <div>
+                            <h3>ترکیب نیروها، کار با قرقره‌ها</h3>
+                            <span>Forces & Pulleys</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            بررسی اثر هم‌زمان چند نیرو، تعادل نیروها
+                            و کاربرد قرقره‌ها در انتقال نیرو.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    آشنایی با برآیند نیروها و بررسی
+                                    شرایط تعادل در سامانه‌های مکانیکی
+                                    دارای قرقره.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>بردار نیرو</li>
+                                    <li>برآیند نیروها</li>
+                                    <li>تجزیه نیرو</li>
+                                    <li>تعادل انتقالی</li>
+                                    <li>کشش طناب و عملکرد قرقره</li>
+                                </ul>
+
+                                <h4>شرط تعادل نیروها</h4>
+                                <div class="formula">ΣF = 0</div>
+
+                                <p>
+                                    در حالت تعادل انتقالی، مجموع برداری
+                                    نیروهای وارد بر جسم برابر صفر است.
+                                </p>
+
+                                <h4>کار مکانیکی</h4>
+                                <div class="formula">W = Fd cos(θ)</div>
+
+                                <p>
+                                    کار نیروی ثابت به اندازه نیرو،
+                                    جابه‌جایی و زاویه بین آن‌ها وابسته است.
+                                </p>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>جهت نیروها در رسم نمودار جسم آزاد اهمیت دارد.</li>
+                                    <li>نیروها باید به صورت برداری با هم جمع شوند.</li>
+                                    <li>در تحلیل قرقره‌ها، کشش طناب و تعداد رشته‌های نگهدارنده اهمیت دارند.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 7 -->
+
+                <article class="exp-card reveal" data-category="mechanics">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۷</div>
+                        <div>
+                            <h3>اندازه‌گیری لختی دورانی (گشتاور لختی)</h3>
+                            <span>Moment of Inertia</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            بررسی مقاومت اجسام در برابر تغییر حرکت دورانی
+                            و آشنایی با گشتاور لختی.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    شناخت مفهوم گشتاور لختی و بررسی
+                                    ارتباط توزیع جرم با حرکت دورانی جسم.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>حرکت دورانی</li>
+                                    <li>سرعت زاویه‌ای</li>
+                                    <li>شتاب زاویه‌ای</li>
+                                    <li>گشتاور نیرو</li>
+                                    <li>گشتاور لختی</li>
+                                </ul>
+
+                                <h4>رابطه دینامیک دورانی</h4>
+                                <div class="formula">τ = Iα</div>
+
+                                <p>
+                                    در این رابطه، τ گشتاور خالص نیروها،
+                                    I گشتاور لختی و α شتاب زاویه‌ای است.
+                                </p>
+
+                                <h4>گشتاور لختی</h4>
+                                <div class="formula">I = Σ mr²</div>
+
+                                <p>
+                                    گشتاور لختی به مقدار جرم و فاصله
+                                    اجزای آن از محور دوران وابسته است.
+                                    بنابراین نحوه توزیع جرم نیز اهمیت دارد.
+                                </p>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>محور دوران باید مشخص باشد.</li>
+                                    <li>توزیع جرم نسبت به محور دوران اهمیت دارد.</li>
+                                    <li>واحد گشتاور لختی در دستگاه SI برابر kg·m² است.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Experiment 8 -->
+
+                <article class="exp-card reveal" data-category="motion">
+                    <div class="exp-top">
+                        <div class="exp-number">۰۸</div>
+                        <div>
+                            <h3>حرکت پرتابی و سقوط آزاد</h3>
+                            <span>Projectile Motion & Free Fall</span>
+                        </div>
+                    </div>
+
+                    <div class="exp-content">
+                        <p>
+                            بررسی حرکت اجسام تحت تأثیر گرانش و مطالعه
+                            حرکت دوبعدی پرتابه‌ها.
+                        </p>
+
+                        <details>
+                            <summary>مطالعه توضیحات آزمایش</summary>
+
+                            <div class="details-content">
+                                <h4>هدف آزمایش</h4>
+                                <p>
+                                    مطالعه حرکت سقوط آزاد و بررسی
+                                    حرکت پرتابی با استفاده از مؤلفه‌های
+                                    افقی و عمودی سرعت.
+                                </p>
+
+                                <h4>مفاهیم اصلی</h4>
+                                <ul>
+                                    <li>سقوط آزاد</li>
+                                    <li>شتاب گرانش</li>
+                                    <li>سرعت اولیه</li>
+                                    <li>حرکت دوبعدی</li>
+                                    <li>مسیر پرتابه</li>
+                                </ul>
+
+                                <h4>حرکت افقی</h4>
+                                <div class="formula">x = v₀ cos(θ) × t</div>
+
+                                <h4>حرکت عمودی</h4>
+                                <div class="formula">y = v₀ sin(θ) × t − ½gt²</div>
+
+                                <p>
+                                    در این روابط، v₀ سرعت اولیه،
+                                    θ زاویه پرتاب، t زمان و g شتاب گرانش است.
+                                    جهت مثبت محور عمودی در این روابط رو به بالا در نظر گرفته شده است.
+                                </p>
+
+                                <h4>سقوط آزاد از حالت سکون</h4>
+                                <div class="formula">h = ½gt²</div>
+
+                                <h4>نکات مهم</h4>
+                                <ul>
+                                    <li>در مدل ساده، مقاومت هوا نادیده گرفته می‌شود.</li>
+                                    <li>حرکت افقی و عمودی به صورت جداگانه بررسی می‌شوند.</li>
+                                    <li>در سقوط آزاد، شتاب جسم برابر شتاب گرانش است.</li>
+                                    <li>شرایط اولیه حرکت باید در محاسبات مشخص باشند.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="no-result" id="noResult">
+                آزمایشی با این مشخصات پیدا نشد.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Concepts -->
+
+    <section class="section" id="concepts">
+        <div class="container">
+
+            <div class="section-head reveal">
+                <small>BASIC PHYSICS CONCEPTS</small>
+                <h2>مفاهیم پایه فیزیک</h2>
+                <p>
+                    آشنایی با مفاهیمی که در آزمایش‌های فیزیک با آن‌ها سروکار داریم.
+                </p>
+            </div>
+
+            <div class="concepts-grid">
+
+                <article class="concept-card reveal">
+                    <div class="icon">📏</div>
+                    <h3>کمیت فیزیکی</h3>
+                    <p>
+                        هر ویژگی قابل اندازه‌گیری یک سیستم یا پدیده
+                        را کمیت فیزیکی می‌نامند. طول، جرم، زمان و دما
+                        نمونه‌هایی از کمیت‌های فیزیکی هستند.
+                    </p>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">⚖️</div>
+                    <h3>یکا و دستگاه SI</h3>
+                    <p>
+                        برای بیان مقدار کمیت‌ها از یکا استفاده می‌کنیم.
+                        دستگاه SI شامل یکاهای استانداردی مانند متر،
+                        کیلوگرم و ثانیه است.
+                    </p>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">🎯</div>
+                    <h3>دقت و صحت</h3>
+                    <p>
+                        صحت به نزدیکی نتیجه اندازه‌گیری به مقدار واقعی
+                        و دقت به نزدیکی اندازه‌گیری‌های تکراری به یکدیگر
+                        اشاره دارد.
+                    </p>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">📊</div>
+                    <h3>خطای اندازه‌گیری</h3>
+                    <p>
+                        هیچ اندازه‌گیری‌ای کاملاً بدون خطا نیست.
+                        خطا می‌تواند از ابزار، روش اندازه‌گیری
+                        یا شرایط محیطی ناشی شود.
+                    </p>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">➡️</div>
+                    <h3>کمیت برداری و نرده‌ای</h3>
+                    <p>
+                        کمیت نرده‌ای فقط اندازه دارد؛ مانند جرم و زمان.
+                        کمیت برداری علاوه بر اندازه، جهت نیز دارد؛
+                        مانند نیرو و سرعت.
+                    </p>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">🔄</div>
+                    <h3>حرکت و نیرو</h3>
+                    <p>
+                        حرکت به تغییر موقعیت جسم نسبت به زمان گفته می‌شود.
+                        نیرو می‌تواند وضعیت حرکت یا شکل جسم را تغییر دهد.
+                    </p>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">⏱️</div>
+                    <h3>دوره تناوب و بسامد</h3>
+                    <p>
+                        دوره تناوب، زمان لازم برای انجام یک چرخه کامل
+                        و بسامد، تعداد چرخه‌ها در واحد زمان است.
+                    </p>
+                    <div class="formula">f = 1 / T</div>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">🌍</div>
+                    <h3>شتاب گرانش</h3>
+                    <p>
+                        شتاب گرانش، شتاب ناشی از نیروی گرانشی زمین است.
+                        مقدار تقریبی آن در نزدیکی سطح زمین ۹٫۸ متر بر مجذور ثانیه است.
+                    </p>
+                    <div class="formula">g ≈ 9.8 m/s²</div>
+                </article>
+
+                <article class="concept-card reveal">
+                    <div class="icon">📐</div>
+                    <h3>عدم قطعیت</h3>
+                    <p>
+                        عدم قطعیت، بازه‌ای از تردید درباره مقدار
+                        اندازه‌گیری‌شده را نشان می‌دهد و در گزارش
+                        علمی نتایج اهمیت دارد.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Measurement -->
+
+    <section class="section" id="measurement">
+        <div class="container">
+
+            <div class="measurement-box reveal">
+
+                <div>
+                    <h2>اهمیت اندازه‌گیری در آزمایشگاه</h2>
+                    <p>
+                        اندازه‌گیری یکی از مهم‌ترین بخش‌های فعالیت علمی است.
+                        برای رسیدن به نتایج قابل اعتماد، باید ابزار مناسب
+                        انتخاب شود، روش اندازه‌گیری درست باشد و داده‌ها
+                        با دقت ثبت و تحلیل شوند.
+                    </p>
+                </div>
+
+                <div class="measurement-items">
+
+                    <div class="measurement-item">
+                        📏 انتخاب ابزار مناسب
+                    </div>
+
+                    <div class="measurement-item">
+                        📝 ثبت داده‌ها
+                    </div>
+
+                    <div class="measurement-item">
+                        📊 تحلیل نتایج
+                    </div>
+
+                    <div class="measurement-item">
+                        🎯 بررسی خطا
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+    <div class="container">
+        <p>
+            آزمایشگاه فیزیک | محیطی برای یادگیری، تجربه و کشف
         </p>
-      </div>
-      <div class="experiment-count">
-        <strong>08</strong>
-        <span>آزمایش</span>
-      </div>
+        <p style="margin-top:8px">
+            دانشکدگان فنی و مهندسی شهید عباسپور
+        </p>
     </div>
+</footer>
 
-    <div class="experiment-search">
-      <span class="search-icon">⌕</span>
-      <input type="search" id="experimentSearch"
-        placeholder="نام یا موضوع آزمایش را جست‌وجو کنید...">
-    </div>
-
-    <div class="experiment-filters">
-      <button class="filter-btn active" data-filter="all">همه آزمایش‌ها</button>
-      <button class="filter-btn" data-filter="measurement">اندازه‌گیری</button>
-      <button class="filter-btn" data-filter="mechanics">مکانیک</button>
-      <button class="filter-btn" data-filter="oscillation">نوسان و حرکت</button>
-    </div>
-
-    <div class="experiments-grid" id="experimentsGrid">
-
-      <!-- 01 -->
-      <article class="experiment-card" data-category="measurement"
-        data-search="وسایل اندازه گیری دقت خطا اندازه گیری">
-
-        <div class="experiment-image image-1">
-          <span class="experiment-number">01</span>
-          <span class="experiment-symbol">📏</span>
-          <span class="experiment-category">اندازه‌گیری</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">MEASUREMENT</span>
-          <h3>آشنایی با وسایل اندازه‌گیری</h3>
-
-          <p>
-            آشنایی با ابزارهای اندازه‌گیری و بررسی اهمیت دقت،
-            صحت و خطا در اندازه‌گیری کمیت‌های فیزیکی.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                اندازه‌گیری یکی از اساسی‌ترین فعالیت‌ها در علوم تجربی است.
-                در آزمایشگاه فیزیک، برای بررسی پدیده‌ها باید کمیت‌های
-                مختلف را با ابزار مناسب اندازه‌گیری کرد. انتخاب ابزار
-                و شیوه صحیح خواندن آن، بر کیفیت نتایج تأثیر مستقیم دارد.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با ابزارهای اندازه‌گیری مورد استفاده در آزمایشگاه</li>
-                <li>شناخت دقت و کوچک‌ترین تقسیم ابزار</li>
-                <li>آشنایی با خطا و عدم قطعیت اندازه‌گیری</li>
-                <li>تمرین ثبت و گزارش صحیح داده‌های آزمایشگاهی</li>
-              </ul>
-
-              <h4>مفاهیم مورد بررسی</h4>
-              <p>
-                کمیت فیزیکی، یکا، دقت ابزار، خطای اندازه‌گیری،
-                میانگین اندازه‌گیری‌ها و عدم قطعیت.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                هنگام خواندن مقدار اندازه‌گیری‌شده باید به واحد،
-                دقت ابزار و نحوه قرارگیری آن توجه کرد.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-01.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 02 -->
-      <article class="experiment-card" data-category="oscillation"
-        data-search="آونگ ساده دوره تناوب گرانش طول">
-
-        <div class="experiment-image image-2">
-          <span class="experiment-number">02</span>
-          <span class="experiment-symbol">⏱</span>
-          <span class="experiment-category">نوسان</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">SIMPLE PENDULUM</span>
-          <h3>آونگ ساده</h3>
-
-          <p>
-            بررسی حرکت نوسانی آونگ ساده و مطالعه ارتباط
-            دوره تناوب با طول آونگ و شتاب گرانش.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                آونگ ساده یکی از سیستم‌های پایه برای مطالعه حرکت نوسانی است.
-                این سیستم از جسمی تشکیل می‌شود که به وسیله نخ یا رشته‌ای
-                به نقطه‌ای ثابت متصل شده و می‌تواند حول نقطه تعادل خود
-                نوسان کند.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با حرکت نوسانی و ویژگی‌های آن</li>
-                <li>بررسی مفهوم دوره تناوب</li>
-                <li>مطالعه تأثیر طول آونگ بر دوره تناوب</li>
-                <li>آشنایی با کاربرد آونگ در اندازه‌گیری شتاب گرانش</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                در نوسان‌های کوچک، حرکت آونگ ساده را می‌توان تقریباً
-                حرکت هماهنگ ساده در نظر گرفت. دوره تناوب، زمان لازم
-                برای انجام یک نوسان کامل است.
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                T = 2π √(L / g)
-              </div>
-
-              <p>
-                در این رابطه، T دوره تناوب، L طول آونگ و g شتاب
-                گرانش زمین است. این رابطه برای تقریب زاویه‌های کوچک
-                معتبر است.
-              </p>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                طول آونگ، زمان نوسان، تعداد نوسان‌ها و دوره تناوب.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                برای کاهش اثر خطای زمان‌سنجی، بهتر است زمان چند نوسان
-                اندازه‌گیری و سپس دوره تناوب محاسبه شود.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-02.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 03 -->
-      <article class="experiment-card" data-category="oscillation"
-        data-search="قانون هوک فنر حرکت نوسانی جرم">
-
-        <div class="experiment-image image-3">
-          <span class="experiment-number">03</span>
-          <span class="experiment-symbol">〰</span>
-          <span class="experiment-category">نوسان و حرکت</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">HOOKE'S LAW</span>
-          <h3>قانون هوک و حرکت نوسانی</h3>
-
-          <p>
-            بررسی رفتار فنر در برابر نیروی واردشده و مطالعه
-            حرکت نوسانی سیستم فنر و جرم.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                فنرها از اجزای مهم در مطالعه خواص کشسانی مواد و حرکت
-                نوسانی هستند. با وارد کردن نیرو به فنر، طول آن تغییر
-                می‌کند و پس از حذف نیرو، فنر تمایل دارد به وضعیت اولیه
-                خود بازگردد.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با مفهوم نیروی کشسانی</li>
-                <li>بررسی رابطه نیرو و تغییر طول فنر</li>
-                <li>آشنایی با ثابت فنر</li>
-                <li>مطالعه حرکت نوسانی سیستم جرم و فنر</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                طبق قانون هوک، در محدوده کشسانی فنر، نیروی بازگرداننده
-                با تغییر طول آن متناسب است.
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                F = -kx
-              </div>
-
-              <p>
-                در این رابطه، F نیروی بازگرداننده، k ثابت فنر و x
-                تغییر طول نسبت به وضعیت تعادل است. علامت منفی نشان
-                می‌دهد که جهت نیرو مخالف جهت تغییر مکان است.
-              </p>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                نیرو، تغییر طول فنر، جرم، زمان نوسان و ثابت فنر.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                قانون هوک در محدوده کشسانی معتبر است؛ بنابراین نباید
-                فنر را بیش از محدوده مجاز آن کشید.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-03.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 04 -->
-      <article class="experiment-card" data-category="mechanics"
-        data-search="ضریب اصطکاک نیروی اصطکاک مکانیک">
-
-        <div class="experiment-image image-4">
-          <span class="experiment-number">04</span>
-          <span class="experiment-symbol">◈</span>
-          <span class="experiment-category">مکانیک</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">FRICTION</span>
-          <h3>اندازه‌گیری ضریب اصطکاک</h3>
-
-          <p>
-            مطالعه نیروی اصطکاک بین سطوح و بررسی عوامل
-            مؤثر بر مقدار آن.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                اصطکاک نیرویی است که در برابر حرکت نسبی یا تمایل به
-                حرکت دو سطح در تماس با یکدیگر مقاومت می‌کند. این نیرو
-                در بسیاری از پدیده‌های روزمره و مسائل مهندسی اهمیت دارد.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با مفهوم نیروی اصطکاک</li>
-                <li>شناخت تفاوت اصطکاک ایستایی و جنبشی</li>
-                <li>بررسی ارتباط نیروی عمودی سطح و اصطکاک</li>
-                <li>آشنایی با مفهوم ضریب اصطکاک</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                در مدل ساده اصطکاک خشک، نیروی اصطکاک به نیروی عمودی
-                سطح و ضریب اصطکاک وابسته است. برای اصطکاک جنبشی
-                رابطه زیر به کار می‌رود:
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                fₖ = μₖ N
-              </div>
-
-              <p>
-                در این رابطه، fₖ نیروی اصطکاک جنبشی، μₖ ضریب اصطکاک
-                جنبشی و N نیروی عمودی سطح است.
-              </p>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                نیروی اصطکاک، نیروی عمودی سطح و ضریب اصطکاک.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                ضریب اصطکاک به جنس و وضعیت سطوح تماس وابسته است.
-                شرایط سطح باید هنگام مقایسه نتایج مورد توجه قرار گیرد.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-04.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 05 -->
-      <article class="experiment-card" data-category="oscillation"
-        data-search="آونگ کاتر شتاب گرانش دوره تناوب">
-
-        <div class="experiment-image image-5">
-          <span class="experiment-number">05</span>
-          <span class="experiment-symbol">⏳</span>
-          <span class="experiment-category">نوسان</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">KATER'S PENDULUM</span>
-          <h3>آونگ کاتر</h3>
-
-          <p>
-            آشنایی با آونگ مرکب کاتر و کاربرد آن در اندازه‌گیری
-            شتاب گرانش زمین.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                آونگ کاتر نوعی آونگ مرکب است که برای اندازه‌گیری
-                شتاب گرانش به کار می‌رود. این آونگ دارای دو محور
-                تعلیق است و با مقایسه دوره تناوب حول دو محور،
-                می‌توان از ویژگی‌های آن برای محاسبه شتاب گرانش استفاده کرد.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با ساختار آونگ کاتر</li>
-                <li>درک مفهوم آونگ مرکب</li>
-                <li>بررسی دوره تناوب حول محورهای مختلف</li>
-                <li>آشنایی با روش تعیین شتاب گرانش</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                آونگ کاتر بر پایه ویژگی‌های آونگ مرکب عمل می‌کند.
-                در حالت تنظیم مناسب، دوره تناوب حول دو محور تعلیق
-                برابر می‌شود و می‌توان طول معادل آونگ را تعیین کرد.
-              </p>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                دوره تناوب، فاصله محورهای تعلیق و شتاب گرانش.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                تنظیم دقیق آونگ و اندازه‌گیری زمان نوسان از عوامل
-                مهم در کاهش خطای آزمایش هستند.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-05.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 06 -->
-      <article class="experiment-card" data-category="mechanics"
-        data-search="ترکیب نیروها قرقره کار نیرو">
-
-        <div class="experiment-image image-6">
-          <span class="experiment-number">06</span>
-          <span class="experiment-symbol">⚙</span>
-          <span class="experiment-category">مکانیک</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">FORCES & PULLEYS</span>
-          <h3>ترکیب نیروها و کار با قرقره‌ها</h3>
-
-          <p>
-            بررسی برآیند نیروها و آشنایی با نقش قرقره‌ها
-            در انتقال نیرو و انجام کار.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                نیرو یک کمیت برداری است؛ بنابراین برای بررسی اثر
-                هم‌زمان چند نیرو باید اندازه و جهت آن‌ها را در نظر گرفت.
-                قرقره‌ها نیز از ابزارهای ساده مکانیکی هستند که برای
-                تغییر جهت نیرو یا ایجاد مزیت مکانیکی استفاده می‌شوند.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با مفهوم برآیند نیروها</li>
-                <li>درک جمع برداری نیروها</li>
-                <li>بررسی تعادل نیروها</li>
-                <li>آشنایی با عملکرد قرقره‌های ثابت و متحرک</li>
-                <li>بررسی ارتباط نیرو و جابه‌جایی در انجام کار</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                برآیند چند نیرو از جمع برداری آن‌ها به دست می‌آید.
-                در حالت تعادل، مجموع برداری نیروهای وارد بر جسم
-                برابر صفر است.
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                ΣF = 0
-              </div>
-
-              <p>
-                کار مکانیکی در حالت نیروی ثابت از حاصل‌ضرب مؤلفه
-                نیرو در راستای جابه‌جایی در مقدار جابه‌جایی به دست می‌آید.
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                W = F d cos(θ)
-              </div>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                نیرو، زاویه، برآیند نیروها، جابه‌جایی و کار مکانیکی.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                در تحلیل نیروها باید جهت هر نیرو و زاویه آن نسبت
-                به محورهای انتخاب‌شده مشخص باشد.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-06.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 07 -->
-      <article class="experiment-card" data-category="mechanics"
-        data-search="لختی دورانی ممان اینرسی دوران">
-
-        <div class="experiment-image image-7">
-          <span class="experiment-number">07</span>
-          <span class="experiment-symbol">◎</span>
-          <span class="experiment-category">مکانیک دورانی</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">ROTATIONAL INERTIA</span>
-          <h3>اندازه‌گیری لختی دورانی</h3>
-
-          <p>
-            مطالعه مقاومت اجسام در برابر تغییر حرکت دورانی
-            و بررسی مفهوم گشتاور لختی.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                لختی دورانی یا گشتاور لختی، معیاری از مقاومت جسم
-                در برابر تغییر وضعیت حرکت دورانی آن است. این کمیت
-                به جرم جسم و نحوه توزیع جرم نسبت به محور دوران بستگی دارد.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با مفهوم لختی دورانی</li>
-                <li>شناخت نقش توزیع جرم در حرکت دورانی</li>
-                <li>آشنایی با ارتباط گشتاور و شتاب زاویه‌ای</li>
-                <li>بررسی عوامل مؤثر بر گشتاور لختی</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                در حرکت دورانی، گشتاور نیرو نقشی مشابه نیرو در حرکت
-                انتقالی دارد. رابطه بنیادی حرکت دورانی برای جسم
-                حول محور ثابت به صورت زیر نوشته می‌شود:
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                τ = I α
-              </div>
-
-              <p>
-                در این رابطه، τ گشتاور نیرو، I گشتاور لختی و α
-                شتاب زاویه‌ای است.
-              </p>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                جرم، محور دوران، گشتاور نیرو، شتاب زاویه‌ای
-                و گشتاور لختی.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                گشتاور لختی تنها به مقدار جرم وابسته نیست؛
-                فاصله اجزای جرم از محور دوران نیز اهمیت دارد.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-07.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- 08 -->
-      <article class="experiment-card" data-category="mechanics"
-        data-search="حرکت پرتابی سقوط آزاد پرتاب">
-
-        <div class="experiment-image image-8">
-          <span class="experiment-number">08</span>
-          <span class="experiment-symbol">↗</span>
-          <span class="experiment-category">حرکت</span>
-        </div>
-
-        <div class="experiment-content">
-          <span class="card-subtitle">PROJECTILE MOTION</span>
-          <h3>حرکت پرتابی و سقوط آزاد</h3>
-
-          <p>
-            بررسی حرکت اجسام تحت تأثیر گرانش و مطالعه
-            مؤلفه‌های افقی و عمودی حرکت پرتابی.
-          </p>
-
-          <details class="experiment-details">
-            <summary>مطالعه توضیحات آزمایش</summary>
-            <div class="details-content">
-              <h4>معرفی آزمایش</h4>
-              <p>
-                حرکت پرتابی نمونه‌ای از حرکت دوبعدی است که در آن
-                جسم پس از پرتاب، تحت تأثیر شتاب گرانش حرکت می‌کند.
-                در مدل ایده‌آل، مقاومت هوا نادیده گرفته می‌شود.
-              </p>
-
-              <h4>اهداف آزمایش</h4>
-              <ul>
-                <li>آشنایی با حرکت دوبعدی</li>
-                <li>بررسی مستقل حرکت افقی و عمودی</li>
-                <li>مطالعه سقوط آزاد اجسام</li>
-                <li>آشنایی با نقش شتاب گرانش در حرکت</li>
-                <li>بررسی مسیر حرکت پرتابه</li>
-              </ul>
-
-              <h4>مبانی نظری</h4>
-              <p>
-                در مدل ایده‌آل حرکت پرتابی، شتاب افقی صفر و شتاب
-                عمودی برابر شتاب گرانش است. به همین دلیل حرکت
-                افقی یکنواخت و حرکت عمودی شتاب‌دار خواهد بود.
-              </p>
-
-              <div class="formula-box" dir="ltr">
-                x = v₀ cos(θ) t
-              </div>
-
-              <div class="formula-box" dir="ltr">
-                y = v₀ sin(θ) t - ½gt²
-              </div>
-
-              <p>
-                در این روابط، v₀ سرعت اولیه، θ زاویه پرتاب،
-                t زمان و g شتاب گرانش است.
-              </p>
-
-              <h4>کمیت‌های مورد بررسی</h4>
-              <p>
-                سرعت اولیه، زاویه پرتاب، زمان حرکت، ارتفاع،
-                برد افقی و شتاب گرانش.
-              </p>
-
-              <h4>نکته مهم</h4>
-              <p>
-                در تحلیل حرکت پرتابی باید شرایط اولیه و جهت
-                محورهای مختصات به‌درستی مشخص شوند.
-              </p>
-            </div>
-          </details>
-
-          <a href="experiments/experiment-08.html" class="card-link">
-            صفحه کامل آزمایش <span>←</span>
-          </a>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="no-results" id="noResults">
-      آزمایشی با این مشخصات پیدا نشد.
-    </div>
-
-  </div>
-</section>
+<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+
+    // Mobile menu
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // Dark and light mode
+
+    const themeBtn = document.getElementById('themeBtn');
+
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+
+        if (document.body.classList.contains('light')) {
+            themeBtn.textContent = '☾';
+            localStorage.setItem('physics-theme', 'light');
+        } else {
+            themeBtn.textContent = '☀';
+            localStorage.setItem('physics-theme', 'dark');
+        }
+    });
+
+    const savedTheme = localStorage.getItem('physics-theme');
+
+    if (savedTheme === 'light') {
+        document.body.classList.add('light');
+        themeBtn.textContent = '☾';
+    }
+
+    // Experiment search
+
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.exp-card');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const noResult = document.getElementById('noResult');
+
+    let currentFilter = 'all';
+
+    function filterExperiments() {
+        const searchValue = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+            const category = card.dataset.category;
+
+            const matchesSearch = text.includes(searchValue);
+            const matchesFilter =
+                currentFilter === 'all' || category === currentFilter;
+
+            if (matchesSearch && matchesFilter) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        noResult.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterExperiments);
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            currentFilter = button.dataset.filter;
+            filterExperiments();
+        });
+    });
+
+    // Scroll progress
+
+    const progressBar = document.getElementById('progressBar');
+    const backTop = document.getElementById('backTop');
+
+    window.addEventListener('scroll', () => {
+        const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress =
+            scrollable > 0
+                ? (window.scrollY / scrollable) * 100
+                : 0;
+
+        progressBar.style.width = progress + '%';
+
+        if (window.scrollY > 400) {
+            backTop.classList.add('show');
+        } else {
+            backTop.classList.remove('show');
+        }
+    });
+
+    backTop.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Reveal animations
+
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+    } else {
+        revealElements.forEach(element => {
+            element.classList.add('visible');
+        });
+    }
+
+</script>
+
+</body>
+</html>
