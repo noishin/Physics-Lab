@@ -513,3 +513,84 @@ console.log(
 );
 
 console.log("Welcome to Physics Laboratory!");
+
+/* =====================================
+   SCROLL ANIMATION AND VISUAL EFFECTS
+===================================== */
+
+// نوار پیشرفت
+const progressBar = document.createElement("div");
+progressBar.className = "scroll-progress";
+document.body.appendChild(progressBar);
+
+// به‌روزرسانی نوار هنگام اسکرول
+function updateScrollProgress() {
+    const scrollTop = window.scrollY;
+    const totalHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = totalHeight > 0
+        ? (scrollTop / totalHeight) * 100
+        : 0;
+
+    progressBar.style.width = progress + "%";
+
+    const header = document.querySelector(".header");
+
+    if (header) {
+        header.classList.toggle("scrolled", scrollTop > 30);
+    }
+}
+
+window.addEventListener("scroll", updateScrollProgress);
+updateScrollProgress();
+
+
+// ظاهر شدن تدریجی عناصر
+const revealElements = document.querySelectorAll(
+    ".section-head, .exp-card, .basic-grid article, " +
+    ".tool-card, .quiz-card, .report-form, .manual-banner, .stats"
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+});
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+} else {
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+}
+
+
+// بستن منوی موبایل بعد از انتخاب لینک
+const navLinks = document.querySelectorAll("#nav a");
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        const nav = document.getElementById("nav");
+
+        if (nav) {
+            nav.classList.remove("open");
+        }
+    });
+});
