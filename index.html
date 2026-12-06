@@ -2,1287 +2,922 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07172e">
-<title>آزمایشگاه فیزیک ۱ | محیط یادگیری تعاملی</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>آزمایشگاه فیزیک ۱ | دانشگاه شهید بهشتی</title>
+  <meta name="description" content="سامانه آموزشی آزمایشگاه فیزیک ۱؛ معرفی آزمایش‌ها، مبانی نظری، محاسبات و تحلیل داده‌های علمی.">
 
-<style>
-:root {
-    --bg: #f3f6fc;
-    --surface: #ffffff;
-    --surface-2: #edf3fb;
-    --text: #172943;
-    --muted: #718198;
-    --primary: #176fd1;
-    --primary-hover: #1056a8;
-    --navy: #081b36;
-    --border: #e0e8f2;
-    --shadow: 0 12px 35px rgba(10,35,70,.08);
-    --header-bg: rgba(8,27,54,.96);
-    --hero-glow: rgba(40,130,230,.18);
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-body.dark {
-    --bg: #081321;
-    --surface: #101f32;
-    --surface-2: #172940;
-    --text: #e7eef8;
-    --muted: #a1b1c7;
-    --primary: #54a5ff;
-    --primary-hover: #83bdff;
-    --navy: #07172e;
-    --border: #263a53;
-    --shadow: 0 12px 35px rgba(0,0,0,.2);
-    --header-bg: rgba(7,23,46,.97);
-    --hero-glow: rgba(35,120,220,.2);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    font-family: 'Vazirmatn', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.9;
-    transition: background .3s, color .3s;
-}
-
-button, input, select {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* HEADER */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--header-bg);
-    backdrop-filter: blur(15px);
-    color: white;
-    padding: 13px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    box-shadow: 0 4px 20px rgba(0,0,0,.12);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg,#2788ec,#1456a4);
-    font-size: 23px;
-}
-
-.logo h2 {
-    font-size: 17px;
-    font-weight: 700;
-}
-
-.logo small {
-    display: block;
-    font-size: 10px;
-    color: #b7c9df;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.nav-links a {
-    color: #d7e5f6;
-    font-size: 12px;
-    transition: .2s;
-}
-
-.nav-links a:hover {
-    color: #70b8ff;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.theme-btn, .menu-btn {
-    width: 39px;
-    height: 39px;
-    border: 1px solid rgba(255,255,255,.2);
-    background: rgba(255,255,255,.08);
-    color: white;
-    border-radius: 11px;
-    font-size: 18px;
-}
-
-.menu-btn {
-    display: none;
-}
-
-/* HERO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 15% 30%, var(--hero-glow), transparent 35%),
-        linear-gradient(125deg,#07172e,#0c315b 65%,#12518b);
-    color: white;
-    padding: 90px 8%;
-    min-height: 440px;
-    display: flex;
-    align-items: center;
-}
-
-.hero::before {
-    content: "⚛";
-    position: absolute;
-    left: 8%;
-    top: 20px;
-    font-size: 280px;
-    color: rgba(255,255,255,.035);
-    transform: rotate(-15deg);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-}
-
-.hero-label {
-    display: inline-block;
-    padding: 5px 15px;
-    border: 1px solid rgba(255,255,255,.2);
-    background: rgba(255,255,255,.08);
-    color: #b9dcff;
-    border-radius: 30px;
-    font-size: 11px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(30px,5vw,49px);
-    line-height: 1.55;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    color: #d1dfef;
-    font-size: 14px;
-    max-width: 600px;
-    margin-bottom: 28px;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--primary);
-    color: white;
-    padding: 11px 23px;
-    border: none;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: .25s;
-}
-
-.btn:hover {
-    background: var(--primary-hover);
-    transform: translateY(-2px);
-}
-
-.hero .btn {
-    background: #2388ee;
-}
-
-/* GENERAL */
-
-.container {
-    width: 88%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.section {
-    padding: 65px 0;
-}
-
-.section-title {
-    margin-bottom: 28px;
-}
-
-.section-title h2 {
-    font-size: 25px;
-    color: var(--text);
-}
-
-.section-title p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 4px;
-}
-
-.section-title::after {
-    content: "";
-    display: block;
-    width: 50px;
-    height: 3px;
-    background: var(--primary);
-    border-radius: 10px;
-    margin-top: 12px;
-}
-
-/* STATS */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 17px;
-    margin-top: -35px;
-    position: relative;
-    z-index: 2;
-}
-
-.stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 19px;
-    text-align: center;
-    box-shadow: var(--shadow);
-}
-
-.stat-card strong {
-    display: block;
-    font-size: 27px;
-    color: var(--primary);
-}
-
-.stat-card span {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* EXPERIMENTS */
-
-.experiment-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
-
-.experiment-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    overflow: hidden;
-    transition: .25s;
-}
-
-.experiment-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
-    border-color: var(--primary);
-}
-
-.card-banner {
-    height: 120px;
-    background: linear-gradient(130deg,#0b2548,#1769b1);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px;
-    color: white;
-}
-
-.card-number {
-    font-size: 42px;
-    font-weight: 800;
-    opacity: .8;
-}
-
-.card-icon {
-    font-size: 36px;
-}
-
-.card-content {
-    padding: 20px;
-}
-
-.card-content h3 {
-    font-size: 15px;
-    min-height: 55px;
-}
-
-.card-content p {
-    color: var(--muted);
-    font-size: 12px;
-    min-height: 50px;
-    margin: 7px 0 16px;
-}
-
-.view-btn {
-    width: 100%;
-    padding: 10px;
-    border-radius: 9px;
-    background: var(--surface-2);
-    color: var(--primary);
-    border: 1px solid var(--border);
-    font-size: 12px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.view-btn:hover {
-    background: var(--primary);
-    color: white;
-}
-
-/* DETAIL */
-
-#experimentPage {
-    display: none;
-    padding: 40px 0 70px;
-}
-
-.back-btn {
-    border: none;
-    color: var(--primary);
-    background: var(--surface-2);
-    border-radius: 9px;
-    padding: 10px 18px;
-    margin-bottom: 20px;
-}
-
-.detail-header {
-    padding: 30px;
-    border-radius: 15px;
-    background: linear-gradient(120deg,#0a2343,#1768ae);
-    color: white;
-    margin-bottom: 22px;
-}
-
-.detail-header span {
-    font-size: 12px;
-    color: #b9dcff;
-}
-
-.detail-header h1 {
-    font-size: 25px;
-}
-
-.detail-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow);
-}
-
-.detail-card h3 {
-    color: var(--primary);
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.detail-card p, .detail-card li {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.detail-card ol {
-    padding-right: 22px;
-}
-
-.notice {
-    margin-top: 15px;
-    padding: 12px 15px;
-    border-radius: 9px;
-    background: var(--surface-2);
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* TABLE */
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-    font-size: 12px;
-}
-
-.data-table th, .data-table td {
-    border: 1px solid var(--border);
-    padding: 9px;
-    text-align: center;
-}
-
-.data-table th {
-    background: var(--surface-2);
-    color: var(--primary);
-}
-
-.data-table input {
-    width: 100%;
-    min-width: 65px;
-    padding: 7px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--text);
-}
-
-.table-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-}
-
-.secondary-btn {
-    background: var(--surface-2);
-    color: var(--primary);
-    border: 1px solid var(--border);
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-}
-
-/* CONCEPTS */
-
-.concept-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-}
-
-.concept-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-    transition: .2s;
-}
-
-.concept-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
-}
-
-.concept-icon {
-    font-size: 27px;
-}
-
-.concept-card h3 {
-    font-size: 15px;
-    margin: 9px 0 5px;
-}
-
-.concept-card p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* CALCULATOR */
-
-.calculator {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: var(--shadow);
-}
-
-.calculator label {
-    display: block;
-    margin: 12px 0 5px;
-    font-size: 12px;
-}
-
-.calculator input, .calculator select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    border-radius: 8px;
-}
-
-.result {
-    margin-top: 16px;
-    padding: 13px;
-    border-radius: 9px;
-    background: var(--surface-2);
-    color: var(--primary);
-    font-size: 13px;
-}
-
-/* QUIZ AND REPORT */
-
-.quiz-question, .report-list {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 20px;
-    margin-bottom: 15px;
-}
-
-.quiz-question h3 {
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.quiz-question label {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-    padding: 5px;
-    cursor: pointer;
-}
-
-.quiz-result {
-    color: var(--primary);
-    margin-top: 15px;
-    font-weight: 700;
-}
-
-.report-list {
-    padding-right: 45px;
-}
-
-.report-list li {
-    font-size: 13px;
-    color: var(--muted);
-    padding: 4px;
-}
-
-/* FOOTER */
-
-footer {
-    background: #07172e;
-    color: #c4d4e8;
-    text-align: center;
-    padding: 30px;
-    font-size: 12px;
-}
-
-footer strong {
-    color: white;
-}
-
-/* MOBILE */
-
-@media(max-width:950px) {
-    .experiment-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .concept-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-}
-
-@media(max-width:700px) {
-    header {
-        flex-wrap: wrap;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 15px 0;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .hero {
-        padding: 65px 7%;
-    }
-
-    .container {
-        width: 90%;
-    }
-
-    .experiment-grid, .concept-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .detail-card {
-        overflow-x: auto;
-    }
-}
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-        <div class="logo-icon">⚛</div>
-        <div>
-            <h2>آزمایشگاه فیزیک ۱</h2>
-            <small>محیط تعاملی یادگیری و آزمایش</small>
-        </div>
-    </div>
+<!-- نوار پیشرفت صفحه -->
+<div class="scroll-progress" id="scrollProgress"></div>
 
-    <nav class="nav-links" id="navLinks">
-        <a href="#home" onclick="showHome()">صفحه اصلی</a>
-        <a href="#experiments" onclick="showHome()">آزمایش‌ها</a>
-        <a href="#concepts" onclick="showHome()">مفاهیم پایه</a>
-        <a href="#calculator" onclick="showHome()">محاسبات</a>
-        <a href="#quiz" onclick="showHome()">آزمون</a>
-        <a href="#report" onclick="showHome()">گزارش کار</a>
+<!-- ================= HEADER ================= -->
+
+<header class="header" id="header">
+  <div class="container nav-container">
+
+    <a href="#home" class="logo">
+      <div class="logo-symbol">Φ</div>
+      <div class="logo-text">
+        <strong>PHYSICS LAB</strong>
+        <span>UNIVERSITY LABORATORY</span>
+      </div>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="#home" class="nav-link active">صفحه اصلی</a>
+      <a href="#about" class="nav-link">درباره سامانه</a>
+      <a href="#experiments" class="nav-link">آزمایش‌ها</a>
+      <a href="#tools" class="nav-link">ابزارهای علمی</a>
+      <a href="#concepts" class="nav-link">مفاهیم پایه</a>
     </nav>
 
-    <div class="header-actions">
-        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="تغییر حالت نمایش">🌙</button>
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+        <span id="themeIcon">☾</span>
+      </button>
+
+      <button class="menu-button" id="menuToggle" aria-label="باز کردن منو">
+        ☰
+      </button>
     </div>
+
+  </div>
 </header>
 
-<main id="home">
 
-    <section class="hero">
-        <div class="hero-content">
-            <span class="hero-label">PHYSICS LABORATORY</span>
-            <h1>جهان فیزیک را تجربه کنید.</h1>
-            <p>
-                محیطی برای آشنایی با آزمایش‌های فیزیک ۱،
-                انجام محاسبات، ثبت داده‌ها و تحلیل نتایج.
-                یادگیری مفاهیم فیزیک را با تجربه عملی همراه کنید.
-            </p>
-            <a href="#experiments" class="btn">شروع یادگیری ←</a>
-        </div>
-    </section>
+<main>
 
-    <div class="container">
-        <div class="stats">
-            <div class="stat-card">
-                <strong>۸</strong>
-                <span>آزمایش فیزیک</span>
-            </div>
-            <div class="stat-card">
-                <strong>۶</strong>
-                <span>مفهوم آموزشی</span>
-            </div>
-            <div class="stat-card">
-                <strong>∞</strong>
-                <span>امکان ثبت داده‌های شخصی</span>
-            </div>
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+  <div class="hero-background"></div>
+  <div class="hero-grid"></div>
+
+  <div class="container hero-container">
+
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        سامانه آموزشی آزمایشگاه فیزیک ۱
+      </div>
+
+      <h1>
+        فیزیک را
+        <span>کشف کن،</span>
+        <br>
+        نه فقط مطالعه!
+      </h1>
+
+      <p class="hero-description">
+        به دنیای تجربه و کشف قوانین طبیعت خوش آمدید.
+        در این سامانه با آزمایش‌های فیزیک، مبانی نظری،
+        روابط علمی و روش تحلیل داده‌ها آشنا شوید.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#experiments" class="btn btn-primary">
+          مشاهده آزمایش‌ها
+          <span>←</span>
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+          آشنایی با سامانه
+        </a>
+      </div>
+
+      <div class="hero-statistics">
+
+        <div class="stat">
+          <strong>08</strong>
+          <span>آزمایش آموزشی</span>
         </div>
+
+        <div class="stat-line"></div>
+
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>دسترسی آنلاین</span>
+        </div>
+
+        <div class="stat-line"></div>
+
+        <div class="stat">
+          <strong>01</strong>
+          <span>محیط یادگیری</span>
+        </div>
+
+      </div>
+
     </div>
 
-    <section class="section" id="experiments">
-        <div class="container">
-            <div class="section-title">
-                <h2>آزمایش‌های فیزیک ۱</h2>
-                <p>آزمایش موردنظر خود را انتخاب کنید.</p>
-            </div>
-            <div class="experiment-grid" id="experimentGrid"></div>
+    <div class="hero-visual">
+
+      <div class="visual-glow"></div>
+
+      <div class="atom">
+        <div class="atom-ring ring-one"></div>
+        <div class="atom-ring ring-two"></div>
+        <div class="atom-ring ring-three"></div>
+        <div class="atom-center">Φ</div>
+      </div>
+
+      <div class="floating-box floating-top">
+        <span class="floating-icon">∑</span>
+        <div>
+          <strong>Scientific Analysis</strong>
+          <small>تحلیل داده‌های علمی</small>
         </div>
-    </section>
+      </div>
 
-    <section class="section" id="concepts">
-        <div class="container">
-            <div class="section-title">
-                <h2>مفاهیم پایه</h2>
-                <p>مروری بر مفاهیم اصلی موردنیاز آزمایشگاه</p>
-            </div>
-
-            <div class="concept-grid">
-                <div class="concept-card">
-                    <div class="concept-icon">📏</div>
-                    <h3>اندازه‌گیری</h3>
-                    <p>آشنایی با کمیت‌ها، واحدها و ابزارهای اندازه‌گیری.</p>
-                </div>
-                <div class="concept-card">
-                    <div class="concept-icon">🎯</div>
-                    <h3>خطا و عدم قطعیت</h3>
-                    <p>بررسی محدودیت دقت ابزار و اعتبار نتایج اندازه‌گیری.</p>
-                </div>
-                <div class="concept-card">
-                    <div class="concept-icon">📊</div>
-                    <h3>نمودارها</h3>
-                    <p>نمایش داده‌ها و بررسی ارتباط میان متغیرهای فیزیکی.</p>
-                </div>
-                <div class="concept-card">
-                    <div class="concept-icon">〰️</div>
-                    <h3>حرکت نوسانی</h3>
-                    <p>بررسی حرکت‌های تکرارشونده حول نقطه تعادل.</p>
-                </div>
-                <div class="concept-card">
-                    <div class="concept-icon">⚙️</div>
-                    <h3>نیرو و گشتاور</h3>
-                    <p>مطالعه اثر نیروها بر حرکت انتقالی و دورانی.</p>
-                </div>
-                <div class="concept-card">
-                    <div class="concept-icon">🔋</div>
-                    <h3>کار و انرژی</h3>
-                    <p>بررسی کار انجام‌شده و تغییرات انرژی مکانیکی.</p>
-                </div>
-            </div>
+      <div class="floating-box floating-bottom">
+        <span class="floating-icon">⚛</span>
+        <div>
+          <strong>Physics Experiments</strong>
+          <small>تجربه و مشاهده</small>
         </div>
-    </section>
+      </div>
 
-    <section class="section" id="calculator">
-        <div class="container">
-            <div class="section-title">
-                <h2>محاسبات آزمایشگاهی</h2>
-                <p>مقادیر اندازه‌گیری‌شده خود را وارد کنید.</p>
-            </div>
+      <div class="visual-caption">
+        DISCOVER · EXPERIMENT · ANALYZE
+      </div>
 
-            <div class="calculator">
-                <label>نوع محاسبه</label>
-                <select id="calcType" onchange="changeCalculator()">
-                    <option value="mean">محاسبه میانگین</option>
-                    <option value="pendulum">محاسبه شتاب گرانش آونگ ساده</option>
-                    <option value="hooke">محاسبه ثابت فنر</option>
-                </select>
+    </div>
 
-                <div id="calculatorInputs"></div>
+  </div>
 
-                <button class="btn" onclick="calculate()" style="margin-top:15px">محاسبه نتیجه</button>
-                <div class="result" id="calcResult">نتیجه محاسبه در این قسمت نمایش داده می‌شود.</div>
-            </div>
+  <div class="hero-bottom">
+    <span>PHYSICS LABORATORY</span>
+    <span>01 — INTRODUCTION</span>
+  </div>
+
+</section>
+
+
+<!-- ================= QUICK ACCESS ================= -->
+
+<section class="quick-section">
+  <div class="container quick-grid">
+
+    <a href="#experiments" class="quick-card">
+      <div class="quick-icon">⚛</div>
+      <div>
+        <strong>آزمایش‌های فیزیک</strong>
+        <span>مشاهده و بررسی آزمایش‌ها</span>
+      </div>
+      <b>←</b>
+    </a>
+
+    <a href="#tools" class="quick-card">
+      <div class="quick-icon">∑</div>
+      <div>
+        <strong>ابزارهای محاسباتی</strong>
+        <span>محاسبات و تحلیل داده‌ها</span>
+      </div>
+      <b>←</b>
+    </a>
+
+    <a href="#concepts" class="quick-card">
+      <div class="quick-icon">⌬</div>
+      <div>
+        <strong>مفاهیم پایه</strong>
+        <span>یادگیری مبانی فیزیک</span>
+      </div>
+      <b>←</b>
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="section about-section" id="about">
+
+  <div class="container about-grid">
+
+    <div class="about-content">
+
+      <div class="section-label">ABOUT PHYSICS LAB</div>
+
+      <h2 class="section-title">
+        آزمایشگاه؛
+        <span>جایی برای تبدیل نظریه به تجربه</span>
+      </h2>
+
+      <p class="section-description">
+        فیزیک تنها مجموعه‌ای از فرمول‌ها و روابط ریاضی نیست.
+        مشاهده، اندازه‌گیری، آزمایش و تحلیل نتایج، بخش مهمی
+        از فرایند شناخت پدیده‌های طبیعی هستند.
+      </p>
+
+      <p class="section-description">
+        این سامانه با هدف دسترسی ساده‌تر به محتوای آموزشی
+        آزمایشگاه فیزیک طراحی شده است تا دانشجویان بتوانند
+        آزمایش‌های مختلف، مبانی نظری و محاسبات موردنیاز را
+        در یک محیط منظم دنبال کنند.
+      </p>
+
+      <a href="#experiments" class="text-link">
+        شروع مشاهده آزمایش‌ها
+        <span>←</span>
+      </a>
+
+    </div>
+
+    <div class="about-visual">
+
+      <div class="about-card">
+        <div class="about-card-top">
+          <span>PHYSICS</span>
+          <span>01 / 08</span>
         </div>
-    </section>
 
-    <section class="section" id="quiz">
-        <div class="container">
-            <div class="section-title">
-                <h2>آزمون کوتاه فیزیک</h2>
-                <p>دانسته‌های خود را بررسی کنید.</p>
-            </div>
+        <div class="physics-symbol">λ</div>
 
-            <div id="quizContainer"></div>
-            <button class="btn" onclick="checkQuiz()">ثبت پاسخ‌ها</button>
-            <div class="quiz-result" id="quizResult"></div>
+        <div class="about-card-bottom">
+          <strong>THE LANGUAGE OF NATURE</strong>
+          <small>Observation • Measurement • Analysis</small>
         </div>
-    </section>
+      </div>
 
-    <section class="section" id="report">
-        <div class="container">
-            <div class="section-title">
-                <h2>راهنمای گزارش کار</h2>
-                <p>مراحل اصلی تهیه یک گزارش کار آزمایشگاهی</p>
-            </div>
+      <div class="about-decoration decoration-one"></div>
+      <div class="about-decoration decoration-two"></div>
 
-            <div class="report-list">
-                <ol>
-                    <li>عنوان آزمایش و مشخصات دانشجو</li>
-                    <li>هدف آزمایش</li>
-                    <li>مبانی نظری و روابط مورد استفاده</li>
-                    <li>وسایل و تجهیزات آزمایش</li>
-                    <li>شرح روش انجام آزمایش</li>
-                    <li>جدول داده‌های اندازه‌گیری‌شده</li>
-                    <li>محاسبات و رسم نمودارها</li>
-                    <li>بررسی خطا و عدم قطعیت</li>
-                    <li>نتیجه‌گیری و تحلیل نتایج</li>
-                </ol>
-            </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= EXPERIMENTS ================= -->
+
+<section class="section experiments-section" id="experiments">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="section-label">LABORATORY EXPERIMENTS</div>
+
+        <h2 class="section-title">
+          آزمایش‌های <span>آزمایشگاه فیزیک</span>
+        </h2>
+
+        <p class="section-description">
+          آزمایش موردنظر خود را انتخاب کنید و با مبانی نظری،
+          تجهیزات و مراحل انجام آن آشنا شوید.
+        </p>
+      </div>
+
+      <div class="experiment-count">
+        <strong>08</strong>
+        <span>آزمایش</span>
+      </div>
+
+    </div>
+
+    <!-- جست‌وجوی آزمایش‌ها -->
+
+    <div class="experiment-search">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="search"
+        id="experimentSearch"
+        placeholder="نام یا موضوع آزمایش را جست‌وجو کنید..."
+        aria-label="جست‌وجوی آزمایش">
+
+      <span class="search-shortcut">SEARCH</span>
+
+    </div>
+
+    <!-- فیلتر دسته‌بندی -->
+
+    <div class="experiment-filters">
+      <button class="filter-btn active" data-filter="all">همه آزمایش‌ها</button>
+      <button class="filter-btn" data-filter="measurement">اندازه‌گیری</button>
+      <button class="filter-btn" data-filter="mechanics">مکانیک</button>
+      <button class="filter-btn" data-filter="oscillation">نوسان و حرکت</button>
+    </div>
+
+    <div class="experiments-grid" id="experimentsGrid">
+
+      <!-- آزمایش اول -->
+
+      <article class="experiment-card"
+        data-category="measurement"
+        data-search="وسایل اندازه گیری دقت خطا اندازه گیری">
+
+        <div class="experiment-image image-1">
+          <span class="experiment-number">01</span>
+          <span class="experiment-symbol">📏</span>
+          <span class="experiment-category">اندازه‌گیری</span>
         </div>
-    </section>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">MEASUREMENT</span>
+          <h3>آشنایی با وسایل اندازه‌گیری</h3>
+
+          <p>
+            آشنایی با ابزارهای اندازه‌گیری و بررسی مفاهیم
+            دقت، خطا و نحوه ثبت اندازه‌ها.
+          </p>
+
+          <a href="experiments/experiment-01.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش دوم -->
+
+      <article class="experiment-card"
+        data-category="oscillation"
+        data-search="آونگ ساده دوره تناوب گرانش طول">
+
+        <div class="experiment-image image-2">
+          <span class="experiment-number">02</span>
+          <span class="experiment-symbol">⏱</span>
+          <span class="experiment-category">نوسان</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">SIMPLE PENDULUM</span>
+          <h3>آونگ ساده</h3>
+
+          <p>
+            بررسی حرکت نوسانی آونگ ساده و ارتباط دوره تناوب
+            با طول آونگ.
+          </p>
+
+          <a href="experiments/experiment-02.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش سوم -->
+
+      <article class="experiment-card"
+        data-category="oscillation"
+        data-search="قانون هوک فنر حرکت نوسانی جرم">
+
+        <div class="experiment-image image-3">
+          <span class="experiment-number">03</span>
+          <span class="experiment-symbol">〰</span>
+          <span class="experiment-category">نوسان و حرکت</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">HOOKE'S LAW</span>
+          <h3>قانون هوک و حرکت نوسانی</h3>
+
+          <p>
+            بررسی رابطه نیرو و تغییر طول فنر و حرکت نوسانی
+            سیستم فنر و جرم.
+          </p>
+
+          <a href="experiments/experiment-03.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش چهارم -->
+
+      <article class="experiment-card"
+        data-category="mechanics"
+        data-search="ضریب اصطکاک نیروی اصطکاک مکانیک">
+
+        <div class="experiment-image image-4">
+          <span class="experiment-number">04</span>
+          <span class="experiment-symbol">◈</span>
+          <span class="experiment-category">مکانیک</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">FRICTION</span>
+          <h3>اندازه‌گیری ضریب اصطکاک</h3>
+
+          <p>
+            بررسی نیروی اصطکاک و اندازه‌گیری ضریب اصطکاک
+            در شرایط آزمایش.
+          </p>
+
+          <a href="experiments/experiment-04.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش پنجم -->
+
+      <article class="experiment-card"
+        data-category="oscillation"
+        data-search="آونگ کاتر شتاب گرانش دوره تناوب">
+
+        <div class="experiment-image image-5">
+          <span class="experiment-number">05</span>
+          <span class="experiment-symbol">⏳</span>
+          <span class="experiment-category">نوسان</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">KATER'S PENDULUM</span>
+          <h3>آونگ کاتر</h3>
+
+          <p>
+            آشنایی با آونگ کاتر و بررسی روش اندازه‌گیری
+            شتاب گرانش.
+          </p>
+
+          <a href="experiments/experiment-05.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش ششم -->
+
+      <article class="experiment-card"
+        data-category="mechanics"
+        data-search="ترکیب نیروها قرقره کار نیرو">
+
+        <div class="experiment-image image-6">
+          <span class="experiment-number">06</span>
+          <span class="experiment-symbol">⚙</span>
+          <span class="experiment-category">مکانیک</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">FORCES & PULLEYS</span>
+          <h3>ترکیب نیروها و قرقره‌ها</h3>
+
+          <p>
+            بررسی ترکیب نیروها و آشنایی با سیستم قرقره‌ها
+            و مفهوم کار.
+          </p>
+
+          <a href="experiments/experiment-06.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش هفتم -->
+
+      <article class="experiment-card"
+        data-category="mechanics"
+        data-search="لختی دورانی ممان اینرسی دوران">
+
+        <div class="experiment-image image-7">
+          <span class="experiment-number">07</span>
+          <span class="experiment-symbol">◎</span>
+          <span class="experiment-category">مکانیک</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">ROTATIONAL INERTIA</span>
+          <h3>اندازه‌گیری لختی دورانی</h3>
+
+          <p>
+            بررسی مفهوم لختی دورانی و آشنایی با عوامل
+            مؤثر بر آن.
+          </p>
+
+          <a href="experiments/experiment-07.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- آزمایش هشتم -->
+
+      <article class="experiment-card"
+        data-category="mechanics"
+        data-search="حرکت پرتابی سقوط آزاد پرتاب">
+
+        <div class="experiment-image image-8">
+          <span class="experiment-number">08</span>
+          <span class="experiment-symbol">↗</span>
+          <span class="experiment-category">حرکت</span>
+        </div>
+
+        <div class="experiment-content">
+          <span class="card-subtitle">PROJECTILE MOTION</span>
+          <h3>حرکت پرتابی و سقوط آزاد</h3>
+
+          <p>
+            بررسی حرکت پرتابی و سقوط آزاد اجسام
+            تحت تأثیر شتاب گرانش.
+          </p>
+
+          <a href="experiments/experiment-08.html" class="card-link">
+            مشاهده آزمایش <span>←</span>
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      آزمایشی با این مشخصات پیدا نشد.
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= TOOLS ================= -->
+
+<section class="section tools-section" id="tools">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="section-label">SCIENTIFIC TOOLS</div>
+
+        <h2 class="section-title">
+          ابزارهای <span>محاسبات علمی</span>
+        </h2>
+
+        <p class="section-description">
+          ابزارهای کاربردی برای پردازش داده‌ها و محاسبات آزمایشگاهی.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-icon">∑</div>
+        <h3>محاسبه میانگین</h3>
+        <p>
+          محاسبه میانگین حسابی مجموعه‌ای از داده‌های اندازه‌گیری‌شده.
+        </p>
+        <a href="#calculator" class="tool-link">
+          استفاده از ابزار ←
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">%</div>
+        <h3>محاسبه درصد خطا</h3>
+        <p>
+          محاسبه درصد اختلاف مقدار تجربی و مقدار مرجع.
+        </p>
+        <a href="#calculator" class="tool-link">
+          استفاده از ابزار ←
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">ƒ(x)</div>
+        <h3>تحلیل داده‌ها</h3>
+        <p>
+          آماده‌سازی داده‌های آزمایش برای محاسبات و بررسی نتایج.
+        </p>
+        <a href="#calculator" class="tool-link">
+          استفاده از ابزار ←
+        </a>
+      </div>
+
+    </div>
+
+
+    <!-- ماشین حساب -->
+
+    <div class="calculator-box" id="calculator">
+
+      <div class="calculator-heading">
+        <div>
+          <span class="section-label">QUICK CALCULATOR</span>
+          <h3>ماشین‌حساب آزمایشگاهی</h3>
+        </div>
+
+        <span class="calculator-symbol">∑</span>
+      </div>
+
+      <div class="calculator-grid">
+
+        <div class="calculator-field">
+          <label for="dataValues">مقادیر اندازه‌گیری‌شده</label>
+
+          <input
+            id="dataValues"
+            type="text"
+            placeholder="مثلاً: 12, 14, 13, 15">
+
+          <small>
+            اعداد را با کاما از هم جدا کنید.
+          </small>
+        </div>
+
+        <div class="calculator-field">
+          <label for="referenceValue">
+            مقدار مرجع (برای درصد خطا)
+          </label>
+
+          <input
+            id="referenceValue"
+            type="number"
+            step="any"
+            placeholder="مقدار مرجع">
+
+          <small>
+            برای محاسبه درصد خطا اختیاری است.
+          </small>
+        </div>
+
+      </div>
+
+      <div class="calculator-actions">
+
+        <button class="btn btn-primary" id="calculateBtn">
+          محاسبه
+        </button>
+
+        <button class="btn btn-outline" id="clearCalculator">
+          پاک کردن
+        </button>
+
+      </div>
+
+      <div class="calculator-result" id="calculatorResult" aria-live="polite">
+        نتایج محاسبات در این قسمت نمایش داده می‌شوند.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CONCEPTS ================= -->
+
+<section class="section concepts-section" id="concepts">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="section-label">BASIC PHYSICS</div>
+
+        <h2 class="section-title">
+          مفاهیم <span>پایه فیزیک</span>
+        </h2>
+
+        <p class="section-description">
+          برای درک بهتر آزمایش‌ها، ابتدا با مفاهیم و اصول پایه آشنا شوید.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="concepts-grid">
+
+      <a href="concepts/measurement.html" class="concept-card">
+        <span class="concept-number">01</span>
+        <div class="concept-icon">📐</div>
+        <h3>اندازه‌گیری و خطا</h3>
+        <p>
+          آشنایی با کمیت‌ها، دقت ابزار و عدم قطعیت اندازه‌گیری.
+        </p>
+        <span class="concept-arrow">←</span>
+      </a>
+
+      <a href="concepts/mechanics.html" class="concept-card">
+        <span class="concept-number">02</span>
+        <div class="concept-icon">⚙</div>
+        <h3>مکانیک</h3>
+        <p>
+          آشنایی با نیرو، حرکت، کار و مفاهیم مکانیک.
+        </p>
+        <span class="concept-arrow">←</span>
+      </a>
+
+      <a href="concepts/oscillation.html" class="concept-card">
+        <span class="concept-number">03</span>
+        <div class="concept-icon">〰</div>
+        <h3>حرکت نوسانی</h3>
+        <p>
+          آشنایی با دوره تناوب، بسامد و دامنه نوسان.
+        </p>
+        <span class="concept-arrow">←</span>
+      </a>
+
+      <a href="concepts/measurement.html" class="concept-card">
+        <span class="concept-number">04</span>
+        <div class="concept-icon">📊</div>
+        <h3>تحلیل داده‌ها</h3>
+        <p>
+          آشنایی با ثبت داده‌ها، محاسبات و بررسی نتایج آزمایش.
+        </p>
+        <span class="concept-arrow">←</span>
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= LEARNING PROCESS ================= -->
+
+<section class="section process-section">
+
+  <div class="container">
+
+    <div class="process-intro">
+
+      <div class="section-label">LEARNING PROCESS</div>
+
+      <h2 class="section-title">
+        مسیر انجام یک <span>آزمایش علمی</span>
+      </h2>
+
+      <p class="section-description">
+        یک آزمایش علمی تنها به اندازه‌گیری محدود نمی‌شود؛
+        هر مرحله در رسیدن به یک نتیجه معتبر نقش دارد.
+      </p>
+
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-item">
+        <span class="process-index">01</span>
+        <div class="process-icon">📚</div>
+        <h3>مطالعه مبانی نظری</h3>
+        <p>
+          شناخت اصول و روابط فیزیکی مرتبط با آزمایش.
+        </p>
+      </div>
+
+      <div class="process-item">
+        <span class="process-index">02</span>
+        <div class="process-icon">🔬</div>
+        <h3>انجام آزمایش</h3>
+        <p>
+          آشنایی با تجهیزات و اجرای مراحل آزمایش.
+        </p>
+      </div>
+
+      <div class="process-item">
+        <span class="process-index">03</span>
+        <div class="process-icon">📊</div>
+        <h3>تحلیل داده‌ها</h3>
+        <p>
+          انجام محاسبات، رسم نمودار و بررسی خطاها.
+        </p>
+      </div>
+
+      <div class="process-item">
+        <span class="process-index">04</span>
+        <div class="process-icon">📝</div>
+        <h3>تهیه گزارش‌کار</h3>
+        <p>
+          ثبت روش اجرا، داده‌ها و نتیجه‌گیری علمی.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+  <div class="container cta-content">
+
+    <div class="cta-decoration">Φ</div>
+
+    <div>
+      <span class="section-label">START YOUR JOURNEY</span>
+      <h2>آماده کشف دنیای فیزیک هستید؟</h2>
+      <p>
+        یادگیری را با مشاهده و تجربه آغاز کنید.
+      </p>
+    </div>
+
+    <a href="#experiments" class="btn btn-primary">
+      شروع یادگیری
+      <span>←</span>
+    </a>
+
+  </div>
+
+</section>
 
 </main>
 
-<section id="experimentPage">
-    <div class="container">
-        <button class="back-btn" onclick="showHome()">← بازگشت به آزمایش‌ها</button>
 
-        <div class="detail-header">
-            <span id="detailNumber"></span>
-            <h1 id="detailTitle"></h1>
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+  <div class="container footer-grid">
+
+    <div class="footer-brand">
+
+      <a href="#home" class="logo">
+        <div class="logo-symbol">Φ</div>
+
+        <div class="logo-text">
+          <strong>PHYSICS LAB</strong>
+          <span>UNIVERSITY LABORATORY</span>
         </div>
+      </a>
 
-        <div class="detail-card">
-            <h3>معرفی آزمایش</h3>
-            <p id="detailDescription"></p>
-        </div>
+      <p>
+        سامانه آموزشی آزمایشگاه فیزیک؛
+        بستری برای یادگیری، تجربه و تحلیل علمی.
+      </p>
 
-        <div class="detail-card">
-            <h3>هدف آزمایش</h3>
-            <p id="detailGoal"></p>
-        </div>
-
-        <div class="detail-card">
-            <h3>مبانی نظری</h3>
-            <p id="detailTheory"></p>
-        </div>
-
-        <div class="detail-card">
-            <h3>مراحل انجام آزمایش</h3>
-            <div id="detailProcedure"></div>
-            <div class="notice">
-                مراحل این بخش خلاصه آموزشی هستند؛ برای اجرای آزمایش،
-                دستورکار رسمی آزمایشگاه را ملاک قرار دهید.
-            </div>
-        </div>
-
-        <div class="detail-card">
-            <h3>جدول ثبت داده‌ها</h3>
-            <p>مقادیر واقعی اندازه‌گیری‌شده را وارد کنید.</p>
-
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>ردیف</th>
-                        <th>مقدار اول</th>
-                        <th>مقدار دوم</th>
-                        <th>توضیحات</th>
-                    </tr>
-                </thead>
-                <tbody id="dataTableBody"></tbody>
-            </table>
-
-            <div class="table-actions">
-                <button class="secondary-btn" onclick="addDataRow()">افزودن ردیف</button>
-                <button class="secondary-btn" onclick="downloadTable()">دریافت CSV</button>
-            </div>
-        </div>
     </div>
-</section>
 
-<footer>
-    <strong>آزمایشگاه فیزیک ۱</strong>
-    <p>محیط آموزشی یادگیری و تحلیل داده‌های فیزیکی</p>
+    <div class="footer-column">
+      <h4>دسترسی سریع</h4>
+      <a href="#home">صفحه اصلی</a>
+      <a href="#about">درباره سامانه</a>
+      <a href="#experiments">آزمایش‌ها</a>
+      <a href="#tools">ابزارهای علمی</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>بخش‌های آموزشی</h4>
+      <a href="#concepts">مفاهیم پایه</a>
+      <a href="#experiments">آزمایش‌ها</a>
+      <a href="#calculator">ماشین‌حساب</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>اطلاعات</h4>
+      <span>آزمایشگاه فیزیک ۱</span>
+      <span>دانشگاه شهید بهشتی</span>
+      <span>دانشکدگان فنی و مهندسی شهید عباسپور</span>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="currentYear"></span> PHYSICS LAB</span>
+    <span>DESIGNED FOR SCIENTIFIC LEARNING</span>
+  </div>
+
 </footer>
 
-<script>
-/* DARK MODE */
 
-function applyTheme(theme) {
-    document.body.classList.toggle("dark", theme === "dark");
-    document.getElementById("themeToggle").textContent =
-        theme === "dark" ? "☀️" : "🌙";
+<!-- دکمه بازگشت به بالا -->
 
-    localStorage.setItem("physicsLabTheme", theme);
-}
+<button id="backToTop" class="back-to-top" aria-label="بازگشت به بالا">
+  ↑
+</button>
 
-function toggleTheme() {
-    const isDark = document.body.classList.contains("dark");
-    applyTheme(isDark ? "light" : "dark");
-}
 
-const savedTheme = localStorage.getItem("physicsLabTheme") || "light";
-applyTheme(savedTheme);
-
-
-/* MOBILE MENU */
-
-function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("open");
-}
-
-
-/* EXPERIMENT DATA */
-
-const experiments = [
-    {
-        id: 1,
-        title: "آشنایی با وسایل اندازه‌گیری",
-        icon: "📏",
-        description: "آشنایی با کمیت‌ها، واحدها و ابزارهای اندازه‌گیری.",
-        goal: "آشنایی با روش اندازه‌گیری و دقت ابزارهای مختلف.",
-        theory: "در اندازه‌گیری هر کمیت فیزیکی، مقدار اندازه‌گیری‌شده باید همراه با واحد آن ثبت شود. دقت ابزار و محدودیت‌های اندازه‌گیری در گزارش نتیجه اهمیت دارند.",
-        procedure: ["ابزارهای آزمایش را بررسی کنید.","واحد و دقت ابزار را مشخص کنید.","اندازه‌گیری‌های موردنیاز دستورکار را انجام دهید.","نتایج واقعی را همراه با واحد ثبت کنید."]
-    },
-    {
-        id: 2,
-        title: "آونگ ساده",
-        icon: "〰️",
-        description: "بررسی حرکت نوسانی آونگ ساده.",
-        goal: "بررسی ویژگی‌های حرکت آونگ ساده و دوره تناوب آن.",
-        theory: "برای آونگ ساده در تقریب زاویه‌های کوچک، رابطه T = 2π√(L/g) برقرار است.",
-        procedure: ["طول آونگ را مطابق دستورکار تعیین کنید.","اندازه‌گیری زمانی را انجام دهید.","تعداد نوسان‌ها و زمان را ثبت کنید.","دوره تناوب را از داده‌های واقعی محاسبه کنید."]
-    },
-    {
-        id: 3,
-        title: "قانون هوک و حرکت نوسانی",
-        icon: "🌀",
-        description: "بررسی رفتار فنر و حرکت نوسانی.",
-        goal: "بررسی رابطه نیرو و تغییر طول فنر.",
-        theory: "در محدوده کشسانی، قانون هوک به صورت F = kx نوشته می‌شود.",
-        procedure: ["فنر و تجهیزات را آماده کنید.","اندازه‌گیری‌های لازم را انجام دهید.","مقادیر نیرو و تغییر طول را ثبت کنید.","رابطه میان نیرو و تغییر طول را بررسی کنید."]
-    },
-    {
-        id: 4,
-        title: "اندازه‌گیری ضریب اصطکاک",
-        icon: "🧱",
-        description: "مطالعه نیروی اصطکاک و شرایط مؤثر بر آن.",
-        goal: "اندازه‌گیری ضریب اصطکاک مطابق روش دستورکار.",
-        theory: "در مدل اصطکاک خشک، نیروی اصطکاک با نیروی عمودی سطح و ضریب اصطکاک مرتبط است.",
-        procedure: ["وسایل آزمایش را آماده کنید.","شرایط اولیه را ثبت کنید.","اندازه‌گیری‌ها را طبق روش دستورکار انجام دهید.","داده‌ها را ثبت و تحلیل کنید."]
-    },
-    {
-        id: 5,
-        title: "آونگ کاتر",
-        icon: "⏱️",
-        description: "مطالعه ویژگی‌های نوسانی آونگ کاتر.",
-        goal: "بررسی رفتار آونگ کاتر و کمیت‌های مورد بررسی.",
-        theory: "آونگ کاتر نوعی آونگ مرکب است و تحلیل حرکت آن به مشخصات هندسی و توزیع جرم وابسته است.",
-        procedure: ["دستگاه را مطابق دستورکار آماده کنید.","تنظیمات و اندازه‌گیری‌های لازم را انجام دهید.","زمان نوسان‌ها را ثبت کنید.","نتایج را با روابط دستورکار تحلیل کنید."]
-    },
-    {
-        id: 6,
-        title: "ترکیب نیروها، کار با قرقره‌ها",
-        icon: "⚙️",
-        description: "بررسی ترکیب نیروها و عملکرد قرقره‌ها.",
-        goal: "مطالعه ترکیب نیروها و عملکرد قرقره‌ها.",
-        theory: "نیروها کمیت‌های برداری هستند و برای بررسی اثر هم‌زمان چند نیرو باید اندازه و جهت آن‌ها در نظر گرفته شود.",
-        procedure: ["تجهیزات را آماده کنید.","آرایش نیروها و قرقره‌ها را تنظیم کنید.","مقادیر موردنیاز را اندازه‌گیری کنید.","نتایج را با روابط مربوط بررسی کنید."]
-    },
-    {
-        id: 7,
-        title: "اندازه‌گیری لختی دورانی (گشتاور لختی)",
-        icon: "🔄",
-        description: "مطالعه گشتاور لختی و حرکت دورانی.",
-        goal: "اندازه‌گیری گشتاور لختی طبق روش دستورکار.",
-        theory: "گشتاور لختی به توزیع جرم نسبت به محور دوران وابسته است.",
-        procedure: ["دستگاه را آماده کنید.","اندازه‌گیری‌های موردنیاز را انجام دهید.","مقادیر را ثبت کنید.","گشتاور لختی را با روش دستورکار بررسی کنید."]
-    },
-    {
-        id: 8,
-        title: "حرکت پرتابی و سقوط آزاد",
-        icon: "🚀",
-        description: "بررسی حرکت اجسام تحت تأثیر گرانش.",
-        goal: "مطالعه حرکت پرتابی و سقوط آزاد.",
-        theory: "در مدل ساده حرکت پرتابی، حرکت افقی و عمودی به‌صورت مستقل بررسی می‌شوند.",
-        procedure: ["تجهیزات را آماده کنید.","شرایط اولیه حرکت را تعیین کنید.","اندازه‌گیری‌های لازم را انجام دهید.","داده‌ها را ثبت و تحلیل کنید."]
-    }
-];
-
-
-/* RENDER EXPERIMENTS */
-
-function renderExperiments() {
-    const grid = document.getElementById("experimentGrid");
-    grid.innerHTML = "";
-
-    experiments.forEach(experiment => {
-        const card = document.createElement("article");
-        card.className = "experiment-card";
-
-        card.innerHTML = `
-            <div class="card-banner">
-                <span class="card-number">${experiment.id}</span>
-                <span class="card-icon">${experiment.icon}</span>
-            </div>
-            <div class="card-content">
-                <h3>${experiment.title}</h3>
-                <p>${experiment.description}</p>
-                <button class="view-btn" onclick="showExperiment(${experiment.id})">
-                    مشاهده آزمایش ←
-                </button>
-            </div>
-        `;
-
-        grid.appendChild(card);
-    });
-}
-
-
-/* SHOW EXPERIMENT DETAIL */
-
-function showExperiment(id) {
-    const experiment = experiments.find(item => item.id === id);
-    if (!experiment) return;
-
-    document.getElementById("home").style.display = "none";
-    document.getElementById("experimentPage").style.display = "block";
-
-    document.getElementById("detailNumber").textContent = "آزمایش شماره " + id;
-    document.getElementById("detailTitle").textContent = experiment.title;
-    document.getElementById("detailDescription").textContent = experiment.description;
-    document.getElementById("detailGoal").textContent = experiment.goal;
-    document.getElementById("detailTheory").textContent = experiment.theory;
-
-    const list = document.createElement("ol");
-
-    experiment.procedure.forEach(step => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        list.appendChild(li);
-    });
-
-    const procedure = document.getElementById("detailProcedure");
-    procedure.innerHTML = "";
-    procedure.appendChild(list);
-
-    document.getElementById("dataTableBody").innerHTML = "";
-    addDataRow();
-
-    history.replaceState(null, "", "#experiment-" + id);
-    window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-
-/* BACK HOME */
-
-function showHome() {
-    document.getElementById("experimentPage").style.display = "none";
-    document.getElementById("home").style.display = "block";
-
-    if (location.hash.startsWith("#experiment-")) {
-        history.replaceState(null, "", location.pathname);
-    }
-
-    window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-
-/* DATA TABLE */
-
-function addDataRow() {
-    const body = document.getElementById("dataTableBody");
-    const row = document.createElement("tr");
-
-    row.innerHTML = `
-        <td>${body.children.length + 1}</td>
-        <td><input type="text" placeholder="مقدار"></td>
-        <td><input type="text" placeholder="مقدار"></td>
-        <td><input type="text" placeholder="توضیحات"></td>
-    `;
-
-    body.appendChild(row);
-}
-
-
-/* CSV EXPORT */
-
-function downloadTable() {
-    const rows = document.querySelectorAll("#dataTableBody tr");
-    if (!rows.length) return;
-
-    let csv = "\uFEFFردیف,مقدار اول,مقدار دوم,توضیحات\n";
-
-    rows.forEach(row => {
-        const inputs = row.querySelectorAll("input");
-        const values = [
-            row.children[0].textContent,
-            inputs[0].value,
-            inputs[1].value,
-            inputs[2].value
-        ];
-
-        csv += values.map(v => `"${v.replace(/"/g, '""')}"`).join(",") + "\n";
-    });
-
-    const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "physics-lab-data.csv";
-    link.click();
-
-    URL.revokeObjectURL(url);
-}
-
-
-/* CALCULATOR */
-
-function changeCalculator() {
-    const type = document.getElementById("calcType").value;
-    const area = document.getElementById("calculatorInputs");
-
-    document.getElementById("calcResult").textContent = "مقادیر را وارد کنید.";
-
-    if (type === "mean") {
-        area.innerHTML = `
-            <label>اعداد را با کامای انگلیسی جدا کنید.</label>
-            <input id="meanValues" type="text" placeholder="12, 14, 16">
-        `;
-    } else if (type === "pendulum") {
-        area.innerHTML = `
-            <label>طول آونگ (متر)</label>
-            <input id="pendulumLength" type="number" step="any">
-            <label>دوره تناوب (ثانیه)</label>
-            <input id="pendulumPeriod" type="number" step="any">
-        `;
-    } else {
-        area.innerHTML = `
-            <label>نیرو (نیوتن)</label>
-            <input id="forceValue" type="number" step="any">
-            <label>تغییر طول (متر)</label>
-            <input id="extensionValue" type="number" step="any">
-        `;
-    }
-}
-
-function calculate() {
-    const type = document.getElementById("calcType").value;
-    const result = document.getElementById("calcResult");
-
-    if (type === "mean") {
-        const raw = document.getElementById("meanValues").value.trim();
-        const values = raw.split(",").map(x => Number(x.trim()));
-
-        if (!raw || values.some(x => !Number.isFinite(x))) {
-            result.textContent = "اعداد معتبر وارد کنید.";
-            return;
-        }
-
-        const mean = values.reduce((a,b) => a+b, 0) / values.length;
-        result.textContent = "میانگین = " + mean.toFixed(5);
-
-    } else if (type === "pendulum") {
-        const L = Number(document.getElementById("pendulumLength").value);
-        const T = Number(document.getElementById("pendulumPeriod").value);
-
-        if (!(L > 0) || !(T > 0)) {
-            result.textContent = "مقادیر مثبت و معتبر وارد کنید.";
-            return;
-        }
-
-        const g = 4 * Math.PI ** 2 * L / T ** 2;
-        result.textContent = "شتاب گرانش = " + g.toFixed(5) + " m/s²";
-
-    } else {
-        const F = Number(document.getElementById("forceValue").value);
-        const x = Number(document.getElementById("extensionValue").value);
-
-        if (F < 0 || !(x > 0) || !Number.isFinite(F)) {
-            result.textContent = "مقادیر معتبر وارد کنید.";
-            return;
-        }
-
-        result.textContent = "ثابت فنر = " + (F/x).toFixed(5) + " N/m";
-    }
-}
-
-
-/* QUIZ */
-
-const questions = [
-    {
-        question: "واحد استاندارد طول در SI چیست؟",
-        options: ["متر","ثانیه","کیلوگرم","نیوتن"],
-        answer: 0
-    },
-    {
-        question: "دوره تناوب به چه معناست؟",
-        options: ["تعداد نوسان‌ها","زمان یک نوسان کامل","سرعت جسم","دامنه حرکت"],
-        answer: 1
-    },
-    {
-        question: "رابطه قانون هوک کدام است؟",
-        options: ["F = ma","F = kx","P = mv","W = mg"],
-        answer: 1
-    },
-    {
-        question: "گشتاور لختی به چه چیزی وابسته است؟",
-        options: ["فقط سرعت","توزیع جرم نسبت به محور دوران","دما","زمان"],
-        answer: 1
-    },
-    {
-        question: "در مدل ساده سقوط آزاد، شتاب جسم چگونه است؟",
-        options: ["صفر","ثابت و برابر شتاب گرانش","افزایشی","وابسته به جرم"],
-        answer: 1
-    }
-];
-
-function renderQuiz() {
-    const container = document.getElementById("quizContainer");
-    container.innerHTML = "";
-
-    questions.forEach((q,index) => {
-        const div = document.createElement("div");
-        div.className = "quiz-question";
-
-        let html = `<h3>${index+1}. ${q.question}</h3>`;
-
-        q.options.forEach((option,i) => {
-            html += `
-                <label>
-                    <input type="radio" name="question${index}" value="${i}">
-                    ${option}
-                </label>
-            `;
-        });
-
-        div.innerHTML = html;
-        container.appendChild(div);
-    });
-}
-
-function checkQuiz() {
-    let score = 0;
-
-    questions.forEach((q,index) => {
-        const selected = document.querySelector(
-            `input[name="question${index}"]:checked`
-        );
-
-        if (selected && Number(selected.value) === q.answer) score++;
-    });
-
-    document.getElementById("quizResult").textContent =
-        `امتیاز شما: ${score} از ${questions.length}`;
-}
-
-
-/* INITIALIZE */
-
-renderExperiments();
-renderQuiz();
-changeCalculator();
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
